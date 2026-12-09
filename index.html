@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Converge – v0.40 (balance test)</title>
+<title>Converge – v0.48 (Offering)</title>
+<meta name="claude:search" content="Converge is a fantasy card and token duel game about four elemental gods: fire, water, earth and air. Play a solo run of four trials with a shop and card trading, or duel a friend online. Tokens combine into pair effects such as Freeze, Sow, Steam and Magma. Similar to a mythic trading card game with a carved-stone look.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=UnifrakturCook:wght@700&family=VT323&display=swap">
 <style>
@@ -402,16 +403,81 @@ svg.ksv{display:block;width:100%;height:100%;filter:drop-shadow(2px 4px 4px rgba
 #cut .cap2{margin-top:10px;padding:10px 14px;background:var(--card);border:2px solid var(--bd);border-radius:8px;color:var(--ink);font:italic clamp(18px,5vw,21px)/1.35 'IM Fell English',Georgia,serif;text-align:center}
 #cut .cap2 span{display:block}#cut .cap2 span+span{margin-top:6px}#cut .cap2 span:empty{display:none}
 #cst{position:fixed;top:calc(40px + env(safe-area-inset-top,0px));right:8px;z-index:40;background:var(--card);color:var(--ink);border:3px solid var(--bd);border-radius:0;padding:3px 8px;font:13px 'Pixelify Sans',monospace}
-/* ===== v0.41: token placement preview ===== */
-#app .clash.fxhl{border-color:var(--gold);box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4px var(--gold),0 0 14px 3px rgba(210,166,71,.55)}
-.fxh{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
-.fxb{display:inline-flex;align-items:center;gap:3px;min-height:22px;padding:0 7px 0 5px;border-radius:11px;background:var(--gold);color:#fff;border:2px solid var(--ink);font:700 12px/1 Cinzel,serif;cursor:help;text-shadow:0 1px 1px rgba(0,0,0,.5)}
-.fxb .ic{width:16px;height:16px;vertical-align:0}.fxb b{font:700 12px/1 Cinzel,serif}
-.fxb.bld{background:var(--air)}.fxb.syn{background:var(--earth)}.fxb.ab{background:var(--card);color:var(--ink);text-shadow:none}
-.fxb.prs{background:linear-gradient(90deg,var(--fire),var(--water),var(--earth),var(--air))}
-@keyframes fantp{0%,100%{opacity:.3}50%{opacity:.6}}
-#app .tk2.fant{outline:2px dashed var(--gold);outline-offset:1px;opacity:.4;animation:fantp 1.8s ease-in-out infinite}
-</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+
+/* ===== v1.0 HALL OF THE TRUCE: one token set; [data-pantheon] themes ===== */
+:root{--bg:#bfb6a0;--page:#d4ccb7;--card:#e4ddca;--ink:#2a2620;--mut:#4a4236;--bd:#7a6a48;--gold:#8a6a2a;--fire:#a8321f;--water:#2e4f86;--earth:#3f6a24;--air:#6b4a8a;--win:#3d5a1e;--lose:#9b2d1b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14110d;--page:#221e18;--card:#2e2921;--ink:#ebe4d2;--mut:#b8ad96;--bd:#8a7a58;--gold:#c9a24a}}
+:root[data-theme="dark"]{--bg:#14110d;--page:#221e18;--card:#2e2921;--ink:#ebe4d2;--mut:#b8ad96;--bd:#8a7a58;--gold:#c9a24a}
+body{background-color:var(--bg);background-image:radial-gradient(ellipse at 50% 25%,rgba(255,255,255,.16),rgba(0,0,0,.28)),var(--noise);font-family:Spectral,Georgia,serif}
+#app{--pa:var(--gold);--pah:var(--ink);--tn:var(--page);--df:Marcellus,Georgia,serif;--dw:400;--frm:color-mix(in srgb,var(--ink) 22%,var(--page));
+--band:linear-gradient(90deg,#b3321f 25%,#1f3a6e 25% 50%,#5a4a7a 50% 75%,#3f7a3a 75%);--bsz:100% 3px;--bpad:8px;
+--bf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M0 0L8 5L16 0M0 10L8 5L16 10' stroke='%23b3321f' stroke-width='1.4' fill='none'/%3E%3C/svg%3E");
+--bw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M1 8H12V2H4V6H8' stroke='%23b5623a' stroke-width='1.8' fill='none'/%3E%3C/svg%3E");
+--ba:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10'%3E%3Cpath d='M0 5Q6 0 12 5T24 5M0 5Q6 10 12 5T24 5' stroke='%238a73c0' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+--be:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10'%3E%3Ccircle cx='6' cy='5' r='3' fill='%2354802f'/%3E%3Cpath d='M15 10L18 1L21 10Z' fill='%2354802f'/%3E%3C/svg%3E");
+position:relative;width:calc(100% - 36px);max-width:520px;margin:20px auto;min-height:calc(100vh - 40px);padding:20px 14px 26px;font-family:Spectral,Georgia,serif;
+background-color:color-mix(in srgb,var(--tn) 14%,var(--page));border:0;outline:0;border-radius:0;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--pa) 70%,transparent),0 0 0 8px var(--frm),0 0 0 10px var(--ink),0 10px 28px rgba(0,0,0,.4)}
+#app::before,#app::after{content:'';position:absolute;z-index:3;pointer-events:none;left:-16px;right:-16px;height:22px;background-repeat:no-repeat;background-size:22px 22px}
+#app::before{top:-16px;background-image:radial-gradient(circle,#b3321f 0 7px,#2a2620 7.5px 9.5px,#b8903a 10px 11px,transparent 11.5px),radial-gradient(circle,#1f3a6e 0 7px,#2a2620 7.5px 9.5px,#b8903a 10px 11px,transparent 11.5px);background-position:left top,right top}
+#app::after{bottom:-16px;background-image:radial-gradient(circle,#3f7a3a 0 7px,#2a2620 7.5px 9.5px,#b8903a 10px 11px,transparent 11.5px),radial-gradient(circle,#5a4a7a 0 7px,#2a2620 7.5px 9.5px,#b8903a 10px 11px,transparent 11.5px);background-position:left bottom,right bottom}
+#app[data-pan=fire]{--pa:var(--fire);--pah:var(--fire);--tn:#d98a3a;--df:'Zen Antique',serif;--band:var(--bf);--bsz:auto 10px;--bpad:16px}
+#app[data-pan=water]{--pa:var(--water);--pah:var(--water);--tn:#b5623a;--df:Cardo,serif;--dw:700;--band:var(--bw);--bsz:auto 10px;--bpad:16px}
+#app[data-pan=air]{--pa:#b9a0ec;--pah:#d8c8f4;--page:#2b2833;--card:#3a3544;--ink:#ece6f2;--mut:#bdb3cc;--bd:#9a8f7a;--gold:#c9a24a;--fire:#e0674f;--water:#6f9ad6;--earth:#8fb05a;--air:#b9a0ec;--win:#9fc46a;--lose:#e07a65;--frm:#3d3948;--df:'Uncial Antiqua',serif;--band:var(--ba);--bsz:auto 10px;--bpad:16px}
+#app[data-pan=earth]{--pa:var(--earth);--pah:var(--earth);--tn:#c99a2e;--df:Metamorphous,serif;--band:var(--be);--bsz:auto 10px;--bpad:16px}
+#app h1,#app h2,#app .bar,#app .btn,#app .pick button,#app .elt,#app .eh .en,#app .epanel h3,#app .ab b,#app .ab .tc,#app .stp4 .sb b,#app .stp4 .sn,#app .stp b,#app .stp button,#app input.jc,#app .rcode,#app details.ref summary,#app .ah,#app .bsl,#app .flipb{font-family:var(--df);font-weight:var(--dw)}
+#app .clash .mid,#app .cc,#app .nb,#app .bh,#app .bh b,#app .bl b,#app .nn b,#app .was,#app .trk b{font-family:Marcellus,Georgia,serif;font-weight:400}
+#app .elt small,#app .pick button small{font-family:Spectral,Georgia,serif}
+#app h1{font-size:26px;letter-spacing:.1em;color:var(--pah)}
+#app h1.title{font:400 34px Marcellus,Georgia,serif;letter-spacing:.22em;text-shadow:none;color:var(--ink);margin:4px 0 6px}
+#app .lock{display:block;width:150px;height:150px;margin:0 auto;color:var(--ink)}
+#app h2{border-bottom:0;background:var(--band) left bottom/var(--bsz) repeat-x;padding-bottom:var(--bpad);color:var(--pah);letter-spacing:.14em}
+#app .btn{border-radius:0;clip-path:none;min-height:48px;letter-spacing:.14em;color:var(--page);background:var(--ink);border:2px solid var(--gold);box-shadow:inset 0 0 0 4px var(--ink),inset 0 0 0 5px var(--gold)}
+#app .btn.alt,#app .pick button{border-radius:0;clip-path:none;background:var(--card);color:var(--ink);border:2px solid var(--gold);box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4px var(--gold)}
+#app .pick button.on{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold)}
+#app .elt{border-radius:0;border-width:2px;border-top:6px solid var(--c);background:var(--card);box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4px var(--bd)}
+#app .elt.on{box-shadow:0 0 0 3px var(--gold)}
+#app[data-pan=fire] .btn{background:#b3321f;color:#f6ecd6;border:0;box-shadow:inset 0 0 0 4px #b3321f,inset 0 0 0 6px #f6ecd6}
+#app[data-pan=water] .btn{background:#1f3a6e;color:#f3e6c6;border:0;border-top:5px solid #b5623a;border-bottom:5px solid #b5623a;box-shadow:none}
+#app[data-pan=air] .btn{background:#3d3948;color:#ece6f2;border:2px solid #9a8f7a;box-shadow:inset 0 0 0 3px #3d3948,inset 0 0 0 4px #7d7388}
+#app[data-pan=earth] .btn{background:#2a4a86;color:#f6e6b0;border:3px solid #c99a2e;border-radius:999px;box-shadow:inset 0 0 0 3px #2a4a86,inset 0 0 0 4px #c99a2e}
+#app[data-pan] .btn.alt{background:transparent;color:var(--ink);border:2px solid var(--pa);box-shadow:none}
+#app[data-pan=earth] .btn.alt{border-radius:999px}
+#app .trk{display:flex;gap:12px;justify-content:center;margin:2px 0 10px}
+#app .trk b{width:44px;height:44px;display:grid;place-items:center;box-sizing:border-box;font-size:17px;border:2px solid var(--pa);color:var(--pah)}
+#app .trk b.on{background:var(--pa);color:var(--page)}#app .trk b.dn{opacity:.55}
+#app[data-pan=water] .trk b{border-radius:50%}#app[data-pan=air] .trk b{border-radius:22px 22px 4px 4px}#app[data-pan=earth] .trk b{width:56px;border-radius:22px}
+#app .clash,#app .clash.cmp,#app .epanel,#app .chgs,#app .dkrow,#app details.ref,#app .ctp div,#app .ab{border-radius:2px}
+#mute,#cst{font:13px Marcellus,Georgia,serif;border:2px solid var(--gold);border-radius:0}
+#tip{font:14px/1.3 Spectral,Georgia,serif;border-radius:0}
+#app h2,#app h2.sm{padding-bottom:var(--bpad)}
+#app .ill2{display:block;width:100%;max-width:300px;height:auto;margin:6px auto}
+#app .dkb{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center;margin:8px 0;padding:6px 10px;border:2px solid var(--gold);background:var(--card);box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4px var(--bd);font:400 18px Marcellus,Georgia,serif}
+#app .dkb{display:block;padding:8px 10px}
+#app .dkbar{display:flex;gap:2px;height:36px;padding:2px;background:var(--ink);border:2px solid var(--gold)}
+#app .dkbar span{display:flex;align-items:center;justify-content:center;gap:3px;min-width:0;overflow:hidden;color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.25),inset 0 -2px 0 rgba(0,0,0,.25)}
+#app .dkbar b{font:400 15px Marcellus,Georgia,serif}#app .dkb .dkbar svg{width:22px;height:22px;flex:none}
+#app .dkn{font:italic 14px Spectral,Georgia,serif;text-align:center;margin-top:5px;color:var(--mut)}
+#app[data-pan=earth] .dkbar{border-radius:16px;overflow:hidden}#app[data-pan=water] .dkbar{border-style:double;border-width:4px}#app[data-pan=air] .dkbar{border-color:#9a8f7a}
+#app .ill3{display:block;width:100%;max-width:170px;height:auto;margin:6px auto}
+#app .tk2.stl::after{content:'⤵';position:absolute;top:-9px;right:-6px;font-size:14px;color:var(--gold)}
+#app .fxbs{position:absolute;top:-13px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:3px;z-index:6;pointer-events:none}
+#app .fxb{--c:var(--gold);display:inline-flex;align-items:center;gap:3px;padding:1px 8px 1px 5px;border-radius:10px;background:var(--c);color:#fff;border:2px solid var(--ink);font:700 11px/1.4 Cinzel,Georgia,serif;font-style:normal;white-space:nowrap;text-shadow:0 1px 1px rgba(0,0,0,.5)}
+#app .fxb.fire{--c:var(--fire)}#app .fxb.water{--c:var(--water)}#app .fxb.earth{--c:var(--earth)}#app .fxb.air{--c:var(--air)}
+#app .fxb.blocked{--c:var(--water);border-style:dashed}
+#app .tk2.grd{box-shadow:0 0 0 3px var(--water),0 0 9px var(--water)}
+#tip{white-space:pre-line}
+#app .fxb .ic.anime{width:15px;height:15px;vertical-align:-3px;filter:none}
+@keyframes fxglow{0%,100%{box-shadow:0 0 0 2px var(--gold),0 0 8px var(--gold)}50%{box-shadow:0 0 0 3px var(--gold),0 0 18px 4px var(--gold)}}
+#app .clash.fxhi{border-color:var(--gold);animation:fxglow 1.2s ease-in-out infinite}
+#app .clash.cmp.fxhi{margin-top:18px}
+@media (prefers-reduced-motion:reduce){#app .clash.fxhi{animation:none;box-shadow:0 0 0 3px var(--gold)}}
+#app .cc.frz{background:linear-gradient(160deg,#d6f2ff,#7fb7e8);color:#0b2552;border-color:#fff;box-shadow:0 0 0 2px #8fd0ff,0 0 12px 2px #8fd0ff}
+#app .cc.frz .ic.anime{filter:none}
+#app .cc.mag{background:repeating-linear-gradient(135deg,#2e2420 0 6px,#8a3014 6px 9px);color:#ffd9b0;border-color:#ff9a4a;box-shadow:0 0 0 2px #8a3014,0 0 10px #ff7a2e}
+#app .cc.mag .ic.anime:first-child{filter:grayscale(1)}
+#app .cc .fxm{font-style:normal;display:inline-flex;align-items:center;margin-left:3px;font-size:15px}#app .cc .fxm .ic.anime{width:16px;height:16px}
+#app .kd.dsc{opacity:.45;filter:grayscale(.7)}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Zen+Antique&family=Cardo:wght@700&family=Uncial+Antiqua&family=Metamorphous&family=Spectral:ital@0;1&display=swap"></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="g-f1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a34"/><stop offset="1" stop-color="#c91f17"/></linearGradient>
 <linearGradient id="g-f2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb52e"/><stop offset="1" stop-color="#fff0a0"/></linearGradient>
 <linearGradient id="g-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9be7ff"/><stop offset="1" stop-color="#2b63d8"/></linearGradient>
@@ -440,36 +506,56 @@ const sq=(x,y)=>Math.sqrt(Math.abs(x-6.5))+Math.sqrt(Math.abs(y-6.5));
 const star=G((x,y)=>sq(x,y)<=3.4?'m':''),spark=G((x,y)=>{const v=sq(x,y);return v<=3.4&&v>2.3?'m':''});
 const TY=['atk','def','pow','mod'],TI={atk:RS('ty atk',['M6 18L19 5','M19 5h-5','M19 5v5','M8 12l4 4','M4 20l2-2']),def:RS('ty def',['M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6z']),pow:RS('ty pow',['M12 2.5l2.8 6.4 6.7.6-5.1 4.5 1.6 6.7L12 17.1l-5.8 3.6 1.6-6.7-5.1-4.5 6.7-.6z'],1),mod:RS('ty mod',['M12 2c1 5.5 4.5 9 10 10-5.5 1-9 4.5-10 10-1-5.5-4.5-9-10-10 5.5-1 9-4.5 10-10z'],1)};
 const SIG={fire:'atk',water:'def',earth:'pow',air:'mod'},SN={atk:'Attack',def:'Defense',pow:'Power',mod:'Modifiers'};
-const MV=['shift','transmute','swap','disrupt','spark','anchor','kindle'],MI={shift:'➜',transmute:'◐',swap:'⇄',disrupt:'✖',spark:'✺',anchor:'⚓︎',kindle:'✹'};
+const MV=['shift','transmute','swap','offering','spark','anchor','kindle','reflect','steal','sprout'],MI={shift:'➜',transmute:'◐',swap:'⇄',offering:'⛩︎',spark:'✺',anchor:'⚓︎',kindle:'✹',reflect:'⟲',steal:'⤵',sprout:'✿'};
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const rom=n=>['','I','II','III','IV'][n];
+const LOCK=`<svg class="lock" viewBox="0 0 200 200" role="img" aria-label="Four gates converging on the neutral star"><g stroke="#b8903a" stroke-width="1.4" stroke-dasharray="3 4"><path d="M100 52V70M100 130V148M52 100H70M130 100H148"/></g><path d="M100 70Q104 96 130 100Q104 104 100 130Q96 104 70 100Q96 96 100 70Z" fill="#a89c86" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><g fill="none" stroke="#b3321f" stroke-width="5" stroke-linecap="round"><path d="M70 14Q100 24 130 14"/><path d="M76 26H124" stroke-width="3.5"/><path d="M84 22V50M116 22V50"/></g><path d="M74 192L82 152H118L126 192Z" fill="#3f7a3a" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><g fill="#1f3a6e" stroke="currentColor" stroke-width="2"><path d="M8 90L28 77L48 90Z"/><path d="M12 93H44V97H12ZM12 115H44V119H12Z"/><path d="M17 97H21V115H17ZM26 97H30V115H26ZM35 97H39V115H35Z"/></g><g fill="none" stroke="#8a73c0" stroke-linecap="round" stroke-linejoin="round"><path d="M152 124V96Q152 72 174 72Q196 72 196 96V124" stroke-width="5.5"/><path d="M160 124V97Q160 82 174 82Q188 82 188 97V124" stroke-width="2"/><path d="M174 92V120M174 98L185 106L174 114" stroke-width="3.2"/></g></svg>`;
+const V=(f,w=2.4)=>`style='fill:${f};stroke:var(--ink);stroke-width:${w};stroke-linejoin:round'`;
+const bowl=n=>{const P=[[66,34],[100,34],[134,34],[83,14],[117,14]];return `<svg class='ill2' viewBox='0 0 200 110' role='img' aria-label='Offering bowl with ${n} coins'><ellipse cx='100' cy='58' rx='76' ry='10' ${V('var(--mut)')}/>${P.slice(0,n).map(([x,y])=>IC.coin.replace('<svg class="ic anime coin" viewBox="0 0 64 64" aria-hidden="true">',`<svg x='${x-17}' y='${y}' width='34' height='34' viewBox='0 0 64 64'>`)).join('')}<path d='M24 58Q28 102 100 106Q172 102 176 58Q100 70 24 58Z' ${V('var(--card)')}/><path d='M36 74Q100 86 164 74' style='fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:7 4'/><path d='M92 106H108L112 100H88Z' ${V('var(--bd)')}/></svg>`};
+const bowl2=n=>{const R=n==2?17:n==3?22:n==4?24:30,pos=n==1?[[0,0]]:Array.from({length:n},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [R*Math.cos(a),R*Math.sin(a)]});return `<svg class='ill3' viewBox='0 0 160 160' role='img' aria-label='Offering bowl seen from above with ${n} coins'><circle cx='83' cy='86' r='72' fill='rgba(0,0,0,.25)'/><circle cx='80' cy='80' r='72' ${V('var(--card)',2.6)}/><circle cx='80' cy='80' r='62' style='fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:7 4'/><circle cx='80' cy='80' r='54' style='fill:color-mix(in srgb,var(--ink) 30%,var(--card));stroke:var(--ink);stroke-width:2'/><circle cx='80' cy='80' r='40' style='fill:none;stroke:var(--ink);stroke-width:1;opacity:.25'/>${pos.map(([x,y])=>`<circle cx='${(80+x+2).toFixed(1)}' cy='${(80+y+3).toFixed(1)}' r='16' fill='rgba(0,0,0,.35)'/>`+IC.coin.replace('<svg class="ic anime coin" viewBox="0 0 64 64" aria-hidden="true">',`<svg x='${(80+x-16).toFixed(1)}' y='${(80+y-16).toFixed(1)}' width='32' height='32' viewBox='0 0 64 64'>`)).join('')}</svg>`};
+const stall=()=>`<svg class='ill2' viewBox='0 0 300 100' role='img' aria-label='Merchant stall'><path d='M10 28V90M290 28V90' style='stroke:var(--ink);stroke-width:5;stroke-linecap:round'/>${E.map((e,i)=>`<path d='M${6+i*72} 14H${78+i*72}V38Q${60+i*72} 52 ${42+i*72} 38Q${24+i*72} 52 ${6+i*72} 38Z' style='fill:var(--${e});stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round'/>`).join('')}<path d='M0 72H300V90H0Z' ${V('var(--card)')}/>${E.map((e,i)=>`<svg x='${54+i*50}' y='46' width='30' height='30' viewBox='0 0 64 64'>${AI[e]}</svg>`).join('')}</svg>`;
+const HAND=`<path d='M0 50Q40 42 70 48L82 44Q92 46 88 54L96 56Q99 62 92 63L84 64Q40 66 0 62Z' ${V('var(--card)',2.2)}/><path d='M82 52L94 54' style='stroke:var(--ink);stroke-width:1.6'/>`;
+const altar=()=>`<svg class='ill2' viewBox='0 0 300 110' role='img' aria-label='Altar between two hands'><g>${HAND}</g><g transform='translate(300 0) scale(-1 1)'>${HAND}</g><path d='M104 64H196V98H104Z' ${V('var(--card)')}/><path d='M92 54H208V64H92Z' ${V('var(--mut)')}/><path d='M150 6Q153 26 168 30Q153 34 150 50Q147 34 132 30Q147 26 150 6Z' style='fill:var(--gold);stroke:var(--ink);stroke-width:2;stroke-linejoin:round'/><path d='M118 82H182' style='fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:6 4'/></svg>`;
+const DKCOL={fire:'#b3321f',water:'#1f3a6e',earth:'#3f7a3a',air:'#5a4a7a',neu:'#6b5f4e'},DKTEX={fire:'repeating-linear-gradient(45deg,rgba(255,255,255,.18) 0 2px,transparent 2px 9px),repeating-linear-gradient(-45deg,rgba(255,255,255,.18) 0 2px,transparent 2px 9px)',water:'repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0 2px,transparent 2px 7px)',air:'repeating-linear-gradient(-25deg,rgba(255,255,255,.2) 0 1.5px,transparent 1.5px 6px)',earth:'repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 3px,transparent 3px 9px)',neu:'none'};
+const DTCOL={atk:'#9a5a24',def:'#3f6a78',pow:'#8a7424',mod:'#6a4a72'};
+const typeBar=()=>{const n=S.deck.length||1,L=TY.map(t=>[t,S.deck.filter(c=>c.t==t).length]).filter(x=>x[1]);
+  return `<div class='dkn' style='margin:8px 0 3px'>By card type</div><div class='dkbar' role='img' aria-label='Deck by type: ${L.map(([t,k])=>`${k} ${SN[t]}`).join(', ')}'>${L.map(([t,k])=>`<span style='flex:${k};background-color:${DTCOL[t]};background-image:${DKTEX.neu}' data-tip='${SN[t]}: ${k} of ${S.deck.length} cards (${Math.round(k/n*100)}%)${t=='pow'?'\nIncludes the neutral cards.':''}'>${k/n>=.13?TI[t]:''}${k/n>=.07?`<b>${Math.round(k/n*100)}%</b>`:''}</span>`).join('')}</div>`};
+const deckBar=()=>{const n=S.deck.length||1,L=[...E,'neu'].map(e=>[e,S.deck.filter(c=>c.e==e).length]).filter(x=>x[1]);return `<div class='dkb'><div class='dkn' style='margin:0 0 3px'>By element</div><div class='dkbar' role='img' aria-label='Deck: ${L.map(([e,k])=>`${k} ${e=='neu'?'neutral':e}`).join(', ')}'>${L.map(([e,k])=>`<span style='flex:${k};background-color:${DKCOL[e]};background-image:${DKTEX[e]}' data-tip='${e=='neu'?'Neutral':cap(e)}: ${k} of ${S.deck.length} cards (${Math.round(k/n*100)}%)'>${e!='neu'&&k/n>=.13?art(e,'xs'):''}${k/n>=.07?`<b>${Math.round(k/n*100)}%</b>`:''}</span>`).join('')}</div>${typeBar()}<div class='dkn'>${S.deck.length} cards</div></div>`};
+const trk=()=>`<div class="trk">${[0,1,2].map(i=>`<b class="${i==S.r?'on':i<S.r?'dn':''}">${rom(i+1)}</b>`).join('')}</div>`;
 const rnd=n=>Math.floor(Math.random()*n);
 let uid=0;const mk=(e,t,p)=>({id:uid++,e,t,p});
 const pv=(t,v)=>t=='pow'?v+1:v;
 const neus=()=>[1,2,3,4].map(v=>mk('neu','pow',v+1));
 const wn=d=>d;
-const an=d=>{const c=d.find(c=>c.e=='air'&&c.t=='mod'&&c.p==4);if(c)c.p--;return d};
+const an=d=>d;
 const cv=d=>{d.forEach(c=>{if(c.e!='neu'&&c.t==SIG[c.e])c.p++});return d};
-const mono0=e=>{let j=E.indexOf(e);
-  return [...TY.flatMap(t=>(t==SIG[e]?(t=='pow'?[1,1,2,2,3,3,3]:[1,2,2,3,3,4,4]):[1,2,3]).map(v=>{const c=mk(e,t,pv(t,v));if(t=='mod')c.mv=e=='water'?['kindle','anchor','shift'][v-1]:MV[j++%7];return c})),...neus()]};
-const mono=e=>{const d=an(wn(mono0(e)));if(e=='water')d.filter(c=>c.t=='def').sort((a,b)=>a.p-b.p).slice(0,3).forEach(c=>c.p++);if(e=='earth')d.filter(c=>c.e=='earth'&&c.t=='pow').sort((a,b)=>b.p-a.p)[0].p++;return d};
-const mixed0=()=>[...TY.flatMap((t,ti)=>[0,1,2,3].map(vi=>{const c=mk(E[(ti+vi)%4],t,pv(t,vi+1));if(t=='mod')c.mv=MV[vi];return c})),...neus()];
+/* v0.42: a modifier's printed number is its power AND its effect strength. Exclusive cards: Disrupt (fire), Reflect (water), Sprout (earth), Steal (air). */
+const MODS={fire:[['offering',0],['spark',1],['swap',2]],water:[['spark',1],['anchor',1],['reflect',0]],earth:[['shift',1],['sprout',1],['spark',1]],air:[['steal',1],['spark',1],['anchor',2],['kindle',1],['shift',2],['transmute',2],['swap',2]]};
+const LST={fire:{atk:[1,2,2,3,3,3,4]},water:{def:[1,2,3,3,3,4,4]},air:{pow:[2,2,3]}};
+const lst=(e,t)=>(LST[e]&&LST[e][t])||(t==SIG[e]?(t=='pow'?[1,1,2,2,3,3,3]:[1,2,2,3,3,4,4]):[1,2,3]);
+const mono0=e=>[...TY.flatMap(t=>t=='mod'?MODS[e].map(([m,p])=>{const c=mk(e,'mod',p);c.mv=m;return c}):lst(e,t).map(v=>mk(e,t,pv(t,v)))),...neus()];
+const mono=e=>an(wn(mono0(e)));
+const CM={air:['steal',1],fire:['offering',0],water:['reflect',0],earth:['sprout',2]};
+const mixed0=()=>[...TY.flatMap((t,ti)=>[0,1,2,3].map(vi=>{const e=E[(ti+vi)%4];if(t=='mod'){const c=mk(e,'mod',CM[e][1]);c.mv=CM[e][0];return c}return mk(e,t,pv(t,vi+1))})),...neus()];
 const mixed=()=>cv(wn(mixed0()));
 const sortC=a=>a.sort((x,y)=>E.indexOf(x.e)-E.indexOf(y.e)||TY.indexOf(x.t)-TY.indexOf(y.t)||x.p-y.p);
 const ef=c=>c.p;
-const worth=c=>c.p+(c.t=='atk'||c.t=='def'?1:0);
+const wo=c=>c.p+(c.t=='atk'||c.t=='def'?1:0);
+const worth=c=>c.t=='mod'?4:wo(c);
+const MVAL={shift:.5,transmute:.5,swap:.2,offering:2,spark:1,anchor:.5,kindle:.8,reflect:2.5,steal:1.5,sprout:1};
+const str=c=>wo(c)+(c.t=='mod'?(MVAL[c.mv]||0):0);
 const strongPool=()=>[...E.flatMap(mono).filter(c=>c.e!='neu'),...neus()].filter(c=>c.p>=4);
 function makeStock(){const a=[...E.flatMap(mono).filter(c=>c.e!='neu'),...neus()],st=strongPool(),o=[st[rnd(st.length)]];
   while(o.length<4)o.push(a.splice(rnd(a.length),1)[0]);return sortC(o)}
 function fixStock(keep){if(S.stock.some(c=>c.p>=4))return;const st=strongPool(),n=st[rnd(st.length)],w=S.stock.filter(c=>c!==keep).sort((x,y)=>x.p-y.p)[0];S.stock[S.stock.indexOf(w)]=n;sortC(S.stock)}
-const base=c=>c.t=='mod'?Math.max(1,c.p-1):c.p;
-const tyI=c=>TI[c.t]+(c.mv=='shift'?(c.dir<0?'←':c.dir>0?'→':'↔')+'+'+ef(c):c.mv=='disrupt'?'✖−'+ef(c):c.mv?MI[c.mv]:'');
+const base=c=>c.p;const num=c=>c.mv=='offering'&&c.dc==null?'X':base(c);
+const tyI=c=>TI[c.t]+(c.mv=='shift'?(c.dir<0?'←':c.dir>0?'→':'↔')+'+'+ef(c):c.mv?MI[c.mv]:'');
 function eff(cs){const e=[...cs];cs.forEach(c=>{if(c.mv=='swap'){const i=e.indexOf(c);if(i>0)[e[i-1],e[i]]=[e[i],e[i-1]]}});return e}
 function side(e,NL){
   const n=e.length,bonus=Array(n).fill(0),pen=Array(n).fill(0);
   e.forEach((c,i)=>{if(c.t!='mod'||(NL&&NL.has(c)))return;
     if(c.mv=='shift'){const j=i+(c.dir||1);if(j>=0&&j<n)bonus[j]+=ef(c)}
-    else if(c.mv=='disrupt')pen[i]+=ef(c)});
+    else if(0)pen[i]+=0});
   return {bonus,pen};
 }
 function judge(a,b,x,y,na,nb){
@@ -486,11 +572,12 @@ function evalEff(pe,oe,NL){
   const A=side(pe,NL),B=side(oe,NL),rows=[];
   for(let i=0;i<pe.length;i++){
     const a=pe[i],b=oe[i],nt=[];
-    const x=Math.max(0,base(a)+A.bonus[i]-B.pen[i]),y=Math.max(0,base(b)+B.bonus[i]-A.pen[i]);
+    const ra=a.mv=='reflect'&&!(NL&&NL.has(a)),rb=b.mv=='reflect'&&!(NL&&NL.has(b)),ba=ra?base(b):base(a),bb=rb?base(a):base(b);
+    const x=Math.max(0,ba+A.bonus[i]-B.pen[i]),y=Math.max(0,bb+B.bonus[i]-A.pen[i]);
     if(A.bonus[i])nt.push(`+${A.bonus[i]} you`);if(B.bonus[i])nt.push(`+${B.bonus[i]} them`);
     if(B.pen[i])nt.push(`−${B.pen[i]} you`);if(A.pen[i])nt.push(`−${A.pen[i]} them`);
     const na=!!(NL&&NL.has(a)),nb=!!(NL&&NL.has(b)),j=judge(a,b,x,y,na,nb);
-    const bp=[{t:'Card',v:base(a)}],bo=[{t:'Card',v:base(b)}];
+    const bp=[{t:ra?'Reflect (copies their card)':'Card',v:ba}],bo=[{t:rb?'Reflect (copies their card)':'Card',v:bb}];
     if(A.bonus[i])bp.push({t:'Shift from the adjacent card',v:A.bonus[i]});if(B.pen[i])bp.push({t:'Disrupted by their card',v:-B.pen[i]});
     if(B.bonus[i])bo.push({t:'Shift from the adjacent card',v:B.bonus[i]});if(A.pen[i])bo.push({t:'Disrupted by your card',v:-A.pen[i]});
     rows.push({a,b,na,nb,x,y,r:j.r,n:nt.join(' · '),jn:j.n,fn:[],bd:{p:bp,o:bo}});
@@ -499,16 +586,18 @@ function evalEff(pe,oe,NL){
 }
 /* tokens: placed by the player on their played cards */
 const rk=(r,sd)=>sd=='p'?{w:2,d:1,l:0}[r]:{l:2,d:1,w:0}[r];
-function tokenList(cs){return eff(cs).flatMap(c=>{const r=[];if(c.e!='neu')r.push(c.mv=='transmute'?'wild':c.e);if(c.mv=='spark')r.push('wild');return r})}
+function tokenList(cs){return eff(cs).flatMap(c=>{const r=[];if(c.e!='neu')r.push(c.mv=='transmute'?'wild':c.e);if(c.mv=='spark')r.push('wild');if(c.mv=='sprout'&&c.e!='neu')r.push(c.e);return r})}
 const OWNB=false,cardThr=(R,s,i,e,n)=>{const r=R&&R[i],c=r&&(s=='p'?r.a:r.b);return n-(OWNB&&c&&c.e==e?1:0)};
 const NE={p:'o',o:'p'},BURN=['fire','earth','air','water','neu'],BEATS={water:'fire',fire:'earth',earth:'air',air:'water'},SYN={earth:'water',water:'earth',air:'fire',fire:'air'};
 let BASE=null;const MAXT=4;
 let CANON='p';const gid=(s,row,k)=>1e6+k*1e5+((s=='p')==(CANON=='p')?0:1)*1e4+row*10;
-const forbid=()=>false;
+const newPf=()=>({frz:new Set(),mag:new Set(),used:new Set()}),cpPf=p=>({frz:new Set(p.frz),mag:new Set(p.mag),used:new Set(p.used)});let PFX=newPf();
+const forbid=(r,s,e,i)=>PFX.frz.has(s+':'+i);
+const PAIR={frz:['air','water','Freeze'],sow:['air','earth','Sow'],stm:['water','fire','Steam'],mag:['earth','fire','Magma']};
+const prc=(x,g,s,T,rows,b)=>{if(x=='frz'||x=='mag')return [{...b,x}];const room=(sd,to)=>T[sd].filter(t=>t.row==to).length<MAXT&&!forbid(0,sd,0,to);
+  if(x=='sow')return rows.map((_,to)=>to!=g.at&&room(s,to)?{...b,x,to}:null).filter(Boolean);
+  return ['p','o'].flatMap(ts=>T[ts].filter(t=>(t.row/3|0)==(g.at/3|0)&&(ts!=s||t.row!=g.at)).flatMap(t=>rows.map((_,to)=>to!=t.row&&room(ts,to)?{...b,x,ts,id:t.id,to}:null).filter(Boolean)))};
 const prism=(T,s,i)=>E.every(k=>T[s].some(t=>t.row==i&&t.e==k));
-/* does a basic fire burn by side s on slot i need a choice? Only when the foe has 2+ different burnable kinds there.
-   A lone water token cannot be burned (it only shields itself), 2+ water tokens block any burn, a Prism is immune. */
-const burnAsk=(T,s,i)=>{const on=T[NE[s]].filter(t=>t.row==i);if(!on.length||prism(T,NE[s],i))return false;const w=on.filter(t=>t.e=='water').length;if(w>=2)return false;return new Set(on.filter(t=>!(w==1&&t.e=='water')).map(t=>t.e)).size>1};
 const pb=(T,s)=>{const m={};T[s].forEach(t=>{(m[t.row]=m[t.row]||new Set()).add(t.e)});let b=0;Object.values(m).forEach(st=>{b+=[0,0,.6,2,0][st.size]});return b};
 function addFresh(rows,T0,np){
   const T={p:T0.p.map(t=>({...t})),o:T0.o.map(t=>({...t}))};
@@ -524,15 +613,17 @@ const specs=(T,s,R)=>{const L=[],cn=(k,i)=>T[s].filter(t=>t.e==k&&t.row==i).leng
     if(cn('earth',i)>=cardThr(R,s,i,'earth',4)&&fr('earth',i)&&!fl('earth',i,'bu'))L.push({k:'ov',at:i});else if(cn('earth',i)==cardThr(R,s,i,'earth',3)&&fr('earth',i)&&!fl('earth',i,'b3'))L.push({k:'bl',at:i});
     if(n>=cardThr(R,s,i,'air',4)&&af&&!fl('air',i,'thu')&&T[NE[s]].some(t=>(t.row/3|0)==(i/3|0)&&!prism(T,NE[s],t.row)))L.push({k:'th',at:i});
     const nf=T[s].filter(t=>t.e=='fire'&&t.row==i&&t.f).length,ne=T[NE[s]].filter(t=>t.row==i).length;
-    for(let k=0;k<Math.min(nf,ne,1);k++)L.push({k:'burn',at:i,idx:k})});
+    for(let k=0;k<Math.min(nf,ne,1);k++)L.push({k:'burn',at:i,idx:k});
+    const fe=new Set(T[s].filter(t=>t.row==i&&t.f&&!t.x&&E.includes(t.e)).map(t=>t.e)),po=Object.keys(PAIR).filter(x=>fe.has(PAIR[x][0])&&fe.has(PAIR[x][1]));if(po.length&&!PFX.used.has(s+':'+i))L.push({k:'pr',at:i,opts:po})});
   return L};
-let NID=100000;const nid=()=>NID++;
-function paint(rows0,T,ev,gone){
+let PREV=0;const pset=(a,b,c)=>{PREV=1;try{return settle(a,b,c)}finally{PREV=0}};let NID=100000;const nid=()=>NID++;
+function paint(rows0,T,ev,gone){const pf=T.pf||PFX;
   const rows=rows0.map(r=>({...r,fn:[],jn:[...(r.jn||[])],bd:{p:r.bd.p.map(l=>({...l})),o:r.bd.o.map(l=>({...l}))}}));
   for(let g=0;g*3<rows.length;g++){const sg=rows.slice(g*3,g*3+3);if(sg.length<3)continue;const NL=new Set(),tn=[];
     sg.forEach((r,k)=>{const i=g*3+k;
       if(T.o.filter(t=>t.e=='water'&&t.row==i).length>=cardThr(rows0,'o',i,'water',4)){NL.add(r.a);tn.push([i,'o'])}
-      if(T.p.filter(t=>t.e=='water'&&t.row==i).length>=cardThr(rows0,'p',i,'water',4)){NL.add(r.b);tn.push([i,'p'])}});
+      if(T.p.filter(t=>t.e=='water'&&t.row==i).length>=cardThr(rows0,'p',i,'water',4)){NL.add(r.b);tn.push([i,'p'])}
+      if(pf.mag.has('o:'+i))NL.add(r.b);if(pf.mag.has('p:'+i))NL.add(r.a)});
     if(!NL.size)continue;
     evalEff(sg.map(r=>r.a),sg.map(r=>r.b),NL).forEach((q,k)=>{const r=sg[k];r.x=q.x;r.y=q.y;r.n=q.n;r.jn=[...q.jn];r.bd=q.bd;r.na=q.na;r.nb=q.nb});
     tn.forEach(([i,own])=>rows[i].fn.push(`${IC.water} Tide (${own=='p'?'you':'them'}) cancels the opposing card`))}
@@ -550,15 +641,28 @@ function paint(rows0,T,ev,gone){
     const js=[i-1,i+1].filter(j=>j>=0&&j<rows.length&&(j/3|0)==(i/3|0));
     const wc=w==2?(T[sd].find(t=>t.e=='water'&&t.row==i&&t.wn!=null)||{}).wn:null;
     (w>=cardThr(rows,sd,i,'water',3)?js:js.includes(wc)?[wc]:js.sort((m,n)=>(rows[m][a]-rows[m][b])-(rows[n][a]-rows[n][b])||n-m).slice(0,1)).forEach(j=>{rows[j][a]++;rows[j].fn.push(IC.water+' +1 '+nm);rows[j].bd[sd].push({t:'Water neighbour bonus',v:1})})}));
-  rows.forEach((r,i)=>{if(ev)r.fn.push(...ev[i]);rejudge(r)});
+  rows.forEach((r,i)=>{if(ev)r.fn.push(...ev[i]);['p','o'].forEach(sd=>{const w=sd=='p'?'you':'them';(r.fz=r.fz||{})[sd]=pf.frz.has(sd+':'+i);(r.mg=r.mg||{})[sd]=pf.mag.has(sd+':'+i);if(pf.frz.has(sd+':'+i))r.fn.push(`❄ Frozen (${w}): no tokens can be added`);if(pf.mag.has(sd+':'+i))r.fn.push(`${IC.fire} Magma (${w}): card is neutral`)});rejudge(r)});
   return rows;
 }
-function settle(rows0,T0,mv,pv){
+function settle(rows0,T0,mv){
   mv=mv||[];
   const ev=rows0.map(()=>[]),T={p:T0.p.map(t=>({...t})),o:T0.o.map(t=>({...t}))};
   const who=s=>s=='p'?'you':'them',cn=(s,k,at)=>T[s].filter(t=>t.e==k&&t.row==at).length,gone=[];
   [...T.p,...T.o].forEach(t=>{t.nw=t.f?1:0;t.mvd=0;if(!t.f)t.kind=''});
   ['p','o'].forEach(s=>T[s].forEach(t=>{if(t.f&&t.kind=='syn')ev[t.row].push(`✦ ${IC[t.e]} doubled (${who(s)})`)}));
+  const pf=T.pf=cpPf(PFX);
+  mv.filter(m=>m.k=='pr'&&ev[m.at]).forEach(m=>{const s=m.sd,key=s+':'+m.at,e=NE[s],pr=PAIR[m.x];
+    if(!pr||pf.used.has(key))return;
+    const fr=new Set(T[s].filter(t=>t.row==m.at&&t.f&&!t.x&&E.includes(t.e)).map(t=>t.e));if(!fr.has(pr[0])||!fr.has(pr[1]))return;
+    const L=`✦ ${pr[2]} (${who(s)})`;
+    if(m.x=='frz'){pf.frz.add(e+':'+m.at);ev[m.at].push(L+': the opposing card cannot gain tokens')}
+    else if(m.x=='mag'){pf.mag.add(e+':'+m.at);ev[m.at].push(L+': the opposing card is neutral')}
+    else if(m.x=='sow'){const to=m.to;if(to==null||to==m.at||to<0||to>=rows0.length||T[s].filter(t=>t.row==to).length>=MAXT||forbid(0,s,0,to))return;
+      T[s].push({e:'earth',row:to,id:gid(s,m.at,5),nw:1,x:1,kind:'grow'});ev[to].push(`${IC.earth} ${L}: earth token grew here`)}
+    else{const to=m.to,tt=(T[m.ts]||[]).find(t=>t.id==m.id);
+      if(!tt||(tt.row/3|0)!=(m.at/3|0)||(m.ts==s&&tt.row==m.at)||to==null||to<0||to>=rows0.length||to==tt.row||T[m.ts].filter(t=>t.row==to).length>=MAXT||forbid(0,m.ts,0,to))return;
+      tt.row=to;tt.mvd=1;ev[m.at].push(L+': moved a token');ev[to].push(`${IC[tt.e]} moved here by Steam`)}
+    pf.used.add(key)});
   const anc=(s,i)=>((s=='p'?rows0[i].a:rows0[i].b).mv=='anchor'&&cn(NE[s],'water',i)<cardThr(rows0,NE[s],i,'water',4))||prism(T,s,i);
   const shield=(s,i,td)=>{
     let w=!td&&T[s].find(t=>t.e=='water'&&t.row==i&&!t.u);
@@ -583,7 +687,7 @@ function settle(rows0,T0,mv,pv){
     const toks=T[e].filter(t=>t.row==r);if(!toks.length)return;
     if(prism(T,e,r)){ev[r].push(`◈ Prism blocks ${IC.air} Thunder of ${who(m.sd)}`);return}
     ar[0].thu=1;
-    const dests=[g0,g0+1,g0+2].filter(j=>j!=r&&j<rows0.length),dm=mv.find(x=>x.k=='thd'&&x.sd==e&&x.row==r),to=(dm&&dm.to)||{},cn2=j=>T[e].filter(x=>x.row==j).length;
+    const dests=[g0,g0+1,g0+2].filter(j=>j!=r&&j<rows0.length&&!forbid(0,e,0,j)),dm=mv.find(x=>x.k=='thd'&&x.sd==e&&x.row==r),to=(dm&&dm.to)||{},cn2=j=>T[e].filter(x=>x.row==j).length;
     if(!dm&&SCQ)SCQ.req.push({v:e,m:{sd:m.sd,at:m.at,row:r},toks:toks.map(t=>({id:t.id,e:t.e})),dests:[...dests],occ:dests.map(cn2)});
     let lost=0;
     toks.forEach(t=>{let d=to[t.id];if(!dests.includes(d)||cn2(d)>=MAXT){const ok=dests.filter(j=>cn2(j)<MAXT).sort((a,b)=>cn2(a)-cn2(b)||a-b);d=ok.length?ok[0]:null}
@@ -599,11 +703,11 @@ function settle(rows0,T0,mv,pv){
     return shield(e,i,1)};
   const burn=(s,e,i,t0)=>{
     if(prism(T,e,i)){ev[i].push('◈ Prism blocks '+IC.fire);return}
-    const v=t0||(()=>{const on=T[e].filter(t=>t.row==i),w=on.filter(t=>t.e=='water').length,pool=w==1&&on.length>1?on.filter(t=>t.e!='water'):on;return BURN.map(el=>pool.find(t=>t.e==el)).find(Boolean)})();
+    const v=t0||BURN.map(el=>T[e].find(t=>t.row==i&&t.e==el)).find(Boolean);
     if(!v||!T[e].includes(v))return;
     if(ward(e,i,v)){ev[i].push(`${IC.water} blocks ${IC.fire} of ${who(s)}`);return}
     {T[e].splice(T[e].indexOf(v),1);gone.push({s:e,e:v.e,row:i});ev[i].push(`${IC.fire} ${who(s)} burned ${IC[v.e]}`)}};
-  rows0.forEach((_,i)=>['p','o'].forEach(s=>{for(let k=0;k<bn[s][i];k++){if(pv&&burnAsk(T,s,i))continue;const bm=mv.find(m=>m.k=='burn'&&m.sd==s&&m.at==i&&m.idx==k),bt=bm&&T[NE[s]].find(x=>x.id==bm.id&&x.row==i);burn(s,NE[s],i,bt)}}));
+  rows0.forEach((_,i)=>['p','o'].forEach(s=>{for(let k=0;k<bn[s][i];k++){const bm=mv.find(m=>m.k=='burn'&&m.sd==s&&m.at==i&&m.idx==k),bt=bm&&T[NE[s]].find(x=>x.id==bm.id&&x.row==i);if(PREV&&!bm)continue;burn(s,NE[s],i,bt)}}));
   inf.forEach(m=>{const e=NE[m.sd],t=T[e].find(x=>x.id==m.id);if(!t)return;
     const f=T[m.sd].find(x=>x.e=='fire'&&x.row==m.at);if(!f||cn(m.sd,'fire',m.at)<cardThr(rows0,m.sd,m.at,'fire',4))return;f.iu=1;burn(m.sd,e,t.row,t)});
   mv.filter(m=>m.k=='inc'&&cn(m.sd,'fire',m.at)==cardThr(rows0,m.sd,m.at,'fire',3)&&!T[m.sd].some(t=>t.e=='fire'&&t.row==m.at&&t.cu)&&T[m.sd].some(t=>t.e=='fire'&&t.row==m.at&&t.f)).forEach(m=>{const e=NE[m.sd],t=T[e].find(x=>x.id==m.id);if(!t||(t.row/3|0)!=(m.at/3|0))return;
@@ -615,12 +719,12 @@ function settle(rows0,T0,mv,pv){
   const R=paint(rows0,T,ev,gone);R.T=T;return R;
 }
 const cand=(g,s,T,rows)=>{const e=NE[s],b={sd:s,k:g.k,at:g.at},mt=(t,es)=>rows.map((_,to)=>to==t.row||forbid(rows,es,t.e,to)||T[es].filter(x=>x.row==to).length>=MAXT?null:{...b,id:t.id,to}).filter(Boolean);
-  if(g.k=='ov')return rows.map((_,to)=>T[s].filter(x=>x.row==to).length>=MAXT?null:({...b,to})).filter(Boolean);
+  if(g.k=='pr')return g.opts.flatMap(x=>prc(x,g,s,T,rows,b));if(g.k=='ov')return rows.map((_,to)=>T[s].filter(x=>x.row==to).length>=MAXT?null:({...b,to})).filter(Boolean);
   if(g.k=='bl')return rows.map((_,to)=>(to/3|0)!=(g.at/3|0)||T[s].filter(x=>x.row==to).length>=MAXT?null:({...b,to})).filter(Boolean);
   if(g.k=='inc')return T[e].filter(t=>(t.row/3|0)==(g.at/3|0)).map(t=>({...b,id:t.id}));
   if(g.k=='th')return rows.map((_,r)=>r).filter(r=>(r/3|0)==(g.at/3|0)&&T[e].some(t=>t.row==r)&&!prism(T,e,r)).map(r=>({...b,row:r}));
   if(g.k=='fire')return T[e].map(t=>({...b,id:t.id}));
-  if(g.k=='burn')return T[e].filter(t=>t.row==g.at&&t.e!='water').map(t=>({...b,idx:g.idx,id:t.id}));
+  if(g.k=='burn')return T[e].filter(t=>t.row==g.at).map(t=>({...b,idx:g.idx,id:t.id}));
   if(g.k=='wn')return [g.at-1,g.at+1].map(to=>({...b,to}));
   if(g.k=='ag')return T[e].filter(t=>t.e!='earth').flatMap(t=>mt(t,e));
   if(g.k=='am'){const t=T[s].find(x=>x.id==g.id);return t?mt(t,s):[]}const own=T[s].filter(t=>t.row==g.at),air=own.filter(t=>t.e=='air');
@@ -631,8 +735,8 @@ function resolveTok(rows,pl,fixed,T0,q,full){
   ['p','o'].forEach(s=>{if(full||fixed&&(s=='p'||S.duel))return;
     specs(T,s,rows).forEach(g=>{if(q&&(g.k=='am'||g.k=='burn'||g.k=='wn'))return;
       const bl=g.k=='am',Tv=bl?{p:T.p.filter(t=>s=='p'||!t.f),o:T.o.filter(t=>s=='o'||!t.f)}:T,mv0=bl?mv.filter(m=>m.k!='am'||m.sd==s):mv;
-      let best=null,bs=sc(settle(rows,Tv,mv0),s);
-      cand(g,s,T,rows).forEach(m=>{const v=sc(settle(rows,Tv,q?[...mv0,m]:withResp(rows,Tv,mv0,m)),s);if(v>bs){bs=v;best=m}});
+      const b0=settle(rows,Tv,mv0),mg=i=>{const r=b0[i];return r?(s=='p'?r.x-r.y:r.y-r.x):0},sfr=m=>T[m.ts].find(t=>t.id==m.id).row;let best=null,bs=sc(b0,s);
+      cand(g,s,T,rows).filter(m=>!(q&&m.x=='stm')||(m.ts==s?mg(m.to)<=1&&mg(sfr(m))>=1:mg(sfr(m))<=1&&mg(m.to)>=1)).forEach(m=>{const v=sc(settle(rows,Tv,q?[...mv0,m]:withResp(rows,Tv,mv0,m)),s)+(m.x=='frz'?.6:0);if(v>bs){bs=v;best=m}});
       if(best)mv.push(best)})});
   if(!q&&!full)addScatter(rows,T,mv,(fixed&&!S.duel)?['o']:['p','o']);
   const R=settle(rows,T,mv);R.mv=mv;return R;
@@ -641,7 +745,7 @@ function resolveTok(rows,pl,fixed,T0,q,full){
 /* ===== v0.23: Thunder scatter helpers ===== */
 let SCQ=null;
 function scatterPick(rows,T,mv,m){
-  const v=NE[m.sd],r=m.row,g0=(m.at/3|0)*3,dests=[g0,g0+1,g0+2].filter(j=>j!=r&&j<rows.length),toks=T[v].filter(t=>t.row==r);
+  const v=NE[m.sd],r=m.row,g0=(m.at/3|0)*3,dests=[g0,g0+1,g0+2].filter(j=>j!=r&&j<rows.length&&!forbid(0,v,0,j)),toks=T[v].filter(t=>t.row==r);
   if(!toks.length||!dests.length)return null;
   let best=null,bs=-1e9;const n=Math.pow(dests.length,toks.length);
   for(let c=0;c<n;c++){const to={};let x=c;toks.forEach(t=>{to[t.id]=dests[x%dests.length];x=Math.floor(x/dests.length)});
@@ -652,13 +756,13 @@ function addScatter(rows,T,mv,vs){mv.filter(m=>m.k=='th').forEach(m=>{const v=NE
 function pendingScatter(mv){const T=addFresh(S.allrows,S.T,S.fxp);SCQ={req:[]};let r=[];try{settle(S.allrows,T,mv)}finally{r=SCQ.req;SCQ=null}return r}
 function scStart(q){const c=[...q.occ],to={};q.toks.forEach(t=>{let bi=-1;c.forEach((n,j)=>{if(n<MAXT&&(bi<0||n<c[bi]))bi=j});if(bi>=0){to[t.id]=q.dests[bi];c[bi]++}else to[t.id]=q.dests[0]});S.sc.cur=q;S.sc.to=to}
 function sendThd(){S.ph='wait';sealSend('s:'+S.r,{thd:S.sc.thd.map(m=>({row:m.row,to:m.to}))});render()}
-const bdest=(s,g)=>S.view.map((_,i)=>i).filter(i=>S.T[s].filter(t=>t.row==i).length<MAXT&&(g.k!=3||(i/3|0)==(g.row/3|0)));
+const bdest=(s,g)=>S.view.map((_,i)=>i).filter(i=>!forbid(0,s,0,i)&&S.T[s].filter(t=>t.row==i).length<MAXT&&(g.k!=3||(i/3|0)==(g.row/3|0)));
 const grp=(fn,V)=>(V||S.view).map((r,i)=>(i%3==0?`<h2>Round ${rom(i/3+1)}${(i/3|0)<S.r?badge(i):''}</h2>`:'')+fn(r,i)).join('');
 const tokAll=P=>[0,1,2].flatMap(r=>tokenList(P.slice(r*3,r*3+3)));
 function aiPlace(rows,toks,sd,opp=[],fin){const thr=fin?.01:1.2;
   const score=rs=>pb(rs.T,sd)*.3+mscore(rs,sd);
   const full=(pl,i)=>(BASE||S.T)[sd].filter(t=>t.row==i).length+pl.filter(t=>t.row==i).length>=MAXT;
-  const ev=pl=>score(resolveTok(rows,{p:sd=='p'?pl:opp,o:sd=='o'?pl:opp},0,0,1));
+  const ev=pl=>{const R=resolveTok(rows,{p:sd=='p'?pl:opp,o:sd=='o'?pl:opp},0,0,1);return score(R)+.6*R.mv.filter(m=>m.x=='frz'&&m.sd==sd).length};
   const tryAll=(ti,base)=>{let best=null,bs=-1e9;
     (toks[ti]=='wild'?E:[toks[ti]]).forEach(e=>rows.forEach((_,i)=>{if(forbid(rows,sd,e,i)||full(base,i))return;
       const m={e,row:i,ti,id:-1-ti},v=ev([...base,m]);if(v>bs){bs=v;best=m}}));
@@ -670,7 +774,13 @@ function aiPlace(rows,toks,sd,opp=[],fin){const thr=fin?.01:1.2;
       if(ok)tryS(set);
       if(on.length+2<=MAXT)E.forEach(e=>{const ks=toks.map((t,j)=>t==e?j:-1).filter(j=>j>=0);if(ks.length>=2)tryS(ks.slice(0,2).map(k=>({e,row:i,ti:k,id:-1-k})))})});
     return best};
+  const pairB=()=>{let best=null,bv=now;const OWN=(BASE||S.T)[sd],taken=new Set(pl.map(x=>x.ti));
+    rows.forEach((_,i)=>{if(PFX.used.has(sd+':'+i)||forbid(rows,sd,0,i)||OWN.filter(t=>t.row==i).length+pl.filter(t=>t.row==i).length+2>MAXT)return;
+      Object.values(PAIR).forEach(([a,b])=>{const used=new Set(taken),set=[];
+        for(const e of [a,b]){let k=toks.findIndex((t,j)=>t==e&&!used.has(j));if(k<0)k=toks.findIndex((t,j)=>t=='wild'&&!used.has(j));if(k<0)return;used.add(k);set.push({e,row:i,ti:k,id:-1-k})}
+        const v=ev([...pl,...set]);if(v>bv+.3){bv=v;best=set}})});return best};
   const bs0=bun();if(bs0){pl.push(...bs0);now=ev(pl)}
+  const pr0=pairB();if(pr0){pl.push(...pr0);now=ev(pl)}
   toks.forEach((_,ti)=>{if(pl.some(x=>x.ti==ti))return;const b=tryAll(ti,pl);if(b&&b.v>now+thr){pl.push(b.m);now=b.v}});
   for(let pass=0;pass<2;pass++){let ch=false;
     for(let k=0;k<pl.length;k++){const t=pl[k],rest=pl.filter((_,j)=>j!=k),b=tryAll(t.ti,rest);
@@ -682,31 +792,36 @@ function aiPlace(rows,toks,sd,opp=[],fin){const thr=fin?.01:1.2;
 /* opponent intelligence: 0 novice, 1 cunning, 2 shrewd, 3 master (final trial) */
 const SKILL=['a novice who plays by whim','cunning, and plays the odds','shrewd, and reads your cards and tokens','a master who knows your deck and plans ahead'];
 const PRIOR=[1,2,2,3,3,4].map(p=>({e:'fire',t:'pow',p}));
-function npcChoose(){
-  const hand=S.ohand,lv=S.lv;
+const mb=c=>c.mv=='steal'?(stealOpts(S.T,'o').length?.9:0):({kindle:.5,spark:.7,anchor:.3,transmute:.3,sprout:.7}[c.mv]||0);
+const offOpts=c=>{const av=[...S.ohand.filter(x=>x!==c),...(S.opile.length?[S.opile[0]]:[])].sort((x,y)=>str(x)-str(y));return Array.from({length:av.length+1},(_,n)=>({ids:av.slice(0,n).map(x=>x.id),cost:av.slice(0,n).reduce((t,x)=>t+str(x)*.3,0),c:{...c,p:n,dc:n}}))};
+function npcChoose(){S.npcOffMap={};const b=npcChoose0();S.npcOff=[];
+  if(b.mv=='offering'){let ids=S.npcOffMap[b.id];if(!ids){const av=[...S.ohand.filter(x=>x!==b),...(S.opile.length?[S.opile[0]]:[])].sort((x,y)=>str(x)-str(y)),n=S.lv==0?Math.min(av.length,rnd(3)):0;ids=av.slice(0,n).map(x=>x.id)}S.npcOff=ids}
+  return b}
+function npcChoose0(){
+  const lv=S.lv,hand=(S.r==0&&S.ohand.some(c=>c.mv!='steal'))?S.ohand.filter(c=>c.mv!='steal'):S.ohand;
   if(lv==0||hand.length==1)return hand[rnd(hand.length)];
   hand.forEach(c=>c.dir=S.k<2?1:-1);
   if(Math.random()<[0,.3,.1,0][lv])return hand[rnd(hand.length)];
-  let pool=lv>=3?S.deck.filter(c=>!S.played.includes(c)):[...S.played,...PRIOR];
+  let pool=lv>=3?S.deck.filter(c=>!S.played.includes(c)&&!S.pdisc.includes(c)):[...S.played,...PRIOR];
   if(!pool.length)pool=PRIOR;
-  const N=[0,3,5,14][lv],samples=Array.from({length:N},()=>pool[rnd(pool.length)]),lam=lv==3?.2:.3;
+  const N=[0,3,5,14][lv],samples=Array.from({length:N},()=>pool[rnd(pool.length)]).map(o=>o.mv=='offering'&&o.dc==null?{...o,p:2,dc:2}:o),lam=lv==3?.2:.3;
   /* slot-by-slot state of this round, from the foe's side */
   const nw=S.rows.filter(r=>r.r=='l').length,nl=S.rows.filter(r=>r.r=='w').length,decided=lv>=2&&S.k>=1&&(nw>=2||nl>=2||(S.k==2&&(nw==2||nl==2)));
   if(decided&&S.k==2){
     /* the round is settled: spend the cheapest card, keep strong ones for later rounds (its token is still useful) */
-    return [...hand].sort((a,b)=>(worth(a)-(a.e!='neu'?1:0))-(worth(b)-(b.e!='neu'?1:0)))[0];
+    return [...hand].sort((a,b)=>(wo(a)-(a.e!='neu'?1:0))-(wo(b)-(b.e!='neu'?1:0)))[0];
   }
-  const val=c=>{
+  const val=c=>{if(c.mv=='offering'&&c.dc==null){let bv=-1e9,bi=[];offOpts(c).forEach(o=>{const v=val(o.c)-o.cost;if(v>bv){bv=v;bi=o.ids}});S.npcOffMap[c.id]=bi;return bv}
     let tot=0;
     samples.forEach(o=>{
-      if(lv==1){const a=base(c),b=base(o);tot+=a>b?1:a==b?.5:0;return}
+      if(lv==1){const a=c.mv=='reflect'?base(o):base(c),b=o.mv=='reflect'?base(c):base(o);tot+=a>b?1:a==b?.5:0;return}
       const rows=evalRound([...S.pcs,o],[...S.ocs,c]);
       rows.forEach(r=>{tot+=rk(r.r,'o')*1.5+Math.max(-3,Math.min(3,r.y-r.x))*.25});
       /* winning round I or II also earns a neutral token, so rounds are worth a bit more early */
       tot+=rk(roundRes(tally(rows)),'o')*(S.k==2?10:3)*(S.r<2?1.15:1);
     });
     const dec=S.k==2&&nw==1&&nl==1;
-    return tot/N-lam*worth(c)*(dec?.4:1)+(lv>=2&&c.e!='neu'?.8:0)+(lv>=2&&c.mv?({kindle:.5,spark:.7,anchor:.3,transmute:.3}[c.mv]||0):0)+(lv>=3&&c.e!='neu'&&!S.ocs.some(x=>x.e==c.e)?.3:0);
+    return tot/N-lam*wo(c)*(dec?.4:1)+(lv>=2&&c.e!='neu'?.8:0)+(lv>=2&&c.mv?mb(c):0)+(lv>=3&&c.e!='neu'&&!S.ocs.some(x=>x.e==c.e)?.3:0);
   };
   let best=hand[0],bs=-1e9;hand.forEach(c=>{const v=val(c);if(v>bs){bs=v;best=c}});
   return best;
@@ -739,15 +854,15 @@ function tradeOrder(N,k=4){
 }
 function growT(T,n,R){/* Roots: +1 earth token per round on a card with 2+ earth. A card grows at most once per round (Roots, Bloom or Overgrowth, whichever came first) and Roots never chains into Bloom/Overgrowth. */
   ['p','o'].forEach(s=>{for(let i=0;i<n;i++){const c=T[s].filter(t=>t.row==i),ne=c.filter(t=>t.e=='earth').length;
-    if(ne>=cardThr(R,s,i,'earth',2)&&c.length<MAXT&&!c.some(t=>t.rg))T[s].push({e:'earth',row:i,id:gid(s,i,1)+c.length*.01,g:1,nw:1,kind:'grow'})}});
+    if(ne>=cardThr(R,s,i,'earth',2)&&c.length<MAXT&&!forbid(0,s,0,i)&&!c.some(t=>t.rg))T[s].push({e:'earth',row:i,id:gid(s,i,1)+c.length*.01,g:1,nw:1,kind:'grow'})}});
   ['p','o'].forEach(s=>T[s].forEach(t=>{delete t.rg}));return []}
 const repaint=()=>{S.view=paint(S.allrows,{p:S.T.p.map(t=>({...t})),o:S.T.o.map(t=>({...t}))})};
 const nextRound=()=>{S.r++;newRound();S.ph='play';render()};
-function bloomApply(s,from,to,k){k=k||4;if(to<0)return;const fl=k==3?'b3':'bu',w=S.T[s].find(t=>t.e=='earth'&&t.row==from&&!t[fl]);if(!w||S.T[s].filter(t=>t.row==to).length>=MAXT||(k==3&&(to/3|0)!=(from/3|0)))return;w[fl]=1;S.T[s].push({e:'earth',row:to,id:gid(s,from,k==3?3:2),nw:1,x:1,kind:'grow'})}
+function bloomApply(s,from,to,k){k=k||4;if(to<0)return;const fl=k==3?'b3':'bu',w=S.T[s].find(t=>t.e=='earth'&&t.row==from&&!t[fl]);if(!w||forbid(0,s,0,to)||S.T[s].filter(t=>t.row==to).length>=MAXT||(k==3&&(to/3|0)!=(from/3|0)))return;w[fl]=1;S.T[s].push({e:'earth',row:to,id:gid(s,from,k==3?3:2),nw:1,x:1,kind:'grow'})}
 function bloomAuto(s,from,kk){let best=-1,bs=1e9;const ok=bdest(s,{k:kk||4,row:from});S.view.forEach((r,i)=>{if(!ok.includes(i))return;const m=s=='p'?r.x-r.y:r.y-r.x,k=m==0?0:m==-1?1:m==-2?2:m<-2?4:5+m;if(k<bs){bs=k;best=i}});return best}
 function autoMatch(da,db){
   const pa=[...da].sort(()=>Math.random()-.5),pb=[...db].sort(()=>Math.random()-.5),P=pa.slice(0,9),O=pb.slice(0,9);
-  let raw=[],rows=[],car={p:[],o:[]},uq=1000;BASE={p:[],o:[]};
+  const svPf=PFX;PFX=newPf();let raw=[],rows=[],car={p:[],o:[]},uq=1000;BASE={p:[],o:[]};
   for(let r=0;r<3;r++){
     raw.push(...evalRound(P.slice(r*3,r*3+3),O.slice(r*3,r*3+3)));
     const tp=[...car.p,...tokenList(P.slice(r*3,r*3+3))],to=[...car.o,...tokenList(O.slice(r*3,r*3+3))];
@@ -755,10 +870,10 @@ function autoMatch(da,db){
     const pp=aiPlace(raw,tp,'p',[],r==2),po=aiPlace(raw,to,'o',pp,r==2);
     car.p=tp.filter((_,i)=>!pp.some(t=>t.ti==i));car.o=to.filter((_,i)=>!po.some(t=>t.ti==i));
     pp.forEach(t=>t.id=uq++);po.forEach(t=>t.id=uq++);
-    rows=resolveTok(raw,{p:pp,o:po});BASE=rows.T;if(r<2)growT(BASE,raw.length,raw);if(r<2){const qb=roundRes(tally(rows.slice(r*3,r*3+3)));if(qb=='w')car.p.push('neu');else if(qb=='l')car.o.push('neu')}
+    rows=resolveTok(raw,{p:pp,o:po});BASE=rows.T;if(rows.T.pf)PFX=cpPf(rows.T.pf);if(r<2)growT(BASE,raw.length,raw);if(r<2){const qb=roundRes(tally(rows.slice(r*3,r*3+3)));if(qb=='w')car.p.push('neu');else if(qb=='l')car.o.push('neu')}
   }
   BASE=null;
-  let ra=0,rb=0,mp=0;
+  PFX=svPf;let ra=0,rb=0,mp=0;
   for(let r=0;r<3;r++){const t=tally(rows.slice(r*3,r*3+3)),res=roundRes(t);if(res=='w')ra++;if(res=='l')rb++;mp+=t.pt-t.ot}
   return {aw:ra>rb||(ra==rb&&mp>0),ra,rb,la:pa.slice(0,4),lb:pb.slice(0,4)};
 }
@@ -811,16 +926,16 @@ fire:()=>`${rays()}<circle cx="100" cy="118" r="30" fill="#c0402a" ${st(2.4)}/><
 <rect x="42" y="60" width="9" height="154" fill="#c0402a" ${st(2.2)}/><rect x="149" y="60" width="9" height="154" fill="#c0402a" ${st(2.2)}/><rect x="36" y="88" width="128" height="7" fill="#c0402a" ${st(2)}/>
 <path d="M26 58Q100 76 174 58L170 72Q100 88 30 72Z" fill="${I}"/>`,
 water:()=>`<g fill="${CR}" ${st(1.4)}><circle cx="62" cy="80" r="3"/><circle cx="70" cy="68" r="2"/><circle cx="140" cy="92" r="3.5"/><circle cx="132" cy="76" r="2"/></g>
-<rect x="96" y="92" width="8" height="78" rx="3" fill="${CR}" ${st(2)}/><path d="M72 88V118Q72 138 100 138Q128 138 128 118V88H119V117Q119 128 100 128Q81 128 81 117V88Z" fill="${CR}" ${st(2)}/>
-<path d="M100 66L109 92H91Z" fill="${CR}" ${st(2)}/><path d="M72 76L80 92H64Z" fill="${CR}" ${st(2)}/><path d="M128 76L136 92H120Z" fill="${CR}" ${st(2)}/><path d="M96 108H104M96 116H104" ${st(1.2)}/>
+<path d="M62 102L100 66L138 102Z" fill="${CR}" ${st(2)}/><path d="M64 105H136V113H64Z" fill="${CR}" ${st(2)}/><path d="M70 113H80V147H70ZM88 113H98V147H88ZM106 113H116V147H106ZM124 113H134V147H124Z" fill="${CR}" ${st(2)}/><path d="M60 147H140V156H60Z" fill="${CR}" ${st(2)}/>
+<circle cx="100" cy="90" r="6" fill="#1f3a6e" ${st(1.6)}/>
 <rect x="30" y="158" width="140" height="36" fill="url(#curl)"/><rect x="30" y="196" width="140" height="16" fill="${I}" opacity=".5"/><rect x="30" y="196" width="140" height="16" fill="url(#mea)"/>`,
 air:()=>`<path d="${braid(0)}" fill="none" stroke="${I}" stroke-width="8"/><path d="${braid(0)}" fill="none" stroke="#c9ccd8" stroke-width="4"/><path d="${braid(Math.PI)}" fill="none" stroke="${I}" stroke-width="8"/><path d="${braid(Math.PI)}" fill="none" stroke="#a8abc0" stroke-width="4"/>
-<path d="M118 62L96 104L110 104L92 150" fill="none" stroke="#f3d96a" stroke-width="5" ${st(0).replace('stroke="'+I+'" stroke-width="0" ','')}/><path d="M80 66L96 96L88 100L100 128" fill="none" stroke="#f3d96a" stroke-width="3" stroke-linecap="round"/>
-<rect x="95" y="118" width="10" height="56" rx="3" fill="#8a5a2e" ${st(2)}/><path d="M95 130H105M95 138H105M95 146H105M95 154H105" ${st(1)}/><rect x="72" y="86" width="56" height="36" rx="5" fill="#cfd3de" ${st(2.4)}/><path d="M72 92H128M72 116H128" ${st(1)}/><path d="M86 104Q93 96 100 104T114 104" fill="none" ${st(1.4)}/><circle cx="100" cy="180" r="4" fill="none" ${st(1.6)}/>`,
+<path d="M70 176V112Q70 66 100 66Q130 66 130 112V176" fill="none" stroke="${I}" stroke-width="13" stroke-linecap="round"/><path d="M70 176V112Q70 66 100 66Q130 66 130 112V176" fill="none" stroke="#c9ccd8" stroke-width="7" stroke-linecap="round"/><path d="M82 176V114Q82 80 100 80Q118 80 118 114V176" fill="none" stroke="${I}" stroke-width="3"/><path d="M100 104V158M100 112L120 128L100 144" fill="none" stroke="#f3d96a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+`,
 earth:()=>`<rect x="30" y="196" width="140" height="18" fill="#3f7a3a" ${st(2)}/><path d="M34 205q8-6 16 0t16 0t16 0t16 0t16 0t16 0t16 0" fill="none" stroke="#bcd68a" stroke-width="1.6"/>
 <g ${st(1.6)} fill="none">${[0,1,2].map(i=>`<g transform="translate(${52+i*34} 0)"><ellipse cx="9" cy="184" rx="7" ry="3.5" fill="${CR}"/><circle cx="9" cy="184" r="1.6" fill="${I}"/><path d="M22 184l4-4 4 4 4-4 4 4"/></g>`).join('')}</g>
 <path d="M100 84Q60 68 32 80L36 86Q58 80 82 90L90 94Z" fill="#2f6fb0" ${st(2)}/><path d="M100 84Q140 68 168 80L164 86Q142 80 118 90L110 94Z" fill="#2f6fb0" ${st(2)}/><path d="M46 84L74 92M52 78L80 88M130 92L158 84M122 88L150 78" ${st(1.2)}/><circle cx="100" cy="86" r="9" fill="#c0402a" ${st(2.2)}/>
-<ellipse cx="100" cy="116" rx="13" ry="18" fill="none" stroke="${I}" stroke-width="11" stroke-linecap="round"/><ellipse cx="100" cy="116" rx="13" ry="18" fill="none" stroke="#e3b73e" stroke-width="7"/><rect x="94" y="132" width="12" height="52" fill="#e3b73e" ${st(2)}/><rect x="76" y="144" width="48" height="10" fill="#e3b73e" ${st(2)}/>
+<path d="M68 184L78 100H122L132 184Z" fill="#e3b73e" ${st(2.2)}/><path d="M92 184V136H108V184Z" fill="${I}"/><path d="M80 112H120" ${st(1.6)}/>
 <g ${st(2)}><path d="M52 190V120" stroke-width="4" stroke="#3f7a3a"/><path d="M52 120Q40 112 38 100M52 120Q52 106 52 98M52 120Q64 112 66 100" fill="none" stroke="#3f7a3a" stroke-width="3"/><path d="M148 190V120" stroke-width="4" stroke="#3f7a3a"/><path d="M148 120Q136 112 134 100M148 120Q148 106 148 98M148 120Q160 112 162 100" fill="none" stroke="#3f7a3a" stroke-width="3"/></g>`,
 neu:()=>`<path d="M100 50Q108 119 176 127Q108 135 100 204Q92 135 24 127Q92 119 100 50Z" fill="#a89c86" ${st(2.6)}/><path d="M100 50Q108 119 176 127Q108 135 100 204Z" fill="url(#hat)" opacity=".6"/><path d="M100 66Q103 112 100 127Q96 112 100 66Z" fill="#d8cdb4"/><circle cx="100" cy="127" r="5" fill="#d8cdb4" ${st(1.6)}/>`};
 const ICO=(ty,d,x)=>{const f=`fill="${d.c}" ${st(1.6)}`,s=ty=='ATTACK'?`<g transform="rotate(45 12 12)"><path d="M12 0L15.500 4V15H8.500V4Z" ${f}/><rect x="5" y="15" width="14" height="3.200" ${f}/><rect x="10" y="18" width="4" height="6" ${f}/></g>`:ty=='DEFENSE'?`<path d="M12 1L21 4.500V12C21 18 17 21.500 12 23.500C7 21.500 3 18 3 12V4.500Z" ${f}/><path d="M12 5V20" fill="none" ${st(1.2)}/>`:ty=='POWER'?`<polygon points="${Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,r=i%2?5:11.5;return (12+Math.cos(a)*r).toFixed(1)+','+(12.5+Math.sin(a)*r).toFixed(1)}).join(' ')}" ${f}/>`:`<path d="M10 1Q11 9 19 10Q11 11 10 19Q9 11 1 10Q9 9 10 1Z" ${f}/><path d="M19 15Q19.500 18.500 23 19Q19.500 19.500 19 23Q18.500 19.500 15 19Q18.500 18.500 19 15Z" ${f}/>`;return `<g transform="translate(${x} 231) scale(.85)">${s}</g>`};
@@ -860,6 +975,10 @@ fire:c=>Array.from({length:12},(_,i)=>{const a=i*Math.PI/6,w=.2;return `<polygon
 water:c=>`<rect x="30" y="24" width="4" height="24" rx="1.5" fill="${c}" ${st(1.6)}/><path d="M20 18V29Q20 38 32 38Q44 38 44 29V18H40V28Q40 34 32 34Q24 34 24 28V18Z" fill="${c}" ${st(1.6)}/><path d="M32 11L36 23H28Z" fill="${c}" ${st(1.6)}/><path d="M20 12L23 20H17Z" fill="${c}" ${st(1.4)}/><path d="M44 12L47 20H41Z" fill="${c}" ${st(1.4)}/>`,
 earth:c=>`<ellipse cx="32" cy="22" rx="6" ry="8" fill="none" stroke="${I}" stroke-width="7.5"/><ellipse cx="32" cy="22" rx="6" ry="8" fill="none" stroke="#e3b73e" stroke-width="4.5"/><rect x="29" y="29" width="6" height="20" fill="#e3b73e" ${st(1.6)}/><rect x="21" y="34" width="22" height="5" fill="#e3b73e" ${st(1.6)}/>`,
 air:c=>`<polygon points="38,12 29,28 34,28 27,44 40,24 34,24" fill="#f3d96a" ${st(1.4)}/><rect x="30" y="31" width="4" height="18" rx="1" fill="#8a5a2e" ${st(1.6)}/><rect x="20" y="18" width="24" height="14" rx="2" fill="#cfd3de" ${st(2)}/><path d="M20 23H44M20 28H44" ${st(1)}/>`};
+EM.fire=c=>`<g fill="none" stroke="${c}" stroke-width="4.5" stroke-linecap="round"><path d="M13 18Q32 25 51 18"/><path d="M18 27H46" stroke-width="3"/><path d="M23 25V48M41 25V48"/></g>`;
+EM.water=c=>`<g fill="${c}" ${st(1.6)}><path d="M12 28L32 13L52 28Z"/><path d="M14 31H50V35H14Z"/><path d="M17 35H21V47H17ZM26 35H30V47H26ZM35 35H39V47H35ZM44 35H48V47H44Z"/><path d="M13 47H51V51H13Z"/></g>`;
+EM.earth=c=>`<g ${st(1.6)} fill="${c}"><path d="M15 52L22 20H42L49 52Z"/><path d="M28 52V37H36V52Z" fill="#efe0b5"/><path d="M21 26H43" stroke="#efe0b5" stroke-width="2"/></g>`;
+EM.air=c=>`<g fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round"><path d="M16 52V30Q16 12 32 12Q48 12 48 30V52" stroke-width="5.5"/><path d="M22 52V31Q22 19 32 19Q42 19 42 31V52" stroke-width="2"/><path d="M32 26V48M32 30L40 37L32 44" stroke-width="3.2"/><path d="M12 52H52" stroke-width="3"/></g>`;
 const star=(x,y,r)=>`<path transform="translate(${x} ${y}) scale(${r/32})" d="M0 -30Q2 -2 30 0Q2 2 0 30Q-2 2 -30 0Q-2 -2 0 -30Z" fill="#a89c86" ${st(2)}/>`;
 const medal=(k,x,y,r,op=1,an=0)=>`<g${an?` class="${an==2?'pu':'fl'}"`:''}><g opacity="${op}" transform="translate(${x-r} ${y-r}) scale(${r/32})"><circle cx="32" cy="32" r="29" fill="${D[k].c}" ${st(2.6)}/><circle cx="32" cy="32" r="22" fill="${D[k].p}" ${st(1.8)}/>${k=='neu'?'':EM[k](D[k].c)}</g></g>`;
 const mixc=(cs,w)=>{const t=w.reduce((a,b)=>a+b,0)||1;return '#'+[0,1,2].map(j=>Math.round(cs.reduce((s,c,i)=>s+parseInt(c.slice(1+j*2,3+j*2),16)*w[i],0)/t).toString(16).padStart(2,'0')).join('')};
@@ -927,7 +1046,8 @@ const svgW=(art,fr,l,cap='')=>`<svg viewBox="0 0 400 300" role="img" aria-label=
 ;return{defs,SC,svgW,frame,capH,battle,D}})();
 const ANIM=!matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.querySelector('body>svg defs').insertAdjacentHTML('beforeend',ART4.defs+STORY.defs);
-E.forEach(e=>AI[e]=ART4.inner(e));
+const GATE=e=>{const C={fire:'#b3321f',water:'#1f3a6e',earth:'#3f7a3a',air:'#5a4a7a'}[e],P={fire:'#f2dfbb',water:'#e4e0cd',earth:'#efe0b5',air:'#e3dbe0'}[e],I='#1d130b',k=`stroke='${I}' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'`,G={fire:`<g fill='none' stroke='${C}' stroke-width='4.5' stroke-linecap='round'><path d='M13 18Q32 25 51 18'/><path d='M18 27H46' stroke-width='3'/><path d='M23 25V48M41 25V48'/></g>`,water:`<g fill='${C}' ${k}><path d='M12 28L32 13L52 28Z'/><path d='M14 31H50V35H14Z'/><path d='M17 35H21V47H17ZM26 35H30V47H26ZM35 35H39V47H35ZM44 35H48V47H44Z'/><path d='M13 47H51V51H13Z'/></g>`,air:`<g fill='none' stroke='${C}' stroke-linecap='round' stroke-linejoin='round'><path d='M16 52V30Q16 12 32 12Q48 12 48 30V52' stroke-width='5.5'/><path d='M22 52V31Q22 19 32 19Q42 19 42 31V52' stroke-width='2'/><path d='M32 26V48M32 30L40 37L32 44' stroke-width='3.2'/><path d='M12 52H52' stroke-width='3'/></g>`,earth:`<g ${k} fill='${C}'><path d='M15 52L22 20H42L49 52Z'/><path d='M28 52V37H36V52Z' fill='${P}'/><path d='M21 26H43' stroke='${P}' stroke-width='2'/></g>`};return `<g filter='url(#fine)'><circle cx='32' cy='32' r='29' fill='${C}' stroke='${I}' stroke-width='2.6'/><circle cx='32' cy='32' r='23' fill='${P}' stroke='${I}' stroke-width='1.6'/>${G[e]}</g>`};
+E.forEach(e=>AI[e]=GATE(e));
 const art=(e,c='')=>`<svg class="art4 ${c}" viewBox="0 0 64 64" aria-hidden="true">${AI[e]}</svg>`;
 /* how-to illustrations */
 const cd=(x,y,n,e)=>`<g transform="translate(${x} ${y})"><rect width="48" height="66" rx="6" style="fill:var(--${e});stroke:var(--gold);stroke-width:2.5"/><rect x="7" y="16" width="34" height="36" rx="12" style="fill:var(--card);stroke:var(--ink);stroke-width:1.5"/><text x="24" y="43" text-anchor="middle" style="font:700 24px Cinzel,serif;fill:var(--${e})">${n}</text><svg x="4" y="2" width="14" height="14" viewBox="0 0 64 64">${AI[e]}</svg></g>`;
@@ -951,6 +1071,8 @@ ${[['Play cards','A trial has 3 rounds of 3 slots. In each slot, you and your fo
 <div class="ctp"><div>${TI.atk} <b>Attack</b><br>wins ties</div><div>${TI.def} <b>Defense</b><br>a loss by 1 becomes a draw</div><div>${TI.pow} <b>Power</b><br>just a big number</div><div>${TI.mod} <b>Modifier</b><br>special effect</div></div>
 <h2>Blend</h2>
 <div class="stp4"><div class="sb"><p>Put tokens of different elements on the same card. Two different elements give that card +1, three different elements give it +2. Four different elements is a Prism, which has its own bonus and gets no Blend on top. Repeats of an element and neutral tokens do not count.</p>${ILL[5]}</div></div>
+<h2>Pair effects</h2>
+<div class="stp4"><div class="sb"><p>Place new tokens of two different elements on one card and you may trigger one effect, once per card (you choose if several fit). <b>Freeze</b> (air + water): the foe can no longer add tokens to the opposing card. <b>Sow</b> (air + earth): grow an earth token on a card you already played. <b>Steam</b> (water + fire): move any token of this round, except those on this card, to any card. <b>Magma</b> (earth + fire): the opposing card becomes neutral. Freeze and Magma last for the rest of the game.</p></div></div>
 <h2>The Prism</h2>
 <div class="stp4"><div class="sb"><p>Put one fire, water, earth and air token on the same card. Every token there counts double, your foe cannot burn or move them, and your other 2 cards that round get +2. Hard to build, and it wins games.</p>${ILL[4]}</div></div>`;
 /* element data for the picker */
@@ -976,20 +1098,20 @@ const sEW=['Earth on a Water card','1 earth token',['water',['earth'],['g','eart
 const PRI=(e,u)=>['Prism','1 of each element',[e,['fire','water','earth','air'],['nb','+2','gold']],'All 4 tokens count double (+2 each), your foe cannot burn or move them, and your other 2 cards that round get +2. Your deck only makes '+e+' tokens: get the rest from '+(u?u+' (wild tokens) and from trades.':'trades (wild tokens come from Transmute and Spark cards).'),' prism'];
 const ELD={
 fire:{tag:'Attack. Wins ties and burns enemy tokens.',
- deck:['7 Attack cards (1 to 4): they win ties','3 each of Defense, Power and Modifier','Modifiers: Shift, Transmute, Swap','Plus 4 neutral cards (no token, bigger numbers)'],
- tok:[['Burn','1 fire token',['fire',['fire'],['x','earth']],'A new fire token burns one enemy token on the same slot (your choice). A card burns at most one token per round; extra fire tokens are plain +1.'],['Incendio','3 fire tokens',['fire',['fire','fire','fire'],['x','earth']],'Once per card: burns any enemy token in the same round as this card. Needs a new fire token this round.'],['Inferno','4 fire tokens',['fire',R4('fire'),['x','earth']],'Once per card: burns any enemy token on the board. With 4 tokens, Inferno replaces Incendio.']],
- syn:[sFA,sAF,PRI('fire','Transmute cards')]},
+ deck:['7 Attack cards (1 to 4): they win ties','3 each of Defense, Power and Modifier','Modifiers: Offering (fire only), Spark, Swap','Plus 4 neutral cards (no token, bigger numbers)'],
+ tok:[['Burn','1 fire token',['fire',['fire'],['x','earth']],'A new fire token burns an enemy token on the same slot (one burn per card per round).'],['Incendio','3 fire tokens',['fire',['fire','fire','fire'],['x','earth']],'Once per card: burns any enemy token in the same round as this card. Needs a new fire token this round.'],['Inferno','4 fire tokens',['fire',R4('fire'),['x','earth']],'Once per card: burns any enemy token on the board. With 4 tokens, Inferno replaces Incendio.']],
+ syn:[sFA,sAF,PRI('fire','Spark cards')]},
 water:{tag:'Defense. Turns near-losses into draws and shields your cards.',
- deck:['7 Defense cards (1 to 4): a loss by exactly 1 becomes a draw','3 each of Attack, Power and Modifier','Modifiers: Kindle, Anchor, Shift','Plus 4 neutral cards (no token, bigger numbers)'],
- tok:[['Ward','1 water token',['water',['water'],['sh','fire']],'Alone on a card, a Ward only protects itself: a burn can still hit the card\u2019s other tokens. With 2 or more water tokens on the card, each one blocks a whole burn aimed at that card, once. It does not stop Gust.'],['Shoreline','3 water tokens',['water',['water','water','water'],['nb','+1','water']],'Gives +1 to the slots before and after it in the same round.'],['Tide','4 water tokens',['water',R4('water'),['sh','air']],'Once per card: blocks one enemy burn or Gust move aimed at a token on this same card. Neighbouring cards are not covered. Tide is the only token ability that stops Gust. While the card holds 4 water tokens, the opposing card behaves like a neutral card: it keeps its number but loses its effect, type, Kindle bonus and Anchor.']],
- syn:[sWE,sEW,PRI('water',null)]},
+ deck:['7 Defense cards (1 to 4): a loss by exactly 1 becomes a draw','3 each of Attack, Power and Modifier','Modifiers: Spark, Anchor, Reflect (water only)','Plus 4 neutral cards (no token, bigger numbers)'],
+ tok:[['Ward','1 water token',['water',['water'],['sh','fire']],'Alone it guards only itself. With 2 or more water tokens on the card, each blocks one whole burn. Does not stop Gust.'],['Shoreline','3 water tokens',['water',['water','water','water'],['nb','+1','water']],'Gives +1 to the slots before and after it in the same round.'],['Tide','4 water tokens',['water',R4('water'),['sh','air']],'Once per card: blocks one burn or Gust aimed at this card. The opposing card turns neutral (number only).']],
+ syn:[sWE,sEW,PRI('water','Spark cards')]},
 earth:{tag:'Power. Big numbers and tokens that multiply and cannot be pushed.',
- deck:['7 Power cards (2 to 5): the biggest plain numbers','3 each of Attack, Defense and Modifier','Modifiers: Swap, Disrupt, Spark','Plus 4 neutral cards (no token, bigger numbers)'],
- tok:[['Roots','2 earth tokens',['earth',['earth','earth'],['g','earth']],'At the start of each round, the card grows 1 more earth token, up to 4 tokens. A card grows at most once per round: if Bloom already grew a token on it, Roots waits. Overgrowth is the exception and always grows, even on a card Roots also grows. Roots never triggers Bloom or Overgrowth.'],['Immovable','1 earth token',['earth',['earth'],['x','air']],'Gust cannot move earth tokens.'],['Bloom','3 earth tokens',['earth',['earth','earth','earth'],['g','earth']],'Once per card: grows an earth token on any card of the same round with room.'],['Overgrowth','4 earth tokens',['earth',R4('earth'),['g','earth']],'Once per card: grows an earth token on any card on the board with room. With 4 tokens, Overgrowth replaces Bloom.']],
+ deck:['7 Power cards (2 to 4): the biggest plain numbers','3 each of Attack, Defense and Modifier','Modifiers: Shift, Sprout (earth only), Spark','Plus 4 neutral cards (no token, bigger numbers)'],
+ tok:[['Roots','2 earth tokens',['earth',['earth','earth'],['g','earth']],'Each round start, the card grows 1 earth token (max 4). Once per card per round; Overgrowth is the exception. Never triggers Bloom or Overgrowth.'],['Immovable','1 earth token',['earth',['earth'],['x','air']],'Gust cannot move earth tokens, but Steal can still take them.'],['Bloom','3 earth tokens',['earth',['earth','earth','earth'],['g','earth']],'Once per card: grows an earth token on any card of the same round with room.'],['Overgrowth','4 earth tokens',['earth',R4('earth'),['g','earth']],'Once per card: grows an earth token on any card on the board with room. With 4 tokens, Overgrowth replaces Bloom.']],
  syn:[sEW,sWE,PRI('earth','Spark cards')]},
 air:{tag:'Modifiers. Shifts, swaps and tokens that slip where they hurt most.',
- deck:['7 Modifier cards with every effect: Shift, Transmute, Swap, Disrupt, Spark, Anchor, Kindle','3 each of Attack, Defense and Power','Plus 4 neutral cards (no token, bigger numbers)'],
- tok:[['Drift','1 air token',['air',['air'],['mv','air']],'Moves to another of your cards once per round, starting the round after it is placed.'],['Gust','2 air tokens',['air',['air','air'],['mv','fire','water']],'Needs a new air token this round. Moves an enemy fire, water, air or neutral token to another enemy card, free of cost. Only Anchor, Prism and a Tide stop it.'],['Thunder','4 air tokens',['air',R4('air'),['mv','air','fire']],'Needs a new air token this round (Gust still works at 4 tokens). Once per card: pick an enemy card of this round that has tokens. All its tokens scatter to its other 2 cards of the round, and your foe chooses where each lands. A card holds 4 tokens, and those that do not fit are lost. Only a Prism stops it.']],
+ deck:['7 Modifier cards: Steal (air only), Spark, Anchor, Kindle, Shift, Transmute, Swap','3 each of Attack, Defense and Power','Plus 4 neutral cards (no token, bigger numbers)'],
+ tok:[['Drift','1 air token',['air',['air'],['mv','air']],'Moves to another of your cards once per round, starting the round after it is placed.'],['Gust','2 air tokens',['air',['air','air'],['mv','fire','water']],'Needs a new air token. Moves an enemy non-earth token to another enemy card. Anchor, Prism or Tide stop it.'],['Thunder','4 air tokens',['air',R4('air'),['mv','air','fire']],'Needs a new air token. Once per card: an enemy card of this round has its tokens scattered (foe chooses where, overflow is lost). Only a Prism stops it.']],
  syn:[sAF,sFA,PRI('air','Transmute and Spark cards')]}};
 const BL2=e=>['Blend (2 elements)','2 different tokens',[e,[e,E[(E.indexOf(e)+1)%4]],['pl','+1','gold']],'Put tokens of 2 different elements on the same card and that card gets +1. Neutral tokens do not count. Every deck can do this.'];
 const BL3=e=>['Blend (3 elements)','3 different tokens',[e,[e,E[(E.indexOf(e)+1)%4],E[(E.indexOf(e)+2)%4]],['pl','+2','gold']],'3 different elements on the same card give that card +2. With all 4 different elements it becomes a Prism instead, which has its own bonus and no Blend on top.'];
@@ -1005,27 +1127,33 @@ const fname=f=>f=='mix'?'✠ Convergence':IC[f]+' '+cap(f);
 const $=document.getElementById('app');
 let S={ph:'home'};
 const TT={atk:'Attack: wins ties.',def:'Defense: turns a loss by exactly 1 into a draw.',pow:'Power: no special effect, just a high number.'};
-const MT={shift:c=>`Shift: adds +${ef(c)} to the ${c.dir<0?'previous slot':c.dir>0?'next slot':'previous or next slot (you choose when playing)'}.`,transmute:()=>"Transmute: this card's token can be any element.",swap:()=>'Swap: trades places with your previous card.',disrupt:c=>`Disrupt: lowers the opposing card by ${ef(c)}.`,spark:()=>'Spark: gives you a free wild token.',anchor:()=>'Anchor: your foe cannot move tokens on this card (burns still work).',kindle:()=>'Kindle: each token on this card gives +2.'};
-const cardTip=c=>`${c.e=='neu'?'Neutral':cap(c.e)}, power ${base(c)}. ${c.t=='mod'?MT[c.mv](c):TT[c.t]} ${c.e=='neu'?'Makes no token.':'Makes 1 '+c.e+' token.'}`;
-const TK={fire:'Fire token: +1. A new one burns an enemy token of your choice on the same slot (at most one burn per card per round). 3 on a card: Incendio burns any enemy token in the same round. 4: Inferno burns any enemy token on the board.',water:'Water token: +1. Alone on a card it protects only itself from burns; with 2 or more water tokens on the card, each blocks one whole burn aimed at that card, once (it does not stop Gust). Three on a card give +1 to both neighbouring slots. 4 on a card: Tide, which also blocks Gust and turns the opposing card neutral (number only).',earth:'Earth token: +1. Two on a card grow one extra token each round (at most one growth per card per round, except Overgrowth), up to 4 tokens on the card. Gust cannot move it. 3 on a card: Bloom grows a token on a card of the same round. 4: Overgrowth grows a token on any card.',air:'Air token: +1. Once placed, it can move to another card once per round, starting the round after it is placed. Two on a card: Gust moves an enemy fire, water, air or neutral token (not earth) and costs no air token. Only Anchor, Prism or a Tide stop it. 4 on a card: Thunder scatters the tokens of an enemy card of the same round (only a Prism stops it).',wild:'Wild token: choose its element when you place it.',neu:'Neutral token: +1, no element and no effect. Earned by winning round I or II once tokens are counted. Can be burned.'};
-const tokTip=e=>(TK[e]||'')+' Tokens of 2 or 3 different elements on one card give +1 or +2 (Blend). All 4: Prism.';
+const MT={shift:c=>`Shift: adds +${ef(c)} to the ${c.dir<0?'previous slot':c.dir>0?'next slot':'previous or next slot (you choose when playing)'}.`,transmute:()=>"Transmute: this card's token can be any element.",swap:()=>'Swap: trades places with your previous card.',offering:c=>c.dc==null?'Offering (fire only): when played, discard 0 to 4 cards from your hand. Its power equals the number discarded. Discarded cards are out for this trial only.':`Offering: ${c.dc} card${c.dc==1?'':'s'} discarded, so its power is ${c.dc}.`,spark:()=>'Spark: gives you a free wild token.',anchor:()=>'Anchor: your foe cannot move or steal tokens on this card (burns still work).',kindle:()=>'Kindle: each token on this card gives +2.',reflect:()=>"Reflect (water only): power 0, but it takes the number printed on the opposing card, before shifts. Disrupt and Shift still apply. Tide cancels it.",steal:()=>'Steal (air only): when revealed, from round II on, takes one token from a foe card played earlier and puts it on this card. The token is not new, so burns and synergies do not trigger. Anchor and Prism protect.',sprout:()=>'Sprout (earth only): gives you an extra token of its own element.'};
+const cardTip=c=>`${c.e=='neu'?'Neutral':cap(c.e)}, power ${num(c)}. ${c.t=='mod'?MT[c.mv](c):TT[c.t]} ${c.e=='neu'?'Makes no token.':'Makes 1 '+c.e+' token.'}`;
+const TK={
+fire:['Fire token · +1','1 · Burn: an enemy token on this slot (once per card per round)','3 · Incendio: burn any enemy token this round','4 · Inferno: burn any enemy token on the board','Foe water wards block one burn each'],
+water:['Water token · +1','1 · Guard: shields itself from one burn','2 · Ward: each water token blocks one burn on this card','3 · Shoreline: +1 to the slots before and after','4 · Tide: blocks one burn or Gust, opposing card turns neutral'],
+earth:['Earth token · +1','1 · Immovable: Gust cannot move it (Steal can)','2 · Roots: grows 1 earth token each round','3 · Bloom: grow a token on a card of this round','4 · Overgrowth: grow a token on any card'],
+air:['Air token · +1','1 · Drift: moves once per round, from the next round','2 · Gust: move an enemy token (not earth) to another card','4 · Thunder: scatter the tokens of an enemy card'],
+wild:['Wild token · +1','Choose its element when you place it'],
+neu:['Neutral token · +1','No element, no effect. Can be burned.']};
+const tokTip=e=>(TK[e]||[]).join('\n')+(E.includes(e)?'\nMix · 2 elements on a card +1, 3 elements +2, all 4 Prism':'');
 const NM=c=>c.t=='mod'?cap(c.mv):SN[c.t];
 const face=c=>`<i class="rn">${IC[c.e]}</i><i class="art">${AI[c.e]?art(c.e,'wm'):''}<b>${base(c)}</b></i><i class="bn">${tyI(c)}<em>${NM(c)}</em></i>`;
 const TYN={atk:'ATTACK',def:'DEFENSE',pow:'POWER',mod:'MODIFIER'};
 const klab=c=>c.t=='mod'?cap(c.mv).toUpperCase()+(c.mv=='shift'?(c.dir<0?' ←':c.dir>0?' →':' ↔'):''):TYN[c.t];
 const SEALRE=/<circle cx="33" cy="51" r="20"[^>]*\/><circle cx="33" cy="51" r="16.5"[^>]*\/>/,NUMRE=/<text x="33"[^>]*class="snm">[^<]*<\/text>/,TAILS='<rect x="3" y="3" width="194" height="274" rx="7" fill="url(#vg)"';
-const bigSeal=(s,c)=>{const d=ART4.D[c.e];return s.replace(SEALRE,'').replace(NUMRE,'').replace(TAILS,`<g filter="url(#fine)"><circle cx="38" cy="57" r="29" fill="${d.p}" stroke="#1d130b" stroke-width="2.6"/><circle cx="38" cy="57" r="24" fill="none" stroke="${d.c}" stroke-width="2"/></g><text x="38" y="74" text-anchor="middle" style="font:700 50px Cinzel,serif;fill:#1d130b">${base(c)}</text>`+TAILS)};
+const bigSeal=(s,c)=>{const d=ART4.D[c.e];return s.replace(SEALRE,'').replace(NUMRE,'').replace(TAILS,`<g filter="url(#fine)"><circle cx="38" cy="57" r="29" fill="${d.p}" stroke="#1d130b" stroke-width="2.6"/><circle cx="38" cy="57" r="24" fill="none" stroke="${d.c}" stroke-width="2"/></g><text x="38" y="74" text-anchor="middle" style="font:700 50px Cinzel,serif;fill:#1d130b">${num(c)}</text>`+TAILS)};
 const GLYRE=/<circle cx="169" cy="48" r="15"[^>]*\/><circle cx="169" cy="48" r="11.500"[^>]*\/>/,GLTRE=/<text x="169"[^>]*class="sgl">[^<]*<\/text>/,LABRE=/<text x="100" y="246"[^>]*class="sbn">[^<]*<\/text>/;
 let KS='ribbon';const KSN={head:'Header',ribbon:'Ribbon',classic:'Classic'};
 const tyG=(c,x,y,z,col)=>`<svg x="${x}" y="${y}" width="${z}" height="${z}" viewBox="0 0 24 24" fill="${c.t=='pow'||c.t=='mod'?col:'none'}" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${TI[c.t].replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</svg>`;
 const ktx=(x,y,t,fs,w,col)=>`<text x="${x}" y="${y}" text-anchor="middle" textLength="${Math.min(w,t.length*fs*.8)}" lengthAdjust="spacingAndGlyphs" style="font:700 ${fs}px Cinzel,serif;fill:${col}">${t}</text>`;
 const ksv=(c,lite)=>{const l=klab(c),d=ART4.D[c.e],I='#1d130b',CR='#f3e6c6',nm=c.t=='mod'?l:d.n.toUpperCase();let s;
- if(KS=='classic')s=bigSeal(ART4.card(c.e,base(c),TYN[c.t],l),c).replace(LABRE,ktx(100,251,l,22,150,I));
+ if(KS=='classic')s=bigSeal(ART4.card(c.e,num(c),TYN[c.t],l),c).replace(LABRE,ktx(100,251,l,22,150,I));
  else{s=ART4.card(c.e,base(c),TYN[c.t],l).replace(SEALRE,'').replace(NUMRE,'').replace(GLYRE,'').replace(GLTRE,'').replace(LABRE,'');
-  const seal=(x,y,r,fs)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${d.p}" stroke="${I}" stroke-width="2.6"/><circle cx="${x}" cy="${y}" r="${r-4.5}" fill="none" stroke="${d.c}" stroke-width="2"/><text x="${x}" y="${y+fs*.35}" text-anchor="middle" style="font:700 ${fs}px Cinzel,serif;fill:${I}">${base(c)}</text>`;
+  const seal=(x,y,r,fs)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${d.p}" stroke="${I}" stroke-width="2.6"/><circle cx="${x}" cy="${y}" r="${r-4.5}" fill="none" stroke="${d.c}" stroke-width="2"/><text x="${x}" y="${y+fs*.35}" text-anchor="middle" style="font:700 ${fs}px Cinzel,serif;fill:${I}">${num(c)}</text>`;
   const th=`<defs><pattern id="th-${c.e}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="${d.c}" stroke-width="1.3"/><path d="M0 3H6" stroke="${d.c}" stroke-width=".8" opacity=".6"/></pattern></defs>`;
-  const bar=(y,h,op)=>`<rect x="12" y="${y}" width="176" height="${h}" rx="5" fill="${d.p}" fill-opacity="${op}"/><rect x="12" y="${y}" width="176" height="${h}" rx="5" fill="url(#th-${c.e})" opacity=".3"/><rect x="12" y="${y}" width="176" height="${h}" rx="5" fill="none" stroke="${d.c}" stroke-width="2.4"/><rect x="16" y="${y+4}" width="168" height="${h-8}" rx="3" fill="none" stroke="${d.c}" stroke-width="1" stroke-dasharray="4 3" opacity=".7"/>`;
-  const sl=(x,y,r,fs,inner)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${d.c}" stroke="${I}" stroke-width="2.4"/><circle cx="${x}" cy="${y}" r="${r-4}" fill="none" stroke="${CR}" stroke-width="1.5" opacity=".8"/>${inner||`<text x="${x}" y="${y+fs*.35}" text-anchor="middle" style="font:700 ${fs}px Cinzel,serif;fill:${CR}">${base(c)}</text>`}`;
+  const bar=(y,h,op)=>`<rect x="12" y="${y}" width="176" height="${h}" rx="5" fill="${d.p}" fill-opacity="1"/><rect x="12" y="${y}" width="176" height="${h}" rx="5" fill="url(#th-${c.e})" opacity=".3"/><rect x="12" y="${y}" width="176" height="${h}" rx="5" fill="none" stroke="${d.c}" stroke-width="2.4"/><rect x="16" y="${y+4}" width="168" height="${h-8}" rx="3" fill="none" stroke="${d.c}" stroke-width="1" stroke-dasharray="4 3" opacity=".7"/>`;
+  const sl=(x,y,r,fs,inner)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${d.c}" stroke="${I}" stroke-width="2.4"/><circle cx="${x}" cy="${y}" r="${r-4}" fill="none" stroke="${CR}" stroke-width="1.5" opacity=".8"/>${inner||`<text x="${x}" y="${y+fs*.35}" text-anchor="middle" style="font:700 ${fs}px Cinzel,serif;fill:${CR}">${num(c)}</text>`}`;
   const hl=t=>t.replace('style="','style="paint-order:stroke;stroke:'+d.p+';stroke-width:4;stroke-linejoin:round;');
   const o=th+bar(12,46,.92)+sl(38,35,19,32)+sl(162,35,19,0,tyG(c,146,19,32,CR))+bar(220,42,.96)+hl(ktx(100,248,c.t=='mod'?l:TYN[c.t],28,160,I));
   s=s.replace(TAILS,o+TAILS)}if(lite)s=s.replace(/<rect[^>]*url\(#grain\)[^>]*\/>/,'').replace(/ filter="url\(#(rough|fine)\)"/g,'');return s};
@@ -1036,7 +1164,7 @@ const WILD=ART4.tokSvg('wild'),tokI=e=>e=='wild'?WILD:IC[e];
 const SLOTL=i=>`Round ${rom((i/3|0)+1)} · Slot ${i%3+1}`;
 function buildAuto(rows){
   const T=rows.T,items=[],tok={},by={},
-   cl=x=>/burned/.test(x)?'brn':/Blend/.test(x)?'bld':/doubled/.test(x)?'dbl':/Tide/.test(x)?'tide':/Prism (you|them): tokens/.test(x)?'prs':/Prism \+2/.test(x)?'prt':/\+1 (you|them)$/.test(x)?'wat':'',
+   cl=x=>/Blend/.test(x)?'bld':/doubled/.test(x)?'dbl':/Tide/.test(x)?'tide':/Prism (you|them): tokens/.test(x)?'prs':/Prism \+2/.test(x)?'prt':/\+1 (you|them)$/.test(x)?'wat':'',
    sdOf=x=>/(^|[^a-z])you\b/.test(x)?'p':'o',
    gr=i=>[0,1,2].map(k=>(i/3|0)*3+k).filter(j=>j<rows.length),
    sl=a=>a.map(j=>'slot '+(j%3+1)).join(', '),
@@ -1049,42 +1177,10 @@ function buildAuto(rows){
     ['p','o'].forEach(sd=>{const tg=gr(i).filter(j=>Math.abs(j-i)==1&&(rows[j].fn||[]).some(x=>cl(x)=='wat'&&sdOf(x)==sd));
       if(tg.length&&T[sd].filter(t=>t.e=='water'&&t.row==i).length>=3)add(i,{k:'wat',sd,tg,h:`${IC.water} Shoreline (${sd=='p'?'you':'them'}): +1 to ${sl(tg)}`})})});
   return {items,tok,by,fr:new Set(Object.keys(by).map(Number))}}
-let HLM=null;
-const ABN={Burn:'Burn: can burn an enemy token here',Incendio:'Incendio: burns any enemy token this round',Inferno:'Inferno: burns any enemy token on the board',Ward:'Ward: each water token blocks a burn here',Shoreline:'Shoreline: +1 to the neighbouring slots',Tide:'Tide: blocks burns and Gust, neutralises the foe card',Roots:'Roots: grows an earth token every round',Bloom:'Bloom: grows an earth token on a card of this round',Overgrowth:'Overgrowth: grows an earth token on any card',Gust:'Gust: moves an enemy token',Thunder:'Thunder: scatters an enemy card\u2019s tokens'};
-const ABI={Burn:['fire',1],Incendio:['fire',3],Inferno:['fire',4],Ward:['water',2],Shoreline:['water',3],Tide:['water',4],Roots:['earth',2],Bloom:['earth',3],Overgrowth:['earth',4],Gust:['air',2],Thunder:['air',4]};
-const abil=(T,i)=>{const on=T.p.filter(t=>t.row==i),n=e=>on.filter(t=>t.e==e).length,fr=e=>on.some(t=>t.e==e&&t.f),fl=g=>on.some(t=>t[g]),o=[];
-  if(fr('fire')&&S.T.o.some(t=>t.row==i)&&!prism(S.T,'o',i))o.push('Burn');
-  if(n('fire')==3&&fr('fire')&&!fl('cu'))o.push('Incendio');
-  if(n('fire')>=4&&fr('fire')&&!fl('iu'))o.push('Inferno');
-  if(n('water')>=2)o.push('Ward');if(n('water')>=3)o.push('Shoreline');if(n('water')>=4)o.push('Tide');
-  if(S.r<2&&n('earth')>=2&&!on.some(t=>t.rg))o.push('Roots');
-  if(n('earth')==3&&fr('earth')&&!fl('b3'))o.push('Bloom');
-  if(n('earth')>=4&&fr('earth')&&!fl('bu'))o.push('Overgrowth');
-  if(n('air')>=2&&fr('air'))o.push('Gust');
-  if(n('air')>=4&&fr('air')&&!fl('thu'))o.push('Thunder');
-  return o};
-/* what would the selected token add on each card, beyond its own +1? */
-function tokPreview(){
-  const F=S.fx,t=F.tray.find(x=>x.id==F.sel);if(!t||F.place.some(p=>p.id==t.id))return null;
-  const e=t.e=='wild'?F.wel:t.e;if(e=='neu')return null;
-  const rows=S.allrows,pl=F.place.map(p=>({id:p.id,e:p.e,row:p.row})),T0=addFresh(rows,S.T,{p:pl,o:[]}),out={};
-  rows.forEach((_,i)=>{
-    const on0=T0.p.filter(x=>x.row==i);if(on0.length>=MAXT)return;
-    const T1=addFresh(rows,S.T,{p:[...pl,{id:-1,e,row:i}],o:[]}),on1=T1.p.filter(x=>x.row==i),gh=[],tg=[],sy=a=>a.filter(x=>x.kind=='syn'&&x.f).length;
-    for(let k=sy(on1)-sy(on0);k>0;k--){gh.push(e);tg.push({c:'syn',g:'✦',n:'+1',t:'Synergy: a free bonus '+e+' token'})}
-    const bv=T=>{const n=new Set(T.p.filter(x=>x.row==i&&E.includes(x.e)).map(x=>x.e)).size;return n==2?1:n==3?2:0},b0=bv(T0),b1=bv(T1);
-    if(b1>b0)tg.push({c:'bld',g:'✧',n:'+'+b1,t:'Blend: +'+b1+' to this card for mixing elements'});
-    if(prism(T1,'p',i)&&!prism(T0,'p',i))tg.push({c:'prs',g:'◈',n:'×2',t:'Prism: tokens count double, other cards +2'});
-    const a0=abil(T0,i);abil(T1,i).filter(x=>!a0.includes(x)).forEach(x=>{tg.push({c:'ab',g:IC[ABI[x][0]],n:ABI[x][1],t:ABN[x]});if(x=='Roots'&&on1.length<MAXT)gh.push('earth')});
-    if(tg.length)out[i]={gh,tg}});
-  return out}
-const HLC=i=>HLM&&HLM[i]?' fxhl':'';
-const FXH=i=>HLM&&HLM[i]?`<div class="fxh">${HLM[i].tg.map(x=>`<span class="fxb ${x.c}" data-tip="${x.t}">${x.g}<b>${x.n}</b></span>`).join('')}</div>`:'';
-const hlNote=sel=>sel&&HLM&&Object.keys(HLM).length?'<p class="m">Gold cards gain extras. Hover a badge for details.</p>':'';
 const AUX=i=>S.ph=='fxauto'&&S.aufx&&S.aufx.by[i];
 const tokB=t=>S.ph=='fxauto'&&S.aufx&&S.aufx.tok[t.id]!=null?`<i class="nb sm">${S.aufx.tok[t.id]}</i>`:'';
-const BSL=i=>S.ph=='sp'&&S.sp&&S.bgh&&S.sp.list[S.sp.i]&&S.sp.list[S.sp.i].at===i?`<span class="bsl">${IC.earth} ${S.sp.list[S.sp.i].k=='bl'?'Bloom':'Overgrowth'} starts here</span>`:'';
-const GH=i=>S.ph=='sp'&&S.bgh&&S.bgh.has(i)?[`<span class="tk2 earth gh${S.sp.bsel===i?' on':''}">${IC.earth}</span>`]:S.ph=='fx'&&HLM&&HLM[i]?HLM[i].gh.map(e=>`<span class="tk2 ${e} fant" data-tip="Bonus ${e} token this would create">${IC[e]}</span>`):[];
+const BSL=i=>S.ph=='sp'&&S.sp&&S.bgh&&S.sp.list[S.sp.i]&&S.sp.list[S.sp.i].at===i?`<span class="bsl">${IC.earth} ${S.sp.list[S.sp.i].k=='pr'?'Pair effect':S.sp.list[S.sp.i].k=='bl'?'Bloom':'Overgrowth'} starts here</span>`:'';
+const GH=i=>S.ph=='sp'&&S.bgh&&S.ghe&&S.bgh.has(i)?[`<span class="tk2 earth gh${S.sp.bsel===i?' on':''}">${IC.earth}</span>`]:[];
 const AUB=i=>BSL(i)+AUB0(i);
 const AUB0=i=>{const b=i!=null&&AUX(i);return b?`<span class="nbs">${b.map(({it,role})=>`<i class="nb${role=='tgt'?' to':''}">${it.n}</i>`).join('')}</span>`:''};
 const auH=i=>`<div class="aub"><div class="ah">${SLOTL(i)}</div>${S.aufx.by[i].map(({it,role})=>{const who=it.sd=='p'?'you':'them',h=role=='src'?it.h:it.k=='prs'?`◈ +2 from the Prism (${who}) on slot ${it.row%3+1}`:`${IC.water} +1 from the Shoreline (${who}) on slot ${it.row%3+1}`;
@@ -1092,27 +1188,28 @@ const auH=i=>`<div class="aub"><div class="ah">${SLOTL(i)}</div>${S.aufx.by[i].m
 const auSum=()=>{const L=S.aufx.items;if(!L.length)return '<div class="m">None this round.</div>';let h='',last=-1;
   L.forEach(it=>{if(it.row!=last){h+=`<div class="ah">${SLOTL(it.row)}</div>`;last=it.row}
     h+=`<button class="aul ${it.sd}" data-a="aloc" data-v="${[it.row,...(it.tg||[])].join(',')}"><i class="nb">${it.n}</i><span>${it.h}</span><span class="go">↓</span></button>`});
-  return h+'<p class="m">Tap a line to jump to its clash. Solid badge: where the effect starts. Hollow badge: where it lands.</p>'};
+  return h+'<p class="m">Tap a line to jump. Solid badge: source. Hollow: target.</p>'};
 const chips=(L,G)=>[...L.map(t=>`<span data-tip="${tokTip(t.e)}" class="tk2 ${t.e}${t.nw?' new':''}${t.nw&&t.kind?' '+t.kind:''}${t.mvd?' mvd':''}${(t.u||t.tu)&&(t.row/3|0)==S.r?' ward':''}">${IC[t.e]}${tokB(t)}</span>`),...G.map(t=>`<span data-tip="${tokTip(t.e)}" class="tk2 ${t.e} gone">${IC[t.e]}</span>`)];
 const evH=r=>(r.fn||[]).map(x=>{const me=/(^|[^a-z])you\b/.test(x)?'p':/\bthem\b/.test(x)?'o':'',c=me&&/blocks/.test(x)?(me=='p'?'o':'p'):me;return `<div class="ev ${c}">${x}</div>`}).join('');
 const bdSide=(L,tot,who)=>{const sum=L.reduce((a,l)=>a+l.v,0),M=sum==tot?L:[...L,{t:'Other',v:tot-sum}];
   return `<div class="bc"><div class="bh">${who}<b>${tot}</b></div>${M.map((l,k)=>`<div class="bl"><span>${l.t}</span><b class="${l.v<0?'l':k?'w':''}">${k==0?'':l.v>0?'+':''}${l.v}</b></div>`).join('')}</div>`};
 const bdH=r=>`<div class="bd"><div class="bcs">${bdSide(r.bd.p,r.x,'You')}${bdSide(r.bd.o,r.y,'Them')}</div><div class="bres ${r.r}">${{w:'You win this clash',l:'You lose this clash',d:'Draw'}[r.r]}${(r.jn||[]).length?' · '+r.jn.join(' · '):''}</div>${r.fn&&r.fn.length?`<div class="bev">${evH(r)}</div>`:''}</div>`;
-const pill=(c,x='')=>`<span class="cc ${c.e}${x}" data-tip="${cardTip(c)}">${IC[c.e]}<b>${base(c)}</b>${tyI(c)}</span>`;
+const fcl=(r,sd)=>(r.fz&&r.fz[sd]?' frz':'')+(r.mg&&r.mg[sd]?' mag':''),fbd=(r,sd)=>(r.fz&&r.fz[sd]?'<i class="fxm">❄</i>':'')+(r.mg&&r.mg[sd]?`<i class="fxm">${IC.fire}</i>`:'');
+const pill=(c,x='',f='')=>`<span class="cc ${c.e}${x}" data-tip="${cardTip(c)}${x.includes('frz')?'\nFrozen: no tokens can be added to this card.':''}${x.includes('mag')?'\nMagma: this card is neutral (number only).':''}">${IC[c.e]}<b>${base(c)}</b>${tyI(c)}${f}</span>`;
 const fxc=r=>{if(!r.fn||!r.fn.length)return '';const t=r.fn.join(' ');const m=[[/Thunder \(/,'zap'],[/burned/,'burn'],[/Prism (you|them): tokens/,'prism'],[/Tide|<\/svg> \+1 (you|them)/,'tide'],[/Overgrowth|Bloom/,'grow'],[/Blend/,'blend']].find(([re])=>re.test(t));return m?' fx-'+m[1]:''};
 const rowFull=(r,pk,sl,tks,ac,ts)=>{ts=ts||'p';
   const nt=[r.n,...(r.jn||[])].filter(Boolean).join(' · '),tk=r.tk||{p:[],o:[],g:[]};
-  const btn=t=>`<button data-tip="${tokTip(t.e)}" class="pt tk2 ${t.e}${t.mvd?' mvd':''}" ${ac&&S.sp&&S.sp.tok==t.id?'style="box-shadow:0 0 0 3px var(--gold)"':''} data-a="${ac?ac[1]:'trem'}" data-v="${t.id}">${IC[t.e]}</button>`;
-  const L=sd=>ts==sd&&tks&&tks.length?(ac?(ac[2]?[...chips(tk[sd].filter(t=>!tks.some(x=>x.id==t.id)),[]),...tks.map(btn)]:tks.map(btn)):[...chips(tk[sd],tk.g.filter(g=>g.s==sd)),...tks.map(btn)]):chips(tk[sd],tk.g.filter(g=>g.s==sd));
-  return `<div class="clash${pk!=null?' pickable':''}${sl?' sel':''}${r.nw&&S.fresh?' drop':''}${r.chg&&S.fresh?' chgd':''}${wcl(r)}${fxc(r)}${HLC(r.idx)}${pk==null&&r.idx!=null?' tap':''}" ${pk!=null?`data-a="${ac?ac[0]:'trow'}" data-v="${pk}"`:(r.idx!=null?`data-a="brk" data-v="${r.idx}"`:'')} ${r.idx!=null?`data-row="${r.idx}"`:''}${BSL(r.idx)?' data-src="1"':''}>${AUB(r.idx)}<div class="sd">${pill(r.a,' lg')}${sk([...L('p'),...GH(r.idx)])}</div><div class="mid ${r.r}">${r.chg?'↻ ':''}${r.x} vs ${r.y}${wasH(r)}<div class="m">${nt}</div></div><div class="sd">${pill(r.b,' lg')}${sk(L('o'))}</div>${FXH(r.idx)}${r.idx!=null&&AUX(r.idx)?auH(r.idx)+(S.open&&S.open[r.idx]?bdH(r):''):r.idx!=null?(S.open&&S.open[r.idx]?bdH(r):(r.fn.length||r.tk.p.length+r.tk.o.length?`<div class="evs"><div class="hint">▾ tap for the math${r.fn.length?` · ${r.fn.length} effect${r.fn.length>1?'s':''}`:''}</div></div>`:'')):(r.fn&&r.fn.length?`<div class="evs">${evH(r)}</div>`:'')}</div>`};
+  const btn=(t,sd0)=>`<button data-tip="${tokTip(t.e)}${GRD&&GRD(t.row)>0?'\nWater guards this slot: it blocks '+(GRD(t.row)>=99?'every burn (Prism)':GRD(t.row)+' burn'+(GRD(t.row)>1?'s':'')):''}" class="pt tk2 ${t.e}${t.mvd?' mvd':''}${GRD&&GRD(t.row)>0?' grd':''}" ${ac&&S.sp&&S.sp.tok==t.id?'style="box-shadow:0 0 0 3px var(--gold)"':''} data-a="${ac?ac[1]:'trem'}" data-v="${ts=='b'?sd0+':':''}${t.id}">${IC[t.e]}</button>`;
+  const L=sd=>ts=='b'?[...chips(tk[sd].filter(t=>!tks[sd].some(x=>x.id==t.id)),[]),...tks[sd].map(t=>btn(t,sd))]:ts==sd&&tks&&tks.length?(ac?(ac[2]?[...chips(tk[sd].filter(t=>!tks.some(x=>x.id==t.id)),[]),...tks.map(btn)]:tks.map(btn)):[...chips(tk[sd],tk.g.filter(g=>g.s==sd)),...tks.map(btn)]):chips(tk[sd],tk.g.filter(g=>g.s==sd));
+  return `<div class="clash${pk!=null?' pickable':''}${sl?' sel':''}${r.nw&&S.fresh?' drop':''}${r.chg&&S.fresh?' chgd':''}${wcl(r)}${fxc(r)}${fxHi(r.idx)}${pk==null&&r.idx!=null?' tap':''}" ${pk!=null?`data-a="${ac?ac[0]:'trow'}" data-v="${pk}"`:(r.idx!=null?`data-a="brk" data-v="${r.idx}"`:'')} ${r.idx!=null?`data-row="${r.idx}"`:''}${BSL(r.idx)?' data-src="1"':''}>${AUB(r.idx)}${fxB(r.idx)}<div class="sd">${pill(r.a,' lg'+fcl(r,'p'),fbd(r,'p'))}${sk([...L('p'),...GH(r.idx)])}</div><div class="mid ${r.r}">${r.chg?'↻ ':''}${r.x} vs ${r.y}${wasH(r)}<div class="m">${nt}</div></div><div class="sd">${pill(r.b,' lg'+fcl(r,'o'),fbd(r,'o'))}${sk(L('o'))}</div>${r.idx!=null&&AUX(r.idx)?auH(r.idx)+(S.open&&S.open[r.idx]?bdH(r):''):r.idx!=null?(S.open&&S.open[r.idx]?bdH(r):(r.fn.length||r.tk.p.length+r.tk.o.length?`<div class="evs"><div class="hint">▾ tap for the math${r.fn.length?` · ${r.fn.length} effect${r.fn.length>1?'s':''}`:''}</div></div>`:'')):(r.fn&&r.fn.length?`<div class="evs">${evH(r)}</div>`:'')}</div>`};
 const badge=i=>S.view.length>=i+3?` <span class="${roundRes(tally(S.view.slice(i,i+3)))}">· ${tally(S.view.slice(i,i+3)).w}–${tally(S.view.slice(i,i+3)).l}</span>`:'';
 const pastH=rows=>rows.map((r,i)=>(i%3==0?`<h2 class="sm">Round ${rom(i/3+1)}${badge(i)}</h2>`:'')+rowH(r)).join('');
 const rowC=(r,pk,sl,tks,ac,ts)=>{ts=ts||'p';
   const tk=r.tk||{p:[],o:[],g:[]};
-  const btn=t=>`<button data-tip="${tokTip(t.e)}" class="pt tk2 ${t.e}${t.mvd?' mvd':''}" ${ac&&S.sp&&S.sp.tok==t.id?'style="box-shadow:0 0 0 3px var(--gold)"':''} data-a="${ac?ac[1]:'trem'}" data-v="${t.id}">${IC[t.e]}</button>`;
+  const btn=t=>`<button data-tip="${tokTip(t.e)}${GRD&&GRD(t.row)>0?'\nWater guards this slot: it blocks '+(GRD(t.row)>=99?'every burn (Prism)':GRD(t.row)+' burn'+(GRD(t.row)>1?'s':'')):''}" class="pt tk2 ${t.e}${t.mvd?' mvd':''}${GRD&&GRD(t.row)>0?' grd':''}" ${ac&&S.sp&&S.sp.tok==t.id?'style="box-shadow:0 0 0 3px var(--gold)"':''} data-a="${ac?ac[1]:'trem'}" data-v="${t.id}">${IC[t.e]}</button>`;
   const L=sd=>ts==sd&&tks&&tks.length?(ac?(ac[2]?[...chips(tk[sd].filter(t=>!tks.some(x=>x.id==t.id)),[]),...tks.map(btn)]:tks.map(btn)):[...chips(tk[sd],tk.g.filter(g=>g.s==sd)),...tks.map(btn)]):chips(tk[sd],tk.g.filter(g=>g.s==sd));
-  const pill=c=>`<span class="cc ${c.e}" data-tip="${cardTip(c)}">${IC[c.e]}<b>${base(c)}</b>${tyI(c)}</span>`;
-  return `<div class="clash cmp c${r.r}${wcl(r)}${fxc(r)}${pk!=null?' pickable':''}${sl?' sel':''}" ${pk!=null?`data-a="${ac?ac[0]:'trow'}" data-v="${pk}"`:`data-a="brk" data-v="${r.idx}"`}><div class="cs">${L('p').join('')}${pill(r.a)}</div><div class="mid ${r.r}">${r.chg?'↻ ':''}${r.x} vs ${r.y}${wasH(r)}</div><div class="cs r">${pill(r.b)}${L('o').join('')}</div>${S.open&&S.open[r.idx]?bdH(r):''}</div>`};
+  const pill=(c,sd)=>`<span class="cc ${c.e}${fcl(r,sd)}" data-tip="${cardTip(c)}">${IC[c.e]}<b>${base(c)}</b>${tyI(c)}${fbd(r,sd)}</span>`;
+  return `<div class="clash cmp c${r.r}${wcl(r)}${fxc(r)}${fxHi(r.idx)}${pk!=null?' pickable':''}${sl?' sel':''}" ${pk!=null?`data-a="${ac?ac[0]:'trow'}" data-v="${pk}"`:`data-a="brk" data-v="${r.idx}"`}>${fxB(r.idx)}<div class="cs">${L('p').join('')}${pill(r.a,'p')}</div><div class="mid ${r.r}">${r.chg?'↻ ':''}${r.x} vs ${r.y}${wasH(r)}</div><div class="cs r">${pill(r.b,'o')}${L('o').join('')}</div>${S.open&&S.open[r.idx]?bdH(r):''}</div>`};
 const rowH=(r,pk,sl,tks,ac,ts)=>(r.idx!=null&&((r.idx/3|0)<S.r||S.allc)&&!(S.fr&&S.fr.has(r.idx)))?rowC(r,pk,sl,tks,ac,ts):rowFull(r,pk,sl,tks,ac,ts);
 const RN={w:'won',l:'lost',d:'draw'};
 const wasH=r=>!r.was?'':`${r.was.x!=r.x||r.was.y!=r.y?`<div class="was">${r.was.x} vs ${r.was.y}</div>`:''}${r.was.r!=r.r?`<div class="flipb fb${r.r}">${RN[r.was.r]} ➜ ${RN[r.r]}</div>`:''}`;
@@ -1127,8 +1224,9 @@ const neuNote=()=>{const a=S.neuAw;if(!a||S.r!=a.r+1)return '';const rn=rom(a.r+
 const chgSum=()=>{const V=S.view,fl=V.map((r,i)=>[r,i]).filter(([r])=>r.was&&r.was.r!=r.r),sc=V.filter(r=>r.was&&r.was.r==r.r).length,pv=rs=>rs.map(r=>r.was?{r:r.was.r,x:r.was.x,y:r.was.y}:r);
   const rr=[0,1,2].filter(k=>V.length>=k*3+3).map(k=>[k,roundRes(tally(pv(V.slice(k*3,k*3+3)))),roundRes(tally(V.slice(k*3,k*3+3)))]).filter(([k,a,b])=>a!=b);
   return `<div class="chgs"><b>Changed by tokens</b>${rr.map(([k,a,b])=>`<div class="ev ${b=='w'?'p':b=='l'?'o':''}"><b>Round ${rom(k+1)}:</b> ${RN[a]} ➜ ${RN[b]}</div>`).join('')}${fl.length?fl.map(([r,i])=>`<div class="ev ${r.r=='w'?'p':r.r=='l'?'o':''}">Round ${rom((i/3|0)+1)}, slot ${i%3+1}: ${RN[r.was.r]} ➜ ${RN[r.r]} (${r.was.x}–${r.was.y} ➜ ${r.x}–${r.y})</div>`).join(''):'<div class="m">No clash changed its outcome.</div>'}${sc?`<div class="m">${sc} other clash${sc>1?'es':''} changed score only (dashed outline).</div>`:''}</div>`};
-const LEG=`<p class="m"><b>Modifier cards (✧).</b> The big number is the card's own power; the effect uses the card's printed value, which is 1 higher (never below 1). The symbol shows its effect:<br>➜ Shift: adds its number to the next slot (or the previous one, your choice).<br>◐ Transmute: its token can be any element.<br>⇄ Swap: trades places with your previous card.<br>✖ Disrupt: lowers the opposing card by its number.<br>✺ Spark: gives you a free wild token.<br>⚓︎ Anchor: your foe cannot move tokens on this card (burns still work).<br>✹ Kindle: each token on this card gives +2.<br>Earlier slots can change as you play. ↻ marks a clash that did.</p>`;
+const LEG=`<p class="m"><b>Modifier cards (✧).</b> The number on a modifier is both its power in the clash and the strength of its effect. The symbol shows the effect:<br>➜ Shift: adds its number to the next slot (or the previous one, your choice).<br>◐ Transmute: its token can be any element.<br>⇄ Swap: trades places with your previous card.<br>⛩︎ Offering (fire only): discard 0 to 4 cards from your hand when you play it; its power is the number discarded.<br>✺ Spark: gives you a free wild token.<br>⚓︎ Anchor: your foe cannot move or steal tokens on this card (burns still work).<br>✹ Kindle: each token on this card gives +2.<br>⟲ Reflect (water only): power 0, but it takes the number printed on the opposing card, before shifts. Tide cancels it.<br>⤵ Steal (air only): from round II on, takes a token from a foe card played earlier and puts it on this card. Anchor and Prism protect.<br>✿ Sprout (earth only): gives you an extra token of its own element.<br>Earlier slots can change as you play. ↻ marks a clash that did.</p>`;
 
+const LEGD=`<details class="ref"><summary>Modifier cards</summary>${LEG}</details>`;
 const deckDk=()=>E.map(e=>S.deck.filter(c=>c.e==e).length);
 function sceneAt(i){const s=STORY.SC(S.el,i);if(!s.neu){const d=deckDk();s.dk=d;s.neu=d.every(n=>!n)}return s}
 function battleScene(res){const D=STORY.D,f=S.foe,d=deckDk(),tx={w:`You win. ${D[f].god} yields, and a thread of ${D[f].cul} slips into your banner.`,l:`You fall. ${D[f].god} stands over you, but your banner takes on a little more of ${D[f].cul}.`,d:`Neither side gives way. ${D[f].god} and you part as equals, and the four peoples draw closer in your banner.`}[res];return{t:'Trial '+rom(S.m+1),tx,dk:d,neu:d.every(n=>!n),art:STORY.battle(S.el,f,res,'x'+S.m)}}
@@ -1136,7 +1234,7 @@ function finalScenes(win,dr){if(S.m<3)return[battleScene(win?'w':dr?'d':'l')];re
 function cutThen(q,then){S.cq=q;S.cthen=then;S.ph='cut'}
 function start(el){S={ph:'pre',el,deck:mono(el),foes:[...E.filter(e=>e!==el),'mix'],m:0,wins:0,npc:{},coins:16,pawn:[],bet:2,note:''};
   E.filter(e=>e!==el).forEach(e=>S.npc[e]=mono(e));newMatch();cutThen([sceneAt(1)],'pre');render()}
-function newRound(){S.wait=0;S.k=0;S.rows=[];S.pcs=[];S.ocs=[];S.pick=null;S.dir=1;S.res=null;S.fx=null}
+function newRound(){S.slog=[];S.stealSel=null;S.wait=0;S.k=0;S.rows=[];S.pcs=[];S.ocs=[];S.pick=null;S.dir=1;S.res=null;S.fx=null}
 function startFx(){
   const tray=[...S.carry,...S.rtok].map(e=>({id:S.tid++,e}));S.rtok=tray.map(t=>t.e);S.carry=[];
   S.fx={tray,place:[],sel:tray.length?tray[0].id:null,wel:'fire',info:''};
@@ -1148,7 +1246,7 @@ function selTok(id){const F=S.fx;F.sel=F.sel==id?null:id;render()}
 function placeTok(i){
   const F=S.fx,t=F.tray.find(x=>x.id==F.sel);if(!t||F.place.some(p=>p.id==t.id))return;
   const e=t.e=='wild'?F.wel:t.e;
-  if(forbid(S.allrows,'p',e,i)){F.info='That token cannot go on a card of an element that beats it.';render();return}
+  if(forbid(S.allrows,'p',e,i)){F.info='That card is frozen: no tokens can be added to it.';render();return}
   if(S.T.p.filter(x=>x.row==i).length+F.place.filter(x=>x.row==i).length>=MAXT){F.info='A card holds at most 4 tokens.';render();return}
   F.info='';F.place.push({id:t.id,e,row:i});
   const nx=freeTok()[0];F.sel=nx?nx.id:null;render();
@@ -1171,24 +1269,24 @@ function afterReveal(plO,otn){
   const F=S.fx;S.ocn=S.r<2?otn-plO.length:0;
   S.fxp={p:F.place,o:plO};
   F.info=`You placed ${F.place.length} of ${F.tray.length} token${F.tray.length==1?'':'s'}. They placed ${plO.length} of ${otn}.${S.carry.length?(S.r<2?` ${S.carry.length} of yours carry over.`:` ${S.carry.length} unplaced are lost.`):''}`;
-  const T1=addFresh(S.allrows,S.T,S.fxp),all=specs(T1,'p',S.allrows).filter(g=>g.k!='am'),hc=g=>cand(g,'p',T1,S.allrows).length>0,list=all.filter(g=>hc(g)&&!(g.k=='burn'&&!burnAsk(T1,'p',g.at))),pre=S.pam||[];S.dropd=all.filter(g=>!hc(g)&&g.k!='burn');
-  const pre0=settle(S.allrows,T1,[],1),au=buildAuto(pre0);S.aufx=au;S.aut=au.items;S.autrows=pre0;
+  const T1=addFresh(S.allrows,S.T,S.fxp),all=specs(T1,'p',S.allrows).filter(g=>g.k!='am'),list=all.filter(g=>cand(g,'p',T1,S.allrows).length),pre=S.pam||[];S.dropd=all.filter(g=>!list.includes(g));
+  const pre0=pset(S.allrows,T1,[]),au=buildAuto(pre0);S.aufx=au;S.aut=au.items;S.autrows=pre0;
   if(!list.length&&!au.items.length&&!S.dropd.length){submitMoves(pre);return}
   S.sp={list,i:0,ch:[...pre],tok:null,T:T1};S.ph='fxauto';S.fxa=1;render();
 }
-function spNext(m){const P=S.sp;if(m)P.ch.push(m);P.tok=null;P.bsel=null;P.i++;if(P.i>=P.list.length)submitMoves(P.ch);else render()}
+function spNext(m){const P=S.sp;if(m)P.ch.push(m);P.pr=null;P.tok=null;P.bsel=null;P.i++;if(P.i>=P.list.length)submitMoves(P.ch);else render()}
 function finalize(mv){
   if(S.duel){finish(resolveTok(S.allrows,S.fxp,mv,null,0,1));return}
   const R0=resolveTok(S.allrows,S.fxp,mv),rq=pendingScatter(R0.mv).filter(q=>q.v=='p');
   if(rq.length){S.sc={base:R0.mv,thd:[],cur:null,to:{}};scStart(rq[0]);S.sp=null;S.ph='scatter';render();return}
   finish(R0)}
 function finish(res){
-  const prev=S.view;res.forEach((r,i)=>{const p=prev[i];if(p&&(p.x!=r.x||p.y!=r.y||p.r!=r.r))r.was={x:p.x,y:p.y,r:p.r}});S.T=res.T;S.view=res;{const b=roundRes(tally(res.slice(S.r*3,S.r*3+3)));S.award=S.r<2&&b!='d'?b:null}
+  const prev=S.view;res.forEach((r,i)=>{const p=prev[i];if(p&&(p.x!=r.x||p.y!=r.y||p.r!=r.r))r.was={x:p.x,y:p.y,r:p.r}});S.T=res.T;if(res.T.pf)PFX=cpPf(res.T.pf);S.view=res;{const b=roundRes(tally(res.slice(S.r*3,S.r*3+3)));S.award=S.r<2&&b!='d'?b:null}
   S.sp=null;S.sc=null;S.open={};S.ph='fxres';S.fxa=1;render();
   const txt=res.flatMap(r=>r.fn).join(' ');let d=250;
   [['burned','burn'],['blocks','ward'],['grew','grow'],['Bloom','grow'],['moved','air'],['scattered','air'],['doubled','syn']].forEach(([k,n])=>{if(txt.includes(k)){setTimeout(()=>sfx(n),d);d+=280}});
 }
-function commitRound(){const rw0=S.r<2?roundRes(tally(S.rows)):'d';S.allrows.push(...S.rows);S.view=paint(S.allrows,{p:S.T.p.map(t=>({...t,nw:0,mvd:0})),o:S.T.o.map(t=>({...t,nw:0,mvd:0}))});S.rtok=tokenList(S.pcs);S.otk=tokenList(S.ocs);S.rnb=null}
+function commitRound(){const rw0=S.r<2?roundRes(tally(S.rows)):'d';S.T.p.forEach(t=>{delete t.sc});S.T.o.forEach(t=>{delete t.sc});S.allrows.push(...evalRound(S.pcs,S.ocs));S.view=paint(S.allrows,{p:S.T.p.map(t=>({...t,nw:0,mvd:0})),o:S.T.o.map(t=>({...t,nw:0,mvd:0}))});S.rtok=tokenList(S.pcs);S.otk=tokenList(S.ocs);S.rnb=null}
 function newMatch(){
   const f=S.foes[S.m];
   S.foe=f;S.bg='';
@@ -1198,7 +1296,7 @@ function newMatch(){
 }
 function beginMatch(){
   if(S.coins<1){S.ph='sell';render();return}
-  S.allrows=[];S.carry=[];S.ocarry=[];S.neuAw=null;S.T={p:[],o:[]};S.view=[];S.tid=0;S.bet=Math.max(1,Math.min(S.bet,S.coins));S.c0=S.coins;S.coins-=S.bet;S.pot=2*S.bet;S.played=[];S.reserve=[];S.r=0;S.rw=0;S.rl=0;S.mp=0;
+  PFX=newPf();S.allrows=[];S.carry=[];S.ocarry=[];S.neuAw=null;S.T={p:[],o:[]};S.view=[];S.tid=0;S.bet=Math.max(1,Math.min(S.bet,S.coins));S.c0=S.coins;S.coins-=S.bet;S.pot=2*S.bet;S.played=[];S.pdisc=[];S.offSel=[];S.reserve=[];S.r=0;S.rw=0;S.rl=0;S.mp=0;
   S.pile=[...S.deck].sort(()=>Math.random()-.5);S.hand=S.pile.splice(0,4);
   S.opile=[...S.opp].sort(()=>Math.random()-.5);S.ohand=S.opile.splice(0,4);S.oreserve=[];
   newRound();S.ph='play';render();
@@ -1221,21 +1319,77 @@ function buyBack(id){
   S.coins-=2;S.pawn=S.pawn.filter(x=>x!==c);S.deck.push(c);
   render();
 }
-function playSlot(){
-  const a=S.pick;if(!a)return;
-  if(S.duel){if(S.wait)return;a.dir=S.dir;S.wait=1;sealSend('c:'+S.r+':'+S.k,{c:cardOut(a)});render();return}
-  const b=npcChoose();S.ohand.splice(S.ohand.indexOf(b),1);if(S.opile.length)S.ohand.push(S.opile.shift());S.oused.add(b.id);
-  a.dir=S.dir;b.dir=S.k<2?1:-1;
-  commitSlot(a,b);
+/* ===== v0.42: Steal ===== */
+const cardAt=(row,sd)=>{const n=S.allrows.length,r=row<n?S.allrows[row]:S.rows[row-n];return r?(sd=='p'?r.a:r.b):null};
+function stealOk(T,v,t){const c=cardAt(t.row,v);if(!c)return false;if(prism(T,v,t.row))return false;
+  if(c.mv=='anchor'&&T[NE[v]].filter(x=>x.row==t.row&&x.e=='water').length<4)return false;return true}
+const stealOpts=(T,thief)=>T[NE[thief]].filter(t=>stealOk(T,NE[thief],t));
+const stealLoc=r=>`round ${rom((r/3|0)+1)}, slot ${r%3+1}`;
+function doSteals(a,b,sa,sb){
+  const jobs=[];
+  [[a,'p',sa],[b,'o',sb]].forEach(([c,sd,id])=>{if(c.mv!='steal'||id==null)return;const v=NE[sd],t=S.T[v].find(x=>x.id==id);if(t&&stealOk(S.T,v,t))jobs.push({c,sd,v,t})});
+  if(!jobs.length)return;
+  const prev=S.view;S.slog=S.slog||[];
+  jobs.forEach(({c,sd,v,t})=>{
+    S.T[v].splice(S.T[v].indexOf(t),1);
+    S.T[sd].push({...t,row:S.r*3+Math.max(0,S.rows.findIndex(q=>(sd=='p'?q.a:q.b).id==c.id)),id:2e6+c.id*2+(((sd=='p')==(CANON=='p'))?0:1),sc:c.id,f:0,nw:1,mvd:0,kind:''});
+    const nm=t.e=='neu'?'neutral':t.e,an1=/^[ae]/.test(nm)?'an':'a';
+    S.slog.push({sd,h:sd=='p'?`${IC[t.e]} You stole ${an1} ${nm} token from ${stealLoc(t.row)}.`:`${IC[t.e]} Your ${nm} token in ${stealLoc(t.row)} was stolen.`})});
+  repaint();
+  S.view.forEach((r,i)=>{const p=prev[i];if(p&&(p.x!=r.x||p.y!=r.y||p.r!=r.r))r.was={x:p.x,y:p.y,r:p.r}});
+  setTimeout(()=>sfx('air'),220);
 }
-function commitSlot(a,b){
-  S.pcs.push(a);S.ocs.push(b);S.played.push(a);S.k++;
+/* a stolen token sits on the Steal card, wherever a later Swap moves that card */
+function relocSt(){['p','o'].forEach(sd=>S.T[sd].forEach(t=>{if(t.sc==null)return;const i=S.rows.findIndex(r=>(sd=='p'?r.a:r.b).id==t.sc);if(i>=0)t.row=S.r*3+i}))}
+function stealOverlay(rows){let any=0;
+  ['p','o'].forEach(sd=>S.T[sd].forEach(t=>{if(t.sc==null)return;const r=rows[t.row-S.r*3];if(!r)return;any=1;
+    const k=(sd=='p'?r.a:r.b).mv=='kindle'&&!(sd=='p'?r.na:r.nb)?2:1;
+    r[sd=='p'?'x':'y']+=k;r.bd[sd].push({t:'Stolen token'+(k>1?' (Kindle)':''),v:k});
+    r.tk=r.tk||{p:[],o:[],g:[]};r.tk[sd].push({...t,nw:1,kind:'stl'});
+    r.fn=r.fn||[];r.fn.push(`${IC[t.e]} Steal (${sd=='p'?'you':'them'}): token taken`)}));
+  if(any)rows.forEach(r=>{if(r.tk)rejudge(r)})}
+function npcSteal(){
+  const o=stealOpts(S.T,'o');if(!o.length)return null;
+  if(S.lv==0)return o[rnd(o.length)].id;
+  let best=o[0],bs=-1e9;
+  o.forEach(t=>{const T2={p:S.T.p.filter(x=>x!==t).map(x=>({...x})),o:S.T.o.map(x=>({...x}))};
+    const rs=paint(S.allrows,T2),n=S.T.p.filter(x=>x.row==t.row&&x.e==t.e).length;
+    const v=mscore(rs,'o')+.3+(n>=2?.3*n:0)+(t.e=='fire'||t.e=='air'?.2:0)+Math.random()*.05;
+    if(v>bs){bs=v;best=t}});
+  return best.id}
+const stealUI=()=>{if(!S.pick||S.pick.mv!='steal')return '';const o=stealOpts(S.T,'p');
+  if(!o.length)return `<p class="m"><b>Steal:</b> ${S.r==0?'no tokens yet':'nothing can be taken'}, so this is a plain 1.</p>`;
+  return `<p class="m"><b>Steal:</b> pick a foe token to take.</p><div class="pick dirs" style="grid-template-columns:1fr 1fr">${o.map(t=>`<button data-a="stsel" data-v="${t.id}" class="${S.stealSel==t.id?'on':''}">${IC[t.e]} ${t.e=='neu'?'Neutral':cap(t.e)}<small>${stealLoc(t.row)}</small></button>`).join('')}</div>`};
+const offAvail=()=>[...S.hand.filter(c=>c!==S.pick),...(S.pile.length?[S.pile[0]]:[])];
+const offUI=()=>{if(!S.pick||S.pick.mv!='offering')return '';const n=S.offSel.length,nx=S.pile[0],d=nx&&S.offSel.includes(nx.id);
+  return `<p class="m"><b>Offering:</b> tap other cards in your hand to discard them (up to 4). Its power equals the number discarded.${nx?' The next card from your pile is drawn first and can be discarded too.':''}</p>${nx?`<div class="hand">${card(nx,(d?' dsc':'')+' tag',`data-a="offsel" data-v="${nx.id}" data-t="${d?'discard':'drawn next'}"`)}</div>`:''}<p><b>Power: ${n}</b></p>`};
+const handCard=c=>{if(!S.pick||S.pick.mv!='offering'||c===S.pick)return card(c,S.pick==c?' sel':'',`data-a="pick" data-v="${c.id}"`);const d=S.offSel.includes(c.id);return card(c,d?' dsc tag':'',`data-a="offsel" data-v="${c.id}"${d?' data-t="discard"':''}`)};
+const canGo=()=>!!S.pick&&(S.pick.mv!='steal'||!stealOpts(S.T,'p').length||S.stealSel!=null);
+const slogH=()=>(S.slog&&S.slog.length)?`<div class="chgs"><b>Steals this round</b>${S.slog.map(x=>`<div class="ev ${x.sd}">${x.h}</div>`).join('')}</div>`:'';
+
+const mkOff=c=>{const n=S.offSel.length;S.offIds=[...S.offSel];return {...c,p:n,dc:n,src:c}};
+function playSlot(){
+  let a=S.pick;if(!a)return;
+  if(S.duel&&S.wait)return;
+  if(a.mv=='offering'&&a.dc==null){a=mkOff(a);S.pick=a}
+  if(S.duel){a.dir=S.dir;S.wait=1;sealSend('c:'+S.r+':'+S.k,{c:cardOut(a),st:a.mv=='steal'?S.stealSel:null});render();return}
+  let b=npcChoose();
+  if(b.mv=='offering'){const bo=b,ids=S.npcOff||[];b={...bo,p:ids.length,dc:ids.length,src:bo};
+    S.ohand.splice(S.ohand.indexOf(bo),1);if(S.opile.length)S.ohand.push(S.opile.shift());S.ohand=S.ohand.filter(c=>!ids.includes(c.id));while(S.ohand.length<4&&S.opile.length)S.ohand.push(S.opile.shift())}
+  else{S.ohand.splice(S.ohand.indexOf(b),1);if(S.opile.length)S.ohand.push(S.opile.shift())}
+  S.oused.add(b.id);
+  a.dir=S.dir;b.dir=S.k<2?1:-1;
+  commitSlot(a,b,a.mv=='steal'?S.stealSel:null,b.mv=='steal'?npcSteal():null);
+}
+function commitSlot(a,b,sa,sb){
+  S.pcs.push(a);S.ocs.push(b);S.played.push(a.src||a);S.k++;
   const old=S.rows;S.rows=evalRound(S.pcs,S.ocs);
+  doSteals(a,b,sa,sb);relocSt();stealOverlay(S.rows);
   old.forEach((o,i)=>{const n=S.rows[i];if(n.x!=o.x||n.y!=o.y||n.r!=o.r||n.a!==o.a||n.b!==o.b)n.chg=1});
   S.rows[S.rows.length-1].nw=1;S.fresh=1;if(S.rows.some(r=>r.chg))setTimeout(()=>sfx('air'),180);
-  S.hand.splice(S.hand.indexOf(a),1);if(S.pile.length)S.hand.push(S.pile.shift());
-  S.pick=null;S.dir=1;
-  if(S.k==3){render();return}
+  if(a.src){const ids=S.offIds||[];S.hand.splice(S.hand.indexOf(a.src),1);if(S.pile.length)S.hand.push(S.pile.shift());S.hand.filter(c=>ids.includes(c.id)).forEach(c=>S.pdisc.push(c));S.hand=S.hand.filter(c=>!ids.includes(c.id));while(S.hand.length<4&&S.pile.length)S.hand.push(S.pile.shift());S.offIds=[]}
+  else{S.hand.splice(S.hand.indexOf(a),1);if(S.pile.length)S.hand.push(S.pile.shift())}
+  S.pick=null;S.dir=1;S.stealSel=null;
   render();
 }
 function endMatch(){S.view.forEach(r=>{delete r.was});
@@ -1256,7 +1410,7 @@ function aiPick(){
   const t=S.tr;
   while(t.i<t.n&&t.order[t.i]=='O'){
     const av=t.pool.filter(x=>!x.by),lv=S.lv;
-    const sc=av.map(x=>lv==0?Math.random():worth(x.c)+(x.c.mv=='transmute'?1:0)+(lv>=2&&x.c.e!='neu'?.5:0)+(lv>=3&&(x.c.mv=='shift'||x.c.mv=='disrupt')?.5:0)+Math.random()*.3);
+    const sc=av.map(x=>lv==0?Math.random():str(x.c)+(lv>=2&&x.c.e!='neu'?.5:0)+Math.random()*.3);
     av[sc.indexOf(Math.max(...sc))].by='o';t.i++;
   }
   if(t.i>=t.n)finishTrade();
@@ -1323,14 +1477,14 @@ function onNetMsg(m){
 function sealSend(k,d){S.expect=k;if(NET.role=='host')sealPut(k,'h',d);else netSend({t:'seal',k,d})}
 function sealPut(k,w,d){const s=SEAL[k]=SEAL[k]||{};if(s[w]!==undefined)return;s[w]=d;if(s.h!==undefined&&s.g!==undefined){netSend({t:'rev',k,h:s.h,g:s.g});applyRev(k,s.h,s.g)}}
 const cardOut=c=>({id:c.id,e:c.e,t:c.t,p:c.p,mv:c.mv,dir:c.dir});
-const cleanCard=o=>{const t=TY.includes(o.t)?o.t:'pow',e=(E.includes(o.e)||o.e=='neu')?o.e:'neu',c={id:o.id,e,t,p:Math.max(1,Math.min(5,o.p|0)),dir:o.dir<0?-1:1};if(t=='mod')c.mv=MV.includes(o.mv)?o.mv:'shift';return c};
+const cleanCard=o=>{const t=TY.includes(o.t)?o.t:'pow',e=(E.includes(o.e)||o.e=='neu')?o.e:'neu',c={id:o.id,e,t,p:Math.max(0,Math.min(5,o.p|0)),dir:o.dir<0?-1:1};if(t=='mod'){c.mv=MV.includes(o.mv)?o.mv:'shift';if(c.mv=='reflect')c.p=0;if(c.mv=='offering'){c.p=Math.min(4,c.p);c.dc=c.p}}else if(c.p<1)c.p=1;return c};
 const cleanPl=(a,max)=>{const out=[],per={};(Array.isArray(a)?a:[]).forEach(o=>{if(!o||out.length>=max||!(E.includes(o.e)||o.e=='neu'))return;const row=o.row|0;if(row<0||row>=S.allrows.length)return;if(per[row]==null)per[row]=S.T.o.filter(t=>t.row==row).length;if(per[row]>=MAXT)return;per[row]++;out.push({id:+o.id,e:o.e,row})});return out};
-const cleanMv=a=>(Array.isArray(a)?a:[]).slice(0,40).filter(m=>m&&['fire','inc','bl','ov','th','am','ag','burn','wn'].includes(m.k)).map(m=>({sd:'o',k:m.k,at:m.at|0,id:m.id,to:m.to,idx:m.idx|0,row:m.row|0}))
+const cleanMv=a=>(Array.isArray(a)?a:[]).slice(0,40).filter(m=>m&&['fire','inc','bl','ov','th','am','ag','burn','wn','pr'].includes(m.k)).map(m=>({x:String(m.x||'').slice(0,4),ts:m.ts=='p'?'o':'p',sd:'o',k:m.k,at:m.at|0,id:m.id,to:m.to,idx:m.idx|0,row:m.row|0}))
 const cleanThd=a=>(Array.isArray(a)?a:[]).slice(0,8).filter(m=>m&&m.to&&typeof m.to=='object').map(m=>({sd:'o',k:'thd',row:m.row|0,to:Object.fromEntries(Object.entries(m.to).slice(0,8).map(([k,v])=>[k,v|0]))}));;
 function applyRev(k,mine,theirs){
   if(k!==S.expect||!mine||!theirs)return;S.expect=null;
   try{
-    if(k[0]=='c'){const b=cleanCard(theirs.c||{});S.wait=0;commitSlot(S.pick,b)}
+    if(k[0]=='c'){const b=cleanCard(theirs.c||{});S.wait=0;commitSlot(S.pick,b,S.pick.mv=='steal'?S.stealSel:null,b.mv=='steal'&&theirs.st!=null?+theirs.st:null)}
     else if(k[0]=='t'){const otn=S.ocn+S.otk.length;S.oam=cleanMv(theirs.am).filter(m=>m.k=='am');afterReveal(cleanPl(theirs.pl,otn),otn)}
     else if(k[0]=='m'){const my=S.myMv||[],th=[...(S.oam||[]),...cleanMv(theirs.mv).filter(m=>m.k!='am')],all=CANON=='p'?[...my,...th]:[...th,...my],rq=pendingScatter(all);
       if(!rq.length)finalize(all);
@@ -1340,11 +1494,12 @@ function applyRev(k,mine,theirs){
 }
 function submitMoves(mv){
   if(!S.duel){finalize(mv);return}
-  S.myMv=mv.map(m=>({sd:'p',k:m.k,at:m.at,id:m.id,to:m.to,idx:m.idx,row:m.row}));S.sp=null;S.ph='wait';
+  S.myMv=mv.map(m=>({x:m.x,ts:m.ts,sd:'p',k:m.k,at:m.at,id:m.id,to:m.to,idx:m.idx,row:m.row}));S.sp=null;S.ph='wait';
   sealSend('m:'+S.r,{mv:S.myMv});render();
 }
 /* ===== custom duel decks: every deck has the same 16 type/power slots; the player chooses the element of each ===== */
-const TPL={atk:[1,2,3,4],def:[1,2,3,4],pow:[2,3,4,5],mod:[1,2,3,4]};
+const TPL={atk:[1,2,3,4],def:[1,2,3,4],pow:[2,3,4,5],mod:[1,1,2,3]};
+const CEF={fire:['offering','spark','swap','shift','transmute','anchor','kindle'],water:['reflect','spark','anchor','shift','kindle','swap','transmute'],earth:['sprout','spark','shift','swap','transmute','anchor','kindle'],air:['steal','spark','anchor','kindle','shift','transmute','swap']};
 const DKN=16,DKP=TY.reduce((a,t)=>a+TPL[t].reduce((x,y)=>x+y,0),0)+neus().reduce((a,c)=>a+c.p,0);
 const okDk=d=>Array.isArray(d)&&d.length==4&&d.every(n=>Number.isInteger(n)&&n>=0&&n<=DKN)&&d.reduce((a,b)=>a+b,0)==DKN;
 const dkStr=d=>!d?'a hidden deck':E.map((e,i)=>d[i]?`${art(e,'xs')} ${d[i]}`:'').filter(Boolean).join('  ');
@@ -1358,12 +1513,12 @@ function customDeck0(dk){
   const act=E.map((_,i)=>i).filter(i=>need[i]>0).sort((a,b)=>need[b]-need[a]||a-b);
   for(let pass=0;rest.length;pass++)(pass%2?[...act].reverse():act).forEach(i=>{if(need[i]>0&&rest.length){out[i].push(rest.shift());need[i]--}});
   const deck=[];
-  out.forEach((cs,i)=>{let k=0;cs.sort((a,b)=>a[1]-b[1]).forEach(([t,p])=>{const c=mk(E[i],t,p);if(t=='mod')c.mv=MV[(i+k++)%7];deck.push(c)})});
+  out.forEach((cs,i)=>{let k=0;cs.sort((a,b)=>a[1]-b[1]).forEach(([t,p])=>{const c=mk(E[i],t,p);if(t=='mod'){const L=CEF[E[i]];c.mv=L[k++%L.length];if(c.mv=='reflect'||c.mv=='offering')c.p=0}deck.push(c)})});
   return [...deck,...neus()];
 }
 function startDuel(){CANON=NET.role=='host'?'p':'o';S={ph:'play',duel:1,dk:NET.dk,foe:NET.odk};beginDuel()}
-function beginDuel(){
-  Object.assign(S,{deck:customDeck(S.dk),allrows:[],carry:[],neuAw:null,ocn:0,T:{p:[],o:[]},view:[],tid:0,played:[],r:0,rw:0,rl:0,mp:0,open:{},rq:0,orq:0,expect:null,fresh:0,err:'',win:false,dr:false});
+function beginDuel(){PFX=newPf();
+  Object.assign(S,{deck:customDeck(S.dk),allrows:[],carry:[],neuAw:null,ocn:0,T:{p:[],o:[]},view:[],tid:0,played:[],pdisc:[],offSel:[],r:0,rw:0,rl:0,mp:0,open:{},rq:0,orq:0,expect:null,fresh:0,err:'',win:false,dr:false});
   for(const k in SEAL)delete SEAL[k];
   S.pile=[...S.deck].sort(()=>Math.random()-.5);S.hand=S.pile.splice(0,4);
   newRound();S.ph='play';render();
@@ -1393,19 +1548,66 @@ function duelClick(a,v){
 function initFromUrl(){try{const j=new URLSearchParams(location.search).get('join');if(j)S={ph:'lobby',lb:{dk:[4,4,4,4],rev:true,code:j.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5),status:'',err:''}}}catch(e){}}
 
 const capD=s=>{const p=(s.tx.match(/[^.!?]+[.!?]+/g)||[s.tx]).map(x=>x.trim());return `<div class="cap2"><span class="s1">${p[0]}</span><span class="s2" style="animation-delay:${s.d2||1.8}s">${p.slice(1).join(' ')}</span></div>`};
-const NMS={fire:'Inferno',inc:'Incendio',bl:'Bloom',ov:'Overgrowth',th:'Thunder',ag:'Gust',burn:'Burn'};
-function render(){S.fr=null;S.bgh=null;S.allc=0;HLM=null;
+/* v0.43: when a token is selected, glow the cards where it triggers something */
+let FXM=null,GRD=null;
+/* how many burns the foe's water (or a Prism) absorbs on a slot */
+function guardN(T,sd,row){const ws=T[sd].filter(t=>t.e=='water'&&t.row==row),n=T[sd].filter(t=>t.row==row).length;
+  if(prism(T,sd,row))return 99;
+  let g=ws.length>=2?ws.filter(t=>!t.u).length:0;if(ws.length>=4&&!ws.some(t=>t.tu))g++;if(ws.length==1&&n==1&&!ws[0].u)g=1;return g}
+const fxHi=i=>FXM&&i!=null?(FXM[i]&&FXM[i].some(x=>!x.bl)?' fxhi':''):'';
+const fxB=i=>FXM&&i!=null&&FXM[i]&&FXM[i].length?`<span class="fxbs">${FXM[i].map(x=>`<i class="fxb ${x.c||''}">${x.i||''}${x.t}</i>`).join('')}</span>`:'';
+const FXTH={fire:{3:'Incendio',4:'Inferno'},water:{2:'Ward',3:'Shoreline',4:'Tide'},earth:{2:'Roots',3:'Bloom',4:'Overgrowth'},air:{2:'Gust',4:'Thunder'}},FXUSED={Incendio:'cu',Inferno:'iu',Bloom:'b3',Overgrowth:'bu'};
+function placeFxMap(e){
+  const F=S.fx,rows=S.allrows,A=addFresh(rows,S.T,{p:F.place,o:[]}),M={};
+  const cnt=(L,k)=>L.filter(t=>t.e==k).length,dist=L=>new Set(L.map(t=>t.e).filter(k=>E.includes(k))).size;
+  rows.forEach((r,i)=>{
+    const a=A.p.filter(t=>t.row==i);M[i]=[];if(PFX.frz.has('p:'+i)){M[i].push({t:'Frozen',i:'❄ ',c:'blocked',bl:1});return}if(a.length>=MAXT)return;
+    const b=addFresh(rows,S.T,{p:[...F.place,{id:-999,e,row:i}],o:[]}).p.filter(t=>t.row==i),out=M[i];
+    if(b.length-a.length>1)out.push({t:'+1 token',i:IC[e],c:e});
+    const da=dist(a),db=dist(b);
+    if(db==4&&da<4)out.push({t:'Prism',i:'◈ ',c:''});else if(db>da&&db>=2)out.push({t:'Blend +'+(db==2?1:2),i:'✦ ',c:''});
+    {const fs=L=>new Set(L.filter(t=>t.f&&!t.x&&E.includes(t.e)).map(t=>t.e));const ea=fs(a),eb=fs(b);
+      if(!PFX.used.has('p:'+i))Object.values(PAIR).forEach(([x,y,nm])=>{if(eb.has(x)&&eb.has(y)&&!(ea.has(x)&&ea.has(y)))out.push({t:nm+' ('+x+' + '+y+')',i:'✦ ',c:''})})}
+    if(FXTH[e]){const ca=cnt(a,e),cb=cnt(b,e);
+      Object.entries(FXTH[e]).forEach(([th,nm])=>{if(ca<+th&&+th<=cb&&!(FXUSED[nm]&&S.T.p.some(t=>t.e==e&&t.row==i&&t[FXUSED[nm]])))out.push({t:nm,i:IC[e],c:e})});
+      if(e=='fire'&&S.T.o.some(t=>t.row==i)){const g=guardN(S.T,'o',i),ex=(cb>=4&&!S.T.p.some(t=>t.e=='fire'&&t.row==i&&t.iu))||(cb==3&&!S.T.p.some(t=>t.e=='fire'&&t.row==i&&t.cu))?1:0,burns=1+ex,first=!F.place.some(p=>p.e=='fire'&&p.row==i);
+        if(g>=99)out.push({t:'Burn blocked by Prism',i:'◈ ',c:'blocked',bl:1});
+        else if(g>0)out.push(burns<=g?{t:'Burn blocked by water',i:IC.water,c:'blocked',bl:1}:{t:'Burn ×'+burns+': water blocks '+g,i:IC.fire,c:'fire'});
+        else if(first)out.push({t:'Burn',i:IC.fire,c:'fire'})}}
+    if(r.a.mv=='kindle')out.push({t:'Kindle +2',i:'✹ ',c:''});
+  });
+  return M}
+const NMS={fire:'Inferno',inc:'Incendio',bl:'Bloom',ov:'Overgrowth',th:'Thunder',ag:'Gust',burn:'Burn',pr:'Pair effect'};
+const PN={frz:['Freeze','air + water','Blocks the foe from adding tokens to the opposing card for the rest of the game.'],sow:['Sow','air + earth','Grows 1 earth token on a card you already played.'],stm:['Steam','water + fire','Moves any one token of this round (not on this card) to any card on its side.'],mag:['Magma','earth + fire','Makes the opposing card neutral for the rest of the game: number only, no effect.']};
+const prLoc=j=>`Round ${rom((j/3|0)+1)}, slot ${j%3+1}`;
+function autoSp(g){const P=S.sp;if(P.tok!=null||g.k=='am')return false;const C=cand(g,'p',P.T,S.allrows);if(C.length!=1)return false;spNext(C[0]);return true}
+function autoPr(g){const P=S.sp,x=(P.pr&&P.pr.x)||(g.opts.length==1?g.opts[0]:null);if(!x||(P.pr&&P.pr.id!=null))return false;
+  const C=cand(g,'p',P.T,S.allrows).filter(m=>m.x==x);if(C.length!=1)return false;spNext(C[0]);return true}
+function prUI(){const P=S.sp,g=P.list[P.i];if(!(P.pr&&P.pr.x)&&g.opts.length==1)P.pr={x:g.opts[0]};const q=P.pr||{},T=P.T,C=q.x?cand(g,'p',T,S.allrows).filter(m=>m.x==q.x):[];
+  const V=pset(S.allrows,T,P.ch),G=(g.at/3|0)*3,dst=new Set();
+  let tip='',pk=()=>null,sl=()=>false,tks=()=>[],ts='p',ac=['prrow','prtk'],cls='bloomsel',ex='';
+  P.tok=null;const own=(sd,i,f)=>T[sd].filter(t=>t.row==i&&f(t));
+  if(!q.x)tip=`<b>${prLoc(g.at)}</b> glows: your tokens combine. Pick an effect.`;
+  else if(q.x=='frz'||q.x=='mag'){tip=`${PN[q.x][0]}: tap the glowing clash to apply it to the opposing card.`;pk=i=>i==g.at?i:null}
+  else if(q.x=='sow'){C.forEach(m=>dst.add(m.to));tip='Sow: tap a glowing clash to grow an earth token there, then confirm.';pk=i=>dst.has(i)?i:null;sl=i=>q.bsel===i;ex=`<button class="btn" data-a="prsowc" ${q.bsel==null?'disabled':''}>${q.bsel==null?'Choose a clash':'Grow the token in '+prLoc(q.bsel)}</button>`}
+  else if(q.id==null){const U=new Set(C.map(m=>m.ts+':'+m.id));tip='Steam: tap a glowing token of this round to move it.';ts='b';cls='airmove';tks=i=>({p:own('p',i,t=>U.has('p:'+t.id)),o:own('o',i,t=>U.has('o:'+t.id))})}
+  else{C.filter(m=>m.ts==q.ts&&m.id==q.id).forEach(m=>dst.add(m.to));P.tok=q.id;tip='Steam: tap the clash the token moves to. Tap the token again to pick another.';ts='b';pk=i=>dst.has(i)?i:null;ac=['prto','prtk'];
+    tks=i=>({p:q.ts=='p'?own('p',i,t=>t.id==q.id):[],o:q.ts=='o'?own('o',i,t=>t.id==q.id):[]})}
+  S.bgh=dst;S.ghe=q.x=='sow';S.fr=new Set([...[G,G+1,G+2].filter(j=>j<V.length),...dst]);
+  const opts=!q.x?`<div class="pick dirs" style="grid-template-columns:1fr 1fr">${g.opts.map(x=>`<button data-a="prx" data-v="${x}">${PN[x][0]}<small>${PN[x][1]}</small></button>`).join('')}</div>`:`<p class="m">${PN[q.x][2]}</p>`;
+  return `<h1>✦ Pair effect</h1><p class="m">${tip}</p>${opts}<div class="${cls}">${grp((r,i)=>rowH(r,pk(i),sl(i),tks(i),ac,ts),V)}</div>${ex}${q.x&&g.opts.length>1?'<button class="btn alt" data-a="prb">Back</button>':''}<button class="btn alt" data-a="sskip">Skip</button>`}
+function render(){S.fr=null;S.bgh=null;S.ghe=0;S.allc=0;FXM=null;GRD=null;
   const s=S;
   if(s.ph=='cut'){const q=s.cq[0];$.innerHTML=`<div id="cut" class="${ANIM?'anim':''}"><div class="sc in">${STORY.svgW(q.art,STORY.frame(q.dk||[0,0,0,0],!!q.neu),q.t,'')}${capD(q)}</div><button class="btn" data-a="cutnext">Continue</button></div>`;return}
   if(s.ph=='home'){
-    $.innerHTML=`<h1 class="title">Converge</h1><p class="rl">A card game of fire, water, earth and air. Play the full run against the three elements, or duel a friend live.</p>
+    $.innerHTML=`${LOCK}<h1 class="title">CONVERGE</h1><p class="rl">Fire, water, earth and air. Play a solo run or duel a friend live.</p>
     <div class="pick one"><button data-a="solo"><span class="hrow">${E.map(e=>art(e,'sm')).join('')}</span><br>Solo run<small>Four trials, a shop and card trading</small></button>
     <button data-a="duelmenu"><span class="hrow">${art('fire','sm')}${art('air','sm')}</span><br>Online duel<small>One trial against a friend, live</small></button></div>`;return;
   }
   if(s.ph=='lobby'){
     const L=s.lb,busy=L.status!='',tot=L.dk.reduce((x,y)=>x+y,0),ready=tot==16,inv=L.code&&NET.kind=='peer'?location.href.split('?')[0].split('#')[0]+'?join='+L.code:'';
     $.innerHTML=`<h1>Online Duel</h1>
-    <p class="rl">One trial against a friend, live. Both decks hold the same 16 card slots by type and power (deck power ${DKP}, neutral cards included), so neither side starts stronger. You choose which element each of the 16 belongs to. Four neutral cards are always added. No coins, no trading. Both of you need the page open at the same time.</p>
+    <p class="rl">One live trial vs a friend. Same 16 card slots for both (power ${DKP}); you pick each card's element. +4 neutral. Reflect counts as 0 power. Keep the page open.</p>
     <h2>Your deck</h2><div class="pick dirs" style="grid-template-columns:repeat(5,1fr)"><button data-a="dpre" data-v="even" class="${L.dk.every(n=>n==4)?'on':''}" ${busy?'disabled':''}>Even</button>${E.map((e,i)=>`<button data-a="dpre" data-v="${e}" class="${L.dk[i]==16?'on':''}" ${busy?'disabled':''}>${art(e,'sm')}</button>`).join('')}</div>
     ${E.map((e,i)=>`<div class="dkrow"><span>${art(e,'xs')} ${cap(e)}</span><span class="stp"><button data-a="dstep" data-v="${e}-" ${busy||L.dk[i]<=0?'disabled':''}>−</button><b>${L.dk[i]}</b><button data-a="dstep" data-v="${e}+" ${busy||tot>=16?'disabled':''}>+</button></span></div>`).join('')}
     <p class="m">${tot} of 16 element cards${ready?'':` · choose ${16-tot} more`} · 4 neutral · deck power ${DKP}</p>
@@ -1418,7 +1620,7 @@ function render(){S.fr=null;S.bgh=null;S.allc=0;HLM=null;
   }
 
   if(s.ph=='pick'){
-    $.innerHTML=`<h1 class="title">Converge</h1><button class="btn alt sm2" data-a="dhome" style="margin:0 0 8px">← Back</button><p class="rl">Pick an element and face the other three in four trials. Your deck is 16 cards of your element plus 4 grey neutral cards. You start with 16 coins: bet before each trial, shop, and trade cards afterwards.</p>
+    $.innerHTML=`${LOCK}<h1 class="title">CONVERGE</h1><button class="btn alt sm2" data-a="dhome" style="margin:0 0 8px">← Back</button><p class="rl">Face the other three elements in four trials. 16 element cards + 4 neutral. Start with 16 coins.</p>
     <button class="btn alt" data-a="how" style="margin-top:6px">${s.how?'▾':'▸'} How to play</button>${s.how?`${howto()}${LEG}`:''}${pickEl()}`;return;
   }
   const head=s.duel?duelHead():`<div class="bar"><span>Trial ${rom(s.m+1)} of IV · vs ${fname(s.foe)}</span><span>${['matchend','trade'].includes(s.ph)?`Rounds ${s.rw}–${s.rl} · `:''}${IC.coin} ${s.coins}</span></div>`;
@@ -1427,7 +1629,7 @@ function render(){S.fr=null;S.bgh=null;S.allc=0;HLM=null;
   }
   if(s.ph=='duelend'){s.allc=1;
     $.innerHTML=`${head}<h1 class="${s.win?'w':s.dr?'':'l'}">${s.win?'You won the duel':s.dr?'Draw':'You lost the duel'}</h1><p>Rounds ${s.rw}–${s.rl}, total power margin ${s.mp>0?'+':''}${s.mp}.</p>
-    <h2>Final board</h2><p class="m">Tap a clash to see how its score was built.</p>${pastH(s.view)}
+    <h2>Final board</h2><p class="m">Tap a clash for the math.</p>${pastH(s.view)}
     ${s.rq?`<p class="m">${s.orq?'Starting…':'Waiting for your opponent to accept the rematch…'}</p>`:s.orq?'<p class="m">Your opponent wants a rematch.</p>':''}
     <button class="btn" data-a="dagain" ${s.rq||NET.lost?'disabled':''}>Rematch</button><button class="btn alt" data-a="dleave">Leave</button>`;return;
   }
@@ -1436,19 +1638,19 @@ function render(){S.fr=null;S.bgh=null;S.allc=0;HLM=null;
     $.innerHTML=`${head}${s.bg?`<p class="m">${s.bg}</p>`:''}<h1>Before the Trial</h1>
     <p class="m">Your foe is ${SKILL[s.lv]}.</p>
     <p class="nn">${IC.coin} Coins: <b>${s.coins}</b> · Deck: <b>${s.deck.length}</b> cards${s.pawn.length?` · Pawned: <b>${s.pawn.length}</b>`:''}</p>
-    <p class="m">Both sides bet the same number of coins (1 to 5). Your foe may refuse a bet that is too high. The winner takes the whole pot, and a draw returns both bets.</p><p class="nn">${IC.coin} Your bet: <b>${s.bet}</b></p><div class="pick dirs" style="grid-template-columns:repeat(5,1fr)">${[1,2,3,4,5].map(n=>`<button data-a="bet" data-v="${n}" class="${s.bet==n?'on':''}" ${n>s.coins?'disabled':''}>${n}</button>`).join('')}</div>${s.note?`<p class="m">${s.note}</p>`:''}
+    ${deckBar()}<p class="m">Bet 1 to 5 coins each. The winner takes the pot; a draw refunds both.</p>${bowl2(s.bet)}<p class="nn">Your offering: <b>${s.bet}</b> ${IC.coin}</p><div class="pick dirs" style="grid-template-columns:repeat(5,1fr)">${[1,2,3,4,5].map(n=>`<button data-a="bet" data-v="${n}" class="${s.bet==n?'on':''}" ${n>s.coins?'disabled':''}>${n}</button>`).join('')}</div>${s.note?`<p class="m">${s.note}</p>`:''}
     <button class="btn alt" data-a="shop0">Visit the shop</button><button class="btn" data-a="begin">Place the bet and begin</button>`;return;
   }
   if(s.ph=='sell'){
     const bust=s.coins<1&&s.deck.length<=16;
-    $.innerHTML=`${head}<h1>The Wager</h1><p class="m">You need at least 1 coin to bet. ${bust?'You have no cards to spare, and the wager cannot be covered.':'Sell cards for 1 coin each until you can. Sold cards can be bought back later for 2 coins.'}</p>
+    $.innerHTML=`${head}<h1>The Wager</h1><p class="m">${bust?'No coins and no cards to spare.':'Need 1 coin to bet. Sell cards for 1 each (buy back for 2).'}</p>
     <p><b>Coins: ${s.coins} · Deck: ${s.deck.length} cards</b></p>
     ${bust?'<button class="btn" data-a="bust">Face your ruin</button>':s.coins>=1?'<button class="btn" data-a="begin">Place the bet and begin</button>':`<div class="hand">${sortC([...s.deck]).map(c=>card(c,' tag',`data-a="sell" data-v="${c.id}" data-t="sell for 1"`)).join('')}</div>`}`;return;
   }
   if(s.ph=='shop'){
     const buy=s.stock.find(c=>c.id==s.sbuy),give=giveable().find(c=>c.id==s.sgive),ok=buy&&give&&s.coins>=worth(buy);
-    $.innerHTML=`${head}<h1>The Merchant</h1><div class="orn">❦</div>
-    <p class="m">To buy, pick a ware, then pick one of your own cards to give, then press Trade. You pay the ware's price in coins as well. The merchant keeps 4 wares. The stock is renewed after each battle (at least one ware is strong, power 4 or 5), and cards you trade in stay on the shelf until then.</p>
+    $.innerHTML=`${head}<h1>The Merchant</h1>${stall()}${deckBar()}
+    <p class="m">Pick a ware, pick a card to give, then Trade (plus the price). Stock renews after each battle.</p>
     <h2>Wares</h2><div class="hand">${s.stock.map(c=>card(c,' tag'+(c.id==s.sbuy?' sel':''),`data-a="buysel" data-v="${c.id}" data-t="${worth(c)} coin${worth(c)>1?'s':''}"`)).join('')}</div>
     <h2>Give a card</h2><div class="hand">${sortC([...giveable()]).map(c=>card(c,c.id==s.sgive?' sel':'',`data-a="givesel" data-v="${c.id}"`)).join('')}</div>
     <button class="btn" data-a="dotrade" ${ok?'':'disabled'}>${buy?(s.coins<worth(buy)?'Not enough coins':`Trade (${worth(buy)} coin${worth(buy)>1?'s':''})`):'Choose a card to buy'}</button>
@@ -1456,16 +1658,15 @@ function render(){S.fr=null;S.bgh=null;S.allc=0;HLM=null;
     <button class="btn alt" data-a="leave">Leave the shop</button>`;return;
   }
   if(s.ph=='fxauto'){const n=s.sp.list.length;s.fr=s.aufx.fr;
-    $.innerHTML=`${head}<h1>Token Effects</h1><div class="chgs"><p class="m" style="margin-top:0">${s.fx.info}</p><b>Automatic effects · ${s.aufx.items.length}</b>${auSum()}<p class="m">${(s.dropd||[]).length?`<b>No possible target for ${[...new Set(s.dropd.map(g=>NMS[g.k]))].join(', ')}.</b> ${n?'':'No actions to choose this round.'} `:''}${n?`Next you choose ${n} action${n>1?'s':''} (burns, moves, growth, water bonus).`:(s.dropd||[]).length?'':'No actions to choose this round.'}</p><button class="btn" data-a="fxgo" style="margin-top:6px">${n?'Choose actions':'Continue'}</button></div>${grp(r=>rowH(r),s.autrows)}`;return}
+    $.innerHTML=`${head}<h1>Token Effects</h1><div class="chgs"><p class="m" style="margin-top:0">${s.fx.info}</p><b>Automatic effects · ${s.aufx.items.length}</b>${auSum()}<p class="m">${(s.dropd||[]).length?`<b>No possible target for ${[...new Set(s.dropd.map(g=>NMS[g.k]))].join(', ')}.</b> ${n?'':'No actions to choose.'} `:''}${n?`${n} action${n>1?'s':''} to choose.`:(s.dropd||[]).length?'':'No actions to choose.'}</p><button class="btn" data-a="fxgo" style="margin-top:6px">${n?'Choose actions':'Continue'}</button></div>${grp(r=>rowH(r),s.autrows)}`;return}
   if(s.ph=='bloom'){const g=s.bq[0];
-    $.innerHTML=`${head}<h1>${IC.earth} ${g.k==3?'Bloom':'Overgrowth'}</h1><p class="m">Your earth card in round ${rom((g.row/3|0)+1)}, slot ${g.row%3+1} grew its ${g.k==3?'3rd':'4th'} earth token. Tap one of the outlined clashes below (${bdest('p',g).map(i=>`round ${rom((i/3|0)+1)}, slot ${i%3+1}`).join('; ')||'none free'}) to grow one more earth token there (4 tokens max per card), or let the game choose.${s.bq.length>1?' '+s.bq.length+' blooms to place.':''}</p><button class="btn" data-a="bloomauto">Let the game choose</button><div class="bloomsel">${grp((r,i)=>rowH(r,bdest('p',g).includes(i)?i:null,false,[],['bloompick','bloompick']))}</div>`;return}
+    $.innerHTML=`${head}<h1>${IC.earth} ${g.k==3?'Bloom':'Overgrowth'}</h1><p class="m">Tap a glowing clash to grow an earth token there.${s.bq.length>1?' '+s.bq.length+' to place.':''}</p><button class="btn" data-a="bloomauto">Let the game choose</button><div class="bloomsel">${grp((r,i)=>rowH(r,bdest('p',g).includes(i)?i:null,false,[],['bloompick','bloompick']))}</div>`;return}
   if(s.ph=='fx'){
-    const F=s.fx,free=freeTok(),sel=free.find(t=>t.id==F.sel);
-    HLM=tokPreview();if(HLM)s.fr=new Set(Object.keys(HLM).map(Number));
+    const F=s.fx,free=freeTok(),sel=free.find(t=>t.id==F.sel);FXM=sel?placeFxMap(sel.e=='wild'?F.wel:sel.e):null;
     const chip=t=>`<button data-tip="${tokTip(t.e)}" class="tok${t.id==F.sel?' sel':''}" data-a="tsel" data-v="${t.id}">${tokI(t.e)}</button>`;
-    const wild=sel&&sel.e=='wild'?`<div class="pick dirs" style="grid-template-columns:repeat(4,1fr)">${E.map(e=>`<button data-a="wel" data-v="${e}" class="${F.wel==e?'on':''}">${IC[e]}</button>`).join('')}</div><p class="m">Wild token: choose its element, then tap a card.</p>`:'';
-    $.innerHTML=`${head}<h1>Place Your Tokens</h1>${neuNote()}<p class="m">1. Tap a token below. 2. Tap a card to put it there. Tap a placed token to take it back. Each token is +1. Unplaced tokens carry over to the next round (they are lost after round III). Your foe places in secret too, and both reveal when you confirm. Any token can go on any card. One of each element on one card makes a Prism.</p>
-    ${F.info?`<p class="l">${F.info}</p>`:''}<div class="tray">${free.length?free.map(chip).join(''):'<span class="m">All tokens placed.</span>'}</div>${wild}${hlNote(sel)}
+    const wild=sel&&sel.e=='wild'?`<div class="pick dirs" style="grid-template-columns:repeat(4,1fr)">${E.map(e=>`<button data-a="wel" data-v="${e}" class="${F.wel==e?'on':''}">${IC[e]}</button>`).join('')}</div><p class="m">Wild: pick an element, then a card.</p>`:'';
+    $.innerHTML=`${head}<h1>Place Your Tokens</h1>${neuNote()}<p class="m">Tap a token, then a card. Glowing cards trigger an effect. Tap a placed token to undo. Unplaced tokens carry over.</p>
+    ${F.info?`<p class="l">${F.info}</p>`:''}<div class="tray">${free.length?free.map(chip).join(''):'<span class="m">All tokens placed.</span>'}</div>${wild}
     ${s.r<2?`<h2 class="sm">Your hand for round ${rom(s.r+2)}</h2><div class="hand" style="grid-template-columns:repeat(4,68px);justify-content:center;gap:8px;padding:2px 0 10px">${sortC([...s.hand]).map(mini).join('')}</div>`:''}
     ${grp((r,i)=>rowH(r,i,false,F.place.filter(p=>p.row==i)))}
     <button class="btn" data-a="tconfirm">Confirm (${F.place.length} of ${F.tray.length} placed)</button>`;return;
@@ -1479,53 +1680,54 @@ function render(){S.fr=null;S.bgh=null;S.allc=0;HLM=null;
     const sel=A.sel!=null?T2.p.find(t=>t.id==A.sel):null,loc=i=>`round ${rom((i/3|0)+1)}, slot ${i%3+1}`;
     const msg=sel?`Selected the air token on ${loc(sel.row)}. Tap the card to move it to.`:'Tap a glowing air token, then tap the card to move it to.';
     const tks=i=>T2.p.filter(t=>t.row==i&&mvable(t));
-    $.innerHTML=`${head}<h1>${IC.air} Move Air Tokens</h1><p class="m">You move your air tokens before your foe's tokens for this round are revealed, so you cannot see where they placed. Each air token can move once per round, starting the round after it is placed, and tokens you placed this round stay put. Plan all your moves, then confirm once. A moved token (dashed outline) can be moved again before you confirm.</p><p><b>${msg}</b>${mvn?` ${mvn} move${mvn>1?'s':''} planned.`:''}</p><div class="airmove">${grp((r,i)=>rowH(r,i,sel!=null&&i==sel.row,tks(i),['arow','astok',1],'p'),V)}</div>
+    $.innerHTML=`${head}<h1>${IC.air} Move Air Tokens</h1><p class="m">Move air tokens before the foe's reveal. Each moves once per round, from the round after it is placed. Plan all moves, then confirm.</p><p><b>${msg}</b>${mvn?` ${mvn} move${mvn>1?'s':''} planned.`:''}</p><div class="airmove">${grp((r,i)=>rowH(r,i,sel!=null&&i==sel.row,tks(i),['arow','astok',1],'p'),V)}</div>
     <button class="btn" data-a="adone">${mvn?`Confirm moves (${mvn})`:'Skip moving'}</button>${mvn?'<button class="btn alt" data-a="areset">Reset moves</button>':''}`;return;
   }
   if(s.ph=='sp'){
-    const P=s.sp,g=P.list[P.i],k=g.k,T=P.T,nm={fire:'Inferno',inc:'Incendio',bl:'Bloom',ov:'Overgrowth',th:'Thunder',am:'Air',ag:'Gust',burn:'Burn',wn:'Water bonus'}[k],ic=k=='fire'||k=='burn'||k=='inc'?'fire':k=='bl'||k=='ov'?'earth':k=='wn'?'water':'air';
+    const P=s.sp,g=P.list[P.i];if(g.k=='pr'){if(autoPr(g))return;$.innerHTML=head+prUI();return}if(autoSp(g))return;const k=g.k,T=P.T,nm={fire:'Inferno',inc:'Incendio',bl:'Bloom',ov:'Overgrowth',th:'Thunder',am:'Air',ag:'Gust',burn:'Burn',wn:'Water bonus'}[k],ic=k=='fire'||k=='burn'||k=='inc'?'fire':k=='bl'||k=='ov'?'earth':k=='wn'?'water':'air';
+    GRD=(k=='fire'||k=='inc'||k=='burn')?(row=>guardN(T,'o',row)):null;
     if(k=='am'&&P.tok==null){const a=T.p.filter(t=>t.e=='air'&&t.row==g.at);if(a.length==1)P.tok=a[0].id}
-    const msg=k=='fire'?`Inferno (${T.p.filter(t=>t.e=='fire'&&t.row==g.at).length} fire tokens on this card, synergy bonuses included): tap any enemy token on the board to burn it`:k=='burn'?`fire token ${g.idx+1}: tap the enemy token on this slot that it burns`:k=='wn'?'two water tokens: tap the neighbouring slot that gets +1':k=='ov'?'tap any card that grows a token':k=='bl'?'tap a card of this round that grows a token':k=='inc'?'Incendio (3 fire tokens): only enemy tokens in this round can be burned. Tap one of the outlined clashes':k=='th'?'tap an enemy card of this round: its tokens scatter to its other cards and your foe chooses where':P.tok==null?(k=='am'?'tap one of your tokens on this card to move':'tap the enemy token to move'):'now tap the card it moves to';
-    const tks=i=>k=='bl'||k=='ov'||k=='th'||k=='wn'?[]:k=='inc'?((i/3|0)==(g.at/3|0)?T.o.filter(t=>t.row==i):[]):k=='am'?(i==g.at?T.p.filter(t=>t.row==i):[]):k=='burn'?(i==g.at?T.o.filter(t=>t.row==i&&t.e!='water'&&!P.ch.some(c=>c.k=='burn'&&c.at==i&&c.id==t.id)):[]):k=='ag'?T.o.filter(t=>t.row==i&&t.e!='earth'):T.o.filter(t=>t.row==i);
+    const msg=k=='fire'?'Inferno: tap an enemy token to burn (blue ring: water guards it)':k=='burn'?'Burn: tap an enemy token on this slot (blue ring: water guards it)':k=='wn'?'tap the neighbouring slot that gets +1':k=='ov'?'tap any card that grows a token':k=='bl'?'tap a card of this round that grows a token':k=='inc'?'Incendio: tap an enemy token in this round (blue ring: water guards it)':k=='th'?'Thunder: tap an enemy card, its tokens scatter':P.tok==null?(k=='am'?'tap one of your tokens on this card to move':'tap the enemy token to move'):'now tap the card it moves to';
+    const tks=i=>k=='bl'||k=='ov'||k=='th'||k=='wn'?[]:k=='inc'?((i/3|0)==(g.at/3|0)?T.o.filter(t=>t.row==i):[]):k=='am'?(i==g.at?T.p.filter(t=>t.row==i):[]):k=='burn'?(i==g.at?T.o.filter(t=>t.row==i&&!P.ch.some(c=>c.k=='burn'&&c.at==i&&c.id==t.id)):[]):k=='ag'?T.o.filter(t=>t.row==i&&t.e!='earth'):T.o.filter(t=>t.row==i);
     const clk=i=>(k=='ov'&&T.p.filter(t=>t.row==i).length<MAXT)||(k=='bl'&&(i/3|0)==(g.at/3|0)&&T.p.filter(t=>t.row==i).length<MAXT)||(k=='th'&&(i/3|0)==(g.at/3|0)&&T.o.some(t=>t.row==i)&&!prism(T,'o',i))||P.tok!=null||(k=='wn'&&Math.abs(i-g.at)==1&&(i/3|0)==(g.at/3|0))||(k=='inc'&&(i/3|0)==(g.at/3|0)&&T.o.some(t=>t.row==i))||(k=='fire'&&T.o.some(t=>t.row==i))||(k=='burn'&&i==g.at);
-    const bb=k=='bl'||k=='ov',V=bb?settle(S.allrows,P.T,P.ch):s.autrows,dst=bb?V.map((_,i)=>i).filter(clk):[],ll=j=>`round ${rom((j/3|0)+1)}, slot ${j%3+1}`;
-    if(bb){s.bgh=new Set(dst);s.fr=new Set([g.at,...dst])}
-    $.innerHTML=`${head}<h1>${IC[ic]} ${nm}</h1><p class="m">${bb?`Your earth card in ${ll(g.at)} (marked below) reached ${k=='bl'?3:4} earth tokens. ${nm} plants one more earth token on ${k=='bl'?'a card of the same round':'any card on the board'} that has room. Tap a gold-outlined clash (a dashed earth token shows where it would land), then confirm. Your tokens and your foe's are shown as they stand now.`:`Slot ${g.at%3+1} of round ${rom((g.at/3|0)+1)}: ${msg}.`}</p>
-    <div class="${bb||k=='inc'||k=='fire'||k=='burn'?'bloomsel':''}">${grp((r,i)=>rowH(r,clk(i)?i:null,bb&&P.bsel===i,tks(i),['srow','stok',k=='burn'],k=='am'?'p':'o'),V)}</div>${bb?`<button class="btn" data-a="bconf" ${P.bsel==null?'disabled':''}>${P.bsel==null?'Choose a clash':'Plant the token in '+ll(P.bsel)}</button>`:''}
+    const bb=k=='bl'||k=='ov',V=bb?pset(S.allrows,P.T,P.ch):s.autrows,dst=bb?V.map((_,i)=>i).filter(clk):[],ll=j=>`round ${rom((j/3|0)+1)}, slot ${j%3+1}`;
+    if(bb){s.ghe=1;s.bgh=new Set(dst);s.fr=new Set([g.at,...dst])}
+    $.innerHTML=`${head}<h1>${IC[ic]} ${nm}</h1><p class="m">${bb?`${nm}: tap a glowing clash to plant an earth token${k=='bl'?' (this round)':''}, then confirm.`:`Slot ${g.at%3+1} of round ${rom((g.at/3|0)+1)}: ${msg}.`}</p>
+    <div class="${bb||k=='inc'||k=='fire'||k=='burn'?'bloomsel':''}">${grp((r,i)=>rowH(r,clk(i)?i:null,bb&&P.bsel===i,tks(i),['srow','stok'],k=='am'?'p':'o'),V)}</div>${bb?`<button class="btn" data-a="bconf" ${P.bsel==null?'disabled':''}>${P.bsel==null?'Choose a clash':'Plant the token in '+ll(P.bsel)}</button>`:''}
     <button class="btn alt" data-a="sskip">${k=='burn'||k=='wn'?'Skip (the game chooses)':bb?'Skip (no token grows)':'Skip'}</button>${k=='burn'?'<button class="btn alt" data-a="sauto">Let the game choose all remaining burns</button>':''}`;return;
   }
   if(s.ph=='scatter'){const Q=s.sc,q=Q.cur,loc=j=>`round ${rom((j/3|0)+1)}, slot ${j%3+1}`,cnt=q.dests.map((d,j)=>q.occ[j]+q.toks.filter(t=>Q.to[t.id]==d).length);
-    $.innerHTML=`${head}<h1>${IC.air} Thunder</h1><p class="m">Your foe's Thunder strikes your card in ${loc(q.m.row)}. Its ${q.toks.length} token${q.toks.length>1?'s':''} scatter to the other cards of this round, and you choose where each one lands. A card holds at most 4 tokens, and tokens that do not fit are lost.</p>
+    $.innerHTML=`${head}<h1>${IC.air} Thunder</h1><p class="m">Foe's Thunder hits ${loc(q.m.row)}. Choose where its ${q.toks.length} token${q.toks.length>1?'s':''} land (4 max per card, extras are lost).</p>
     ${q.toks.map(t=>`<div class="dkrow" style="flex-direction:column;align-items:stretch;gap:6px"><span>${IC[t.e]} ${t.e=='neu'?'Neutral':cap(t.e)} token</span><div class="pick dirs" style="grid-template-columns:1fr 1fr;margin-top:0">${q.dests.map(d=>`<button data-a="scset" data-v="${t.id}:${d}" class="${Q.to[t.id]==d?'on':''}">${loc(d)}</button>`).join('')}</div></div>`).join('')}
     <p class="m">${q.dests.map((d,j)=>`${loc(d)}: ${cnt[j]} of 4${cnt[j]>MAXT?' (overflow is lost)':''}`).join(' · ')}</p>
     <button class="btn" data-a="scdone">Confirm</button>${grp(r=>rowH(r))}`;return;
   }
   if(s.ph=='fxres'){
-    $.innerHTML=`${head}<h1>The Reveal</h1><p class="m">${s.fx.info} Nothing is final until the match ends. Tap a clash to see how its score was built. Gold outline: the clash's outcome changed. Dashed outline: only its score changed.</p>${chgSum()}${awardH()}${grp(r=>rowH(r))}<button class="btn" data-a="fxnext">${s.r<2?'Next round':'See the result'}</button>`;return;
+    $.innerHTML=`${head}<h1>The Reveal</h1><p class="m">${s.fx.info} Tap a clash for the math. Gold: outcome changed. Dashed: score only.</p>${chgSum()}${awardH()}${grp(r=>rowH(r))}<button class="btn" data-a="fxnext">${s.r<2?'Next round':'See the result'}</button>`;return;
   }
   if(s.ph=='play'){
     let body;
     if(s.k==3){
-      body=`<h2>Round ${rom(s.r+1)} cards are down</h2><p class="m">All 3 slots are played. Next, place your tokens on any card you have played, this round or earlier. Nothing is final until the trial ends.</p><button class="btn" data-a="tok">Place tokens</button>`;
+      body=`<h2>Round ${rom(s.r+1)} cards are down</h2><p class="m">Next: place tokens on any played card.</p><button class="btn" data-a="tok">Place tokens</button>`;
     }else if(s.duel&&s.wait){
       body=`<h2>Card sealed</h2><p class="m">Waiting for your opponent to choose. Both cards reveal together.</p><button class="btn alt" data-a="dleave">Leave duel</button>`;
     }else{
       const dirUI=s.pick&&s.pick.mv=='shift'?`<div class="pick dirs"><button data-a="dir" data-v="-1" class="${s.dir<0?'on':''}">← Previous slot</button><button data-a="dir" data-v="1" class="${s.dir>0?'on':''}">Next slot →</button></div>`:'';
-      body=`<h2>Slot ${rom(s.k+1)} of III</h2><p class="m">Pick a card, then press Play card. You and your foe reveal together.</p>
-      <div class="hand">${sortC([...s.hand]).map(c=>card(c,s.pick==c?' sel':'',`data-a="pick" data-v="${c.id}"`)).join('')}</div>
-      ${dirUI}<button class="btn" data-a="go" ${s.pick?'':'disabled'}>Play card</button>
-      <p class="m">${s.pile.length} cards left in your draw pile</p>${LEG}`;
+      body=`<h2>Slot ${rom(s.k+1)} of III</h2><p class="m">Pick a card, then play it.</p>
+      <div class="hand">${sortC([...s.hand]).map(handCard).join('')}</div>
+      ${dirUI}${stealUI()}${offUI()}<button class="btn" data-a="go" ${canGo()?'':'disabled'}>Play card</button>
+      <p class="m">${s.pile.length} cards left in your draw pile</p>${LEGD}`;
     }
-    $.innerHTML=`${head}${s.bg&&s.r==0&&s.k==0?`<p class="m">${s.bg}</p>`:''}<h1>Round ${rom(s.r+1)} of III</h1>${s.view.length?`<div>${pastH(s.view)}</div>`:''}${s.rows.map(r=>rowH(r)).join('')}${body}`;return;
+    $.innerHTML=`${head}${s.bg&&s.r==0&&s.k==0?`<p class="m">${s.bg}</p>`:''}<h1>Round ${rom(s.r+1)} of III</h1>${trk()}${s.view.length?`<div>${pastH(s.view)}</div>`:''}${slogH()}${s.rows.map(r=>rowH(r)).join('')}${body}`;return;
   }
   if(s.ph=='matchend'){s.allc=1;
     $.innerHTML=`${head}<h1 class="${s.win?'w':'l'}">${s.win?'Match won':'Match lost'}</h1><p>Rounds ${s.rw}–${s.rl}, total power margin ${s.mp>0?'+':''}${s.mp}.</p>
     <p class="m">Coins: ${s.c0} before the bet, ${s.coins} now (${s.coins-s.c0>=0?'+':''}${s.coins-s.c0}).</p>
-    <h2>Final board</h2><p class="m">Review the match. Tap a clash to see how its score was built.</p>${pastH(s.view)}<button class="btn" data-a="${s.m<3?'trade':'end'}">${s.m<3?'Go to trade':'See results'}</button>`;return;
+    <h2>Final board</h2><p class="m">Tap a clash for the math.</p>${pastH(s.view)}<button class="btn" data-a="${s.m<3?'trade':'end'}">${s.m<3?'Go to trade':'See results'}</button>`;return;
   }
   if(s.ph=='trade'){
     const t=s.tr,done=t.i>=t.n;let left=0;for(let k=t.i;k<t.n&&t.order[k]=='P';k++)left++;
-    $.innerHTML=`${head}<h1>Trade</h1><p class="m">Each side puts up ${t.n/2} card${t.n>2?'s':''}, chosen at random from the cards they played. ${s.win?'You pick':'Your foe picks'} first: ${t.N} card${t.N>1?'s':''} (the round difference, at least 1). Then picks alternate until the pool is empty, and each side ends with ${t.n/2} cards.</p>
+    $.innerHTML=`${head}<h1>Trade</h1>${altar()}<p class="m">${s.win?'You pick':'Your foe picks'} first: ${t.N} card${t.N>1?'s':''}, then alternate. Each side ends with ${t.n/2}.</p>
     <p><b>${done?'Trade complete.':`Pick ${left} card${left>1?'s':''}`}</b></p>
     <div class="pool">${t.pool.map(x=>card(x.c,(x.by?' gone':'')+' tag',`data-a="tp" data-v="${x.c.id}" data-t="${x.by=='p'?'yours':x.by=='o'?'theirs':x.mine?'from you':'from them'}"`)).join('')}</div>
     ${s.bg?`<p class="m">${s.bg}</p>`:''}${done?`<button class="btn" data-a="nm">Begin Trial ${rom(s.m+2)}</button>`:''}`;return;
@@ -1575,7 +1777,7 @@ function musicSync(){
     MU.dr=[55,82.4,110].map((f,i)=>{const o=c.createOscillator(),l=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.value=f;o.detune.value=i*5;l.type='lowpass';l.frequency.value=180;g.gain.value=.05;o.connect(l).connect(g).connect(MU.bus);o.start();return o});
     MU.tm=c.currentTime+.2;MU.st=0;MU.iv=setInterval(musTick,120)}
   else if(!want&&MU.on){MU.on=0;MU.fo=1;const q=MU.g.gain,t=c.currentTime;q.cancelScheduledValues(t);q.setValueAtTime(q.value,t);q.linearRampToValueAtTime(0,t+2);setTimeout(()=>{if(MU.on)return;MU.fo=0;clearInterval(MU.iv);MU.dr.forEach(o=>{try{o.stop()}catch(e){}})},2100)}}
-const SM={start:'coin',pick:'tick',dir:'tick',tsel:'tick',wel:'tick',trow:'place',trem:'tick',tconfirm:'reveal',go:'play',begin:'coin',bet:'tick',sell:'coin',dotrade:'coin',buyback:'coin',tp:'place',buysel:'tick',givesel:'tick',stok:'place',srow:'place',tok:'tick',fxnext:'tick',trade:'tick',nm:'tick',shop0:'tick',brk:'tick',leave:'tick',sskip:'tick',astok:'tick',arow:'place',aconf:'place',areset:'tick',adone:'tick',cutnext:'tick',scset:'tick',scdone:'reveal',aloc:'tick',bconf:'place'};
+const SM={start:'coin',pick:'tick',dir:'tick',tsel:'tick',wel:'tick',trow:'place',trem:'tick',tconfirm:'reveal',go:'play',begin:'coin',bet:'tick',sell:'coin',dotrade:'coin',buyback:'coin',tp:'place',buysel:'tick',givesel:'tick',stok:'place',srow:'place',tok:'tick',fxnext:'tick',trade:'tick',nm:'tick',shop0:'tick',brk:'tick',leave:'tick',sskip:'tick',astok:'tick',arow:'place',aconf:'place',areset:'tick',adone:'tick',cutnext:'tick',scset:'tick',scdone:'reveal',stsel:'tick',offsel:'tick',aloc:'tick',bconf:'place'};
 document.getElementById('mute').onclick=function(){MUTE=!MUTE;this.textContent='Sound: '+(MUTE?'off':'on');if(!MUTE)sfx('tick');musicSync()};
 const tip=document.getElementById('tip');let tt=null;
 const showTip=(el,x,y)=>{tip.textContent=el.dataset.tip;tip.style.display='block';const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(6,Math.min(innerWidth-w-6,x-w/2))+'px';tip.style.top=(y-h-16<6?y+22:y-h-16)+'px'};
@@ -1590,7 +1792,9 @@ $.onclick=e=>{
   else if(a=='elsel'){S.sel=S.sel==v?null:v;render();const p=document.querySelector('.epanel');if(p)p.scrollIntoView({behavior:'smooth',block:'nearest'})}
   else if(a=='how'){S.how=!S.how;render()}
   else if(a=='jump'){const h=document.getElementById('pickel');if(h)h.scrollIntoView({behavior:'smooth'})}
-  else if(a=='pick'){S.pick=S.pick&&S.pick.id==+v?null:S.hand.find(c=>c.id==+v);S.dir=1;render()}
+  else if(a=='pick'){S.pick=S.pick&&S.pick.id==+v?null:S.hand.find(c=>c.id==+v);S.dir=1;S.stealSel=null;S.offSel=[];render()}
+  else if(a=='offsel'){const id=+v,L=offAvail();if(S.pick&&S.pick.mv=='offering'&&L.some(c=>c.id==id))S.offSel=S.offSel.includes(id)?S.offSel.filter(x=>x!=id):[...S.offSel,id];render()}
+  else if(a=='stsel'){S.stealSel=S.stealSel==+v?null:+v;render()}
   else if(a=='dir'){S.dir=+v;render()}
   else if(a=='tsel')selTok(+v);
   else if(a=='wel'){S.fx.wel=v;render()}
@@ -1630,6 +1834,12 @@ $.onclick=e=>{
     if(rq.length){scStart(rq[0]);render()}else if(S.duel)sendThd();else finish(resolveTok(S.allrows,S.fxp,[...Q.base,...Q.thd],null,0,1))}
   else if(a=='fxgo'){if(S.sp.list.length){S.ph='sp';render()}else submitMoves(S.sp.ch)}
   else if(a=='sskip')spNext(null);
+  else if(a=='prx'){S.sp.pr={x:v};render()}
+  else if(a=='prb'){S.sp.pr={};render()}
+  else if(a=='prrow'){const P=S.sp,g=P.list[P.i],q=P.pr||{};if(q.x=='sow'){q.bsel=q.bsel===+v?null:+v;render()}else if(q.x=='frz'||q.x=='mag')spNext({sd:'p',k:'pr',at:g.at,x:q.x})}
+  else if(a=='prsowc'){const P=S.sp,g=P.list[P.i];if(P.pr&&P.pr.bsel!=null)spNext({sd:'p',k:'pr',at:g.at,x:'sow',to:P.pr.bsel})}
+  else if(a=='prtk'){const [ts,id]=v.split(':'),q=S.sp.pr;if(q.id==+id&&q.ts==ts){q.id=null;q.ts=null}else{q.ts=ts;q.id=+id}render()}
+  else if(a=='prto'){const P=S.sp,g=P.list[P.i],q=P.pr;spNext({sd:'p',k:'pr',at:g.at,x:'stm',ts:q.ts,id:q.id,to:+v})}
   
   else if(a=='bconf'){const P=S.sp,g=P.list[P.i];if(P.bsel!=null)spNext({sd:'p',k:g.k,at:g.at,to:P.bsel})}
   else if(a=='aloc'){const els=v.split(',').map(j=>document.querySelector('.clash[data-row="'+j+'"]')).filter(Boolean);if(els[0])els[0].scrollIntoView({behavior:'smooth',block:'center'});els.forEach(el=>{el.classList.remove('aflash');void el.offsetWidth;el.classList.add('aflash');setTimeout(()=>el.classList.remove('aflash'),1800)})}
@@ -1644,7 +1854,7 @@ $.onclick=e=>{
 };
 $.oninput=e=>{if(S.lb&&e.target&&e.target.id=='jcode')S.lb.code=(e.target.value||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5)};
 try{window.addEventListener('beforeunload',()=>netClose())}catch(e){}
-const _rd=render;render=function(){_rd();$.classList.toggle('fxa',!!S.fxa);musicSync()};
+const _rd=render;render=function(){_rd();$.dataset.pan=S.el||'';$.classList.toggle('fxa',!!S.fxa);musicSync()};
 document.addEventListener('pointerdown',()=>musicSync());
 initFromUrl();render();
 </script></body></html>
