@@ -488,6 +488,10 @@ background-color:color-mix(in srgb,var(--tn) 14%,var(--page));border:0;outline:0
 #app .lad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}#app .lad div{border:2px solid var(--bd);background:var(--card);padding:8px 2px;text-align:center}#app .lad .pips{margin:0 0 4px}#app .lad small{display:block;font-size:12px;color:var(--mut)}
 #app .rung{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;margin:6px 0;border-left:5px solid var(--c);background:rgba(90,61,34,.09);font-size:14px;line-height:1.3}
 #app .rung b{font-family:var(--df)}#app .rung.pr{align-items:center;gap:6px}#app .rung.pr .art4{margin:0}#app .rung.gd{border-left-color:var(--gold)}
+#app .cc.tid{background:repeating-linear-gradient(0deg,#1f3a6e 0 5px,#2e4f86 5px 9px);color:#e4f2ff;border-color:#8fd0ff;border-style:dashed;box-shadow:0 0 0 2px #2e4f86,0 0 10px #6f9ad6}
+#app .cc.tid>b{text-decoration:line-through;text-decoration-thickness:2px;opacity:.85}
+#app .cc.tid .ic.ty,#app .cc.tid .ic.rune{opacity:.35}
+#app .cc .tdm{font-style:normal;display:inline-flex;align-items:center;margin-left:3px}#app .cc .tdm .ic.anime{width:18px;height:18px}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Zen+Antique&family=Cardo:wght@700&family=Uncial+Antiqua&family=Metamorphous&family=Spectral:ital@0;1&display=swap"></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="g-f1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a34"/><stop offset="1" stop-color="#c91f17"/></linearGradient>
 <linearGradient id="g-f2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb52e"/><stop offset="1" stop-color="#fff0a0"/></linearGradient>
@@ -637,7 +641,7 @@ function paint(rows0,T,ev,gone){const pf=T.pf||PFX;
       if(pf.mag.has('o:'+i))NL.add(r.b);if(pf.mag.has('p:'+i))NL.add(r.a)});
     if(!NL.size)continue;
     evalEff(sg.map(r=>r.a),sg.map(r=>r.b),NL).forEach((q,k)=>{const r=sg[k];r.x=q.x;r.y=q.y;r.n=q.n;r.jn=[...q.jn];r.bd=q.bd;r.na=q.na;r.nb=q.nb});
-    tn.forEach(([i,own])=>rows[i].fn.push(`${IC.water} Tide (${own=='p'?'you':'them'}) cancels the opposing card`))}
+    tn.forEach(([i,own])=>{rows[i].td=rows[i].td||{};rows[i].td[NE[own]]=1;rows[i].fn.push(`${IC.water} Tide (${own=='p'?'you':'them'}) cancels the opposing card`)})}
   rows.forEach((r,i)=>{
     const np=T.p.filter(t=>t.row==i),no=T.o.filter(t=>t.row==i);
     r.x+=np.length*(r.a.mv=='kindle'&&!r.na?2:1)*(prism(T,'p',i)?2:1);r.y+=no.length*(r.b.mv=='kindle'&&!r.nb?2:1)*(prism(T,'o',i)?2:1);
@@ -1229,11 +1233,11 @@ const evH=r=>(r.fn||[]).map(x=>{const me=/(^|[^a-z])you\b/.test(x)?'p':/\bthem\b
 const bdSide=(L,tot,who)=>{const sum=L.reduce((a,l)=>a+l.v,0),M=sum==tot?L:[...L,{t:'Other',v:tot-sum}];
   return `<div class="bc"><div class="bh">${who}<b>${tot}</b></div>${M.map((l,k)=>`<div class="bl"><span>${l.t}</span><b class="${l.v<0?'l':k?'w':''}">${k==0?'':l.v>0?'+':''}${l.v}</b></div>`).join('')}</div>`};
 const bdH=r=>`<div class="bd"><div class="bcs">${bdSide(r.bd.p,r.x,'You')}${bdSide(r.bd.o,r.y,'Them')}</div><div class="bres ${r.r}">${{w:'You win this clash',l:'You lose this clash',d:'Draw'}[r.r]}${(r.jn||[]).length?' · '+r.jn.join(' · '):''}</div>${r.fn&&r.fn.length?`<div class="bev">${evH(r)}</div>`:''}</div>`;
-const fcl=(r,sd)=>(r.fz&&r.fz[sd]?' frz':'')+(r.mg&&r.mg[sd]?' mag':''),fbd=(r,sd)=>(r.fz&&r.fz[sd]?'<i class="fxm">❄</i>':'')+(r.mg&&r.mg[sd]?`<i class="fxm">${IC.fire}</i>`:'');
-const pill=(c,x='',f='')=>`<span class="cc ${c.e}${x}" data-tip="${cardTip(c)}${x.includes('frz')?'\nFrozen: no tokens can be added to this card.':''}${x.includes('mag')?'\nMagma: this card is neutral (number only).':''}">${IC[c.e]}<b>${base(c)}</b>${tyI(c)}${f}</span>`;
+const fcl=(r,sd)=>(r.fz&&r.fz[sd]?' frz':'')+(r.mg&&r.mg[sd]?' mag':'')+(r.td&&r.td[sd]?' tid':''),fbd=(r,sd)=>(r.fz&&r.fz[sd]?'<i class="fxm">❄</i>':'')+(r.mg&&r.mg[sd]?`<i class="fxm">${IC.fire}</i>`:'')+(r.td&&r.td[sd]?`<i class="fxm tdm">${IC.water}</i>`:'');
+const pill=(c,x='',f='')=>`<span class="cc ${c.e}${x}" data-tip="${cardTip(c)}${x.includes('frz')?'\nFrozen: no tokens can be added to this card.':''}${x.includes('mag')?'\nMagma: this card is neutral (number only).':''}${x.includes('tid')?'\nTide: the opposing water makes this card neutral (number only).':''}">${IC[c.e]}<b>${base(c)}</b>${tyI(c)}${f}</span>`;
 const fxc=r=>{if(!r.fn||!r.fn.length)return '';const t=r.fn.join(' ');const m=[[/Thunder \(/,'zap'],[/burned/,'burn'],[/Prism (you|them): tokens/,'prism'],[/Tide|<\/svg> \+1 (you|them)/,'tide'],[/Overgrowth|Bloom/,'grow'],[/Blend/,'blend']].find(([re])=>re.test(t));return m?' fx-'+m[1]:''};
 const rowFull=(r,pk,sl,tks,ac,ts)=>{ts=ts||'p';
-  const nt=[r.n,...(r.jn||[])].filter(Boolean).join(' · '),tk=r.tk||{p:[],o:[],g:[]};
+  const nt=[r.n,...(r.jn||[]),...(r.td&&r.td.p?[IC.water+' Tide: your card is neutral']:[]),...(r.td&&r.td.o?[IC.water+' Tide: their card is neutral']:[])].filter(Boolean).join(' · '),tk=r.tk||{p:[],o:[],g:[]};
   const btn=(t,sd0)=>`<button data-tip="${tokTip(t.e)}${GRD&&GRD(t.row)>0?'\nWater guards this slot: it blocks '+(GRD(t.row)>=99?'every burn (Prism)':GRD(t.row)+' burn'+(GRD(t.row)>1?'s':'')):''}" class="pt tk2 ${t.e}${t.mvd?' mvd':''}${GRD&&GRD(t.row)>0?' grd':''}" ${ac&&S.sp&&S.sp.tok==t.id?'style="box-shadow:0 0 0 3px var(--gold)"':''} data-a="${ac?ac[1]:'trem'}" data-v="${ts=='b'?sd0+':':''}${t.id}">${IC[t.e]}</button>`;
   const L=sd=>ts=='b'?[...chips(tk[sd].filter(t=>!tks[sd].some(x=>x.id==t.id)),[]),...tks[sd].map(t=>btn(t,sd))]:ts==sd&&tks&&tks.length?(ac?(ac[2]?[...chips(tk[sd].filter(t=>!tks.some(x=>x.id==t.id)),[]),...tks.map(btn)]:tks.map(btn)):[...chips(tk[sd],tk.g.filter(g=>g.s==sd)),...tks.map(btn)]):chips(tk[sd],tk.g.filter(g=>g.s==sd));
   return `<div class="clash${pk!=null?' pickable':''}${sl?' sel':''}${r.nw&&S.fresh?' drop':''}${r.chg&&S.fresh?' chgd':''}${wcl(r)}${fxc(r)}${fxHi(r.idx)}${pk==null&&r.idx!=null?' tap':''}" ${pk!=null?`data-a="${ac?ac[0]:'trow'}" data-v="${pk}"`:(r.idx!=null?`data-a="brk" data-v="${r.idx}"`:'')} ${r.idx!=null?`data-row="${r.idx}"`:''}${BSL(r.idx)?' data-src="1"':''}>${AUB(r.idx)}${fxB(r.idx)}<div class="sd">${pill(r.a,' lg'+fcl(r,'p'),fbd(r,'p'))}${sk([...L('p'),...GH(r.idx)])}</div><div class="mid ${r.r}">${r.chg?'↻ ':''}${r.x} vs ${r.y}${wasH(r)}<div class="m">${nt}</div></div><div class="sd">${pill(r.b,' lg'+fcl(r,'o'),fbd(r,'o'))}${sk(L('o'))}</div>${r.idx!=null&&AUX(r.idx)?auH(r.idx)+(S.open&&S.open[r.idx]?bdH(r):''):r.idx!=null?(S.open&&S.open[r.idx]?bdH(r):(r.fn.length||r.tk.p.length+r.tk.o.length?`<div class="evs"><div class="hint">▾ tap for the math${r.fn.length?` · ${r.fn.length} effect${r.fn.length>1?'s':''}`:''}</div></div>`:'')):(r.fn&&r.fn.length?`<div class="evs">${evH(r)}</div>`:'')}</div>`};
@@ -1243,7 +1247,7 @@ const rowC=(r,pk,sl,tks,ac,ts)=>{ts=ts||'p';
   const tk=r.tk||{p:[],o:[],g:[]};
   const btn=t=>`<button data-tip="${tokTip(t.e)}${GRD&&GRD(t.row)>0?'\nWater guards this slot: it blocks '+(GRD(t.row)>=99?'every burn (Prism)':GRD(t.row)+' burn'+(GRD(t.row)>1?'s':'')):''}" class="pt tk2 ${t.e}${t.mvd?' mvd':''}${GRD&&GRD(t.row)>0?' grd':''}" ${ac&&S.sp&&S.sp.tok==t.id?'style="box-shadow:0 0 0 3px var(--gold)"':''} data-a="${ac?ac[1]:'trem'}" data-v="${t.id}">${IC[t.e]}</button>`;
   const L=sd=>ts==sd&&tks&&tks.length?(ac?(ac[2]?[...chips(tk[sd].filter(t=>!tks.some(x=>x.id==t.id)),[]),...tks.map(btn)]:tks.map(btn)):[...chips(tk[sd],tk.g.filter(g=>g.s==sd)),...tks.map(btn)]):chips(tk[sd],tk.g.filter(g=>g.s==sd));
-  const pill=(c,sd)=>`<span class="cc ${c.e}${fcl(r,sd)}" data-tip="${cardTip(c)}">${IC[c.e]}<b>${base(c)}</b>${tyI(c)}${fbd(r,sd)}</span>`;
+  const pill=(c,sd)=>`<span class="cc ${c.e}${fcl(r,sd)}" data-tip="${cardTip(c)}${r.td&&r.td[sd]?'\nTide: the opposing water makes this card neutral (number only).':''}">${IC[c.e]}<b>${base(c)}</b>${tyI(c)}${fbd(r,sd)}</span>`;
   return `<div class="clash cmp c${r.r}${wcl(r)}${fxc(r)}${fxHi(r.idx)}${pk!=null?' pickable':''}${sl?' sel':''}" ${pk!=null?`data-a="${ac?ac[0]:'trow'}" data-v="${pk}"`:`data-a="brk" data-v="${r.idx}"`}>${fxB(r.idx)}<div class="cs">${L('p').join('')}${pill(r.a,'p')}</div><div class="mid ${r.r}">${r.chg?'↻ ':''}${r.x} vs ${r.y}${wasH(r)}</div><div class="cs r">${pill(r.b,'o')}${L('o').join('')}</div>${S.open&&S.open[r.idx]?bdH(r):''}</div>`};
 const rowH=(r,pk,sl,tks,ac,ts)=>(r.idx!=null&&((r.idx/3|0)<S.r||S.allc)&&!(S.fr&&S.fr.has(r.idx)))?rowC(r,pk,sl,tks,ac,ts):rowFull(r,pk,sl,tks,ac,ts);
 const RN={w:'won',l:'lost',d:'draw'};
