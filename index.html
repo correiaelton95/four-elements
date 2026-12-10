@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Converge – v0.48 (Offering)</title>
+<title>Converge – v0.49 (How to play)</title>
 <meta name="claude:search" content="Converge is a fantasy card and token duel game about four elemental gods: fire, water, earth and air. Play a solo run of four trials with a shop and card trading, or duel a friend online. Tokens combine into pair effects such as Freeze, Sow, Steam and Magma. Similar to a mythic trading card game with a carved-stone look.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=UnifrakturCook:wght@700&family=VT323&display=swap">
@@ -477,6 +477,17 @@ background-color:color-mix(in srgb,var(--tn) 14%,var(--page));border:0;outline:0
 #app .cc.mag .ic.anime:first-child{filter:grayscale(1)}
 #app .cc .fxm{font-style:normal;display:inline-flex;align-items:center;margin-left:3px;font-size:15px}#app .cc .fxm .ic.anime{width:16px;height:16px}
 #app .kd.dsc{opacity:.45;filter:grayscale(.7)}
+/* v0.49 how to play */
+#app .wheel{display:block;width:100%;max-width:330px;height:auto;margin:6px auto}
+#app .pt4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}#app .pt4.m3{grid-template-columns:1fr 1fr 1.5fr}
+#app .pt4>div{border:2px solid var(--bd);background:var(--card);padding:8px 6px;text-align:center;font-size:13px;line-height:1.3}
+#app .pt4 .tt{display:flex;justify-content:center;align-items:center;gap:2px;margin-bottom:4px;min-height:34px}
+#app .pt4 .tt .art4{margin:0}#app .pt4 .pl{font:700 18px Marcellus,serif;color:var(--gold)}
+#app .pt4 b{display:block;font-family:var(--df);font-size:15px}
+#app .pips{display:inline-flex;gap:3px;flex:none;margin-top:4px}#app .pips i{width:10px;height:10px;border-radius:50%;border:2px solid var(--c,var(--gold))}#app .pips i.on{background:var(--c,var(--gold))}
+#app .lad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}#app .lad div{border:2px solid var(--bd);background:var(--card);padding:8px 2px;text-align:center}#app .lad .pips{margin:0 0 4px}#app .lad small{display:block;font-size:12px;color:var(--mut)}
+#app .rung{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;margin:6px 0;border-left:5px solid var(--c);background:rgba(90,61,34,.09);font-size:14px;line-height:1.3}
+#app .rung b{font-family:var(--df)}#app .rung.pr{align-items:center;gap:6px}#app .rung.pr .art4{margin:0}#app .rung.gd{border-left-color:var(--gold)}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Zen+Antique&family=Cardo:wght@700&family=Uncial+Antiqua&family=Metamorphous&family=Spectral:ital@0;1&display=swap"></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="g-f1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a34"/><stop offset="1" stop-color="#c91f17"/></linearGradient>
 <linearGradient id="g-f2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb52e"/><stop offset="1" stop-color="#fff0a0"/></linearGradient>
@@ -1064,17 +1075,36 @@ const ILL=[
 `<svg class="ill" viewBox="0 0 300 100">${[0,1,2].map(i=>`<rect x="${12+i*96}" y="8" width="84" height="62" rx="8" style="fill:var(--card);stroke:var(--bd);stroke-width:2.5"/>${TX(54+i*96,26,'Round '+rom(i+1),12)}${[0,1,2].map(k=>`<rect x="${22+i*96+k*24}" y="34" width="18" height="28" rx="3" style="fill:var(--${E[(i+k)%4]});stroke:var(--gold);stroke-width:1.5"/>`).join('')}`).join('')}${TX(150,92,'Win 2 of 3 rounds to win',14,'win')}</svg>`,
 `<svg class="ill" viewBox="0 0 300 110"><circle cx="150" cy="56" r="50" style="fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:4 4"/>${cd(126,23,3,'fire')}${tkn(118,36,'fire',11)}${tkn(118,74,'water',11)}${tkn(182,36,'earth',11)}${tkn(182,74,'air',11)}${TX(52,50,'each token',13)}${TX(52,68,'counts x2',13,'win')}${TX(248,50,'other cards',13)}${TX(248,68,'get +2',13,'win')}</svg>`];
 ILL.push(`<svg class="ill" viewBox="0 0 300 120">${[['fire','fire'],['fire','water'],['fire','water','earth']].map((tk,i)=>{const cx=50+i*100,n=tk.length;return cd(cx-24,6,3,'fire')+tk.map((e,k)=>tkn(cx+(k-(n-1)/2)*(n==3?26:28),90,e,n==3?10:11)).join('')+TX(cx,114,['tokens only','Blend +1','Blend +2'][i],12,i?'win':'mut')}).join('')}</svg>`);
+const NODE={fire:[150,50],water:[262,142],air:[150,234],earth:[38,142]};
+const wheel=()=>{const N=NODE,P=a=>N[a].join(' '),mid=(a,b)=>[(N[a][0]+N[b][0])/2,(N[a][1]+N[b][1])/2],
+ pill=(x,y,t,w,c)=>`<rect x='${x-w/2}' y='${y-11}' width='${w}' height='22' rx='11' style='fill:var(--card);stroke:var(${c});stroke-width:2'/><text x='${x}' y='${y+4}' text-anchor='middle' style='font:700 12px Cinzel,serif;fill:var(--ink)'>${t}</text>`,
+ ED=[['fire','water','Steam'],['water','air','Freeze'],['air','earth','Sow'],['earth','fire','Magma']];
+ return `<svg class='wheel' viewBox='0 0 300 286' role='img' aria-label='Fire and air, and water and earth, give bonus tokens. Neighbours give pair effects: fire and water Steam, water and air Freeze, air and earth Sow, earth and fire Magma'>`
+ +[['fire','air'],['water','earth']].map(([a,b])=>`<path d='M${P(a)}L${P(b)}' style='stroke:var(--gold);stroke-width:3;stroke-dasharray:7 5;fill:none'/>`).join('')
+ +ED.map(([a,b])=>`<path d='M${P(a)}L${P(b)}' style='stroke:var(--ink);stroke-width:3.5;fill:none'/>`).join('')
+ +ED.map(([a,b,n])=>{const [x,y]=mid(a,b);return pill(x,y,n,66,'--ink')}).join('')
+ +pill(150,142,'Bonus token',92,'--gold')
+ +E.map(e=>`<svg x='${NODE[e][0]-24}' y='${NODE[e][1]-24}' width='48' height='48' viewBox='0 0 64 64'>${AI[e]}</svg>`).join('')
+ +[['fire',150,14],['water',262,190],['air',150,282],['earth',38,190]].map(([e,x,y])=>`<text x='${x}' y='${y}' text-anchor='middle' style='font:700 13px Cinzel,serif;fill:var(--${e})'>${cap(e)}</text>`).join('')+`</svg>`};
+const pips=n=>`<span class="pips">${[1,2,3,4].map(k=>`<i class="${k<=n?'on':''}"></i>`).join('')}</span>`;
+const tile=(h,name,t)=>`<div><div class="tt">${h}</div><b>${name}</b>${t}</div>`;
+const PT=[['air','water','Freeze','The foe can no longer add tokens to the opposing card. Lasts all game.'],['air','earth','Sow','Grow an earth token on a card you already played.'],['water','fire','Steam','Move any token of this round (not on this card) to another card.'],['earth','fire','Magma','The opposing card turns neutral: number only. Lasts all game.']];
 const howto=()=>`<h2>How a trial works</h2>
-<p class="rl">Every round follows the same loop:</p>
-${[['Play cards','A trial has 3 rounds of 3 slots. In each slot, you and your foe pick a card in secret and reveal together. The higher number wins the slot. Below: round I, slot 1 is done and slot 2 is being played.'],['Place tokens','Each element card also makes one token of its element (grey neutral cards make none). Put tokens on any card you have played. Each token adds +1. Keep extras for later. Once tokens are counted, the winner of round I or II earns a neutral token (+1, no element) to place in the next round. A drawn round gives none, and neither does round III.'],['Review the effects','Both sides\u2019 tokens appear at once and their powers trigger: burns, shields, moves, growth. Slots can flip, so nothing is final yet.'],['Repeat','After 3 rounds, whoever won more rounds wins the trial and the pot.']].map(([t,p],i)=>`<div class="stp4"><div class="sn">${i+1}</div><div class="sb"><b>${t}</b><p>${p}</p>${ILL[i]}</div></div>`).join('')}
+${[['Play cards','3 rounds of 3 slots. Each slot, both sides pick a card in secret and reveal together. The higher number wins the slot.'],['Place tokens','Each element card makes one token of its element (neutral cards make none). Put them on any card you played: +1 each. Win round I or II to earn a neutral token for the next round.'],['Effects trigger','Both sides\u2019 tokens appear at once. Burns, shields, moves and pair effects fire, and slots can flip.'],['Win the trial','Win 2 of 3 rounds and take the pot.']].map(([t,p],i)=>`<div class="stp4"><div class="sn">${i+1}</div><div class="sb"><b>${t}</b><p>${p}</p>${ILL[i]}</div></div>`).join('')}
 <h2>Card types</h2>
 <div class="ctp"><div>${TI.atk} <b>Attack</b><br>wins ties</div><div>${TI.def} <b>Defense</b><br>a loss by 1 becomes a draw</div><div>${TI.pow} <b>Power</b><br>just a big number</div><div>${TI.mod} <b>Modifier</b><br>special effect</div></div>
-<h2>Blend</h2>
-<div class="stp4"><div class="sb"><p>Put tokens of different elements on the same card. Two different elements give that card +1, three different elements give it +2. Four different elements is a Prism, which has its own bonus and gets no Blend on top. Repeats of an element and neutral tokens do not count.</p>${ILL[5]}</div></div>
-<h2>Pair effects</h2>
-<div class="stp4"><div class="sb"><p>Place new tokens of two different elements on one card and you may trigger one effect, once per card (you choose if several fit). <b>Freeze</b> (air + water): the foe can no longer add tokens to the opposing card. <b>Sow</b> (air + earth): grow an earth token on a card you already played. <b>Steam</b> (water + fire): move any token of this round, except those on this card, to any card. <b>Magma</b> (earth + fire): the opposing card becomes neutral. Freeze and Magma last for the rest of the game.</p></div></div>
-<h2>The Prism</h2>
-<div class="stp4"><div class="sb"><p>Put one fire, water, earth and air token on the same card. Every token there counts double, your foe cannot burn or move them, and your other 2 cards that round get +2. Hard to build, and it wins games.</p>${ILL[4]}</div></div>`;
+<h2>Stacking tokens</h2>
+<p class="rl">Each token is +1, and a card holds 4 at most. Stack the same element on one card to unlock that element\u2019s powers: bigger stacks, bigger powers. Each element has its own ladder below.</p>
+<div class="lad">${[1,2,3,4].map(n=>`<div>${pips(n)}<small>${n} token${n>1?'s':''}</small></div>`).join('')}</div>
+<h2>Mixing elements</h2>
+<p class="rl">Put different elements on the same card. Repeats and neutral tokens do not count.</p>
+<div class="pt4 m3">${tile(art('fire','sm')+art('water','sm'),'Blend +1','2 elements')}${tile(art('fire','sm')+art('water','sm')+art('earth','sm'),'Blend +2','3 elements')}${tile(E.map(e=>art(e,'xs')).join(''),'Prism','All 4: tokens count double, cannot be burned or moved, other 2 cards +2')}</div>
+<h2>How the elements connect</h2>
+${wheel()}
+<p class="rl"><b>Gold dashes</b> are bonus tokens: put a token on a card of its partner (fire on air, air on fire, water on earth, earth on water) and it may earn a free extra token. Details on each element below.</p>
+<p class="rl"><b>Black lines</b> are pair effects. Place <i>new</i> tokens of two neighbouring elements on one card and choose one effect, once per card:</p>
+<div class="pt4">${PT.map(([a,b,n,t])=>tile(art(a,'sm')+'<span class="pl">+</span>'+art(b,'sm'),n,t)).join('')}</div>
+<p class="m" style="text-align:center">Everything above is shared. Tap an element below to see only what is unique to it.</p>`;
 /* element data for the picker */
 const crossed=(x,y,e,r=11)=>`${tkn(x,y,e,r)}<path d="M${x-r} ${y-r}L${x+r} ${y+r}M${x+r} ${y-r}L${x-r} ${y+r}" style="stroke:var(--lose);stroke-width:3.5;stroke-linecap:round"/>`;
 const ghost=(x,y,e,r=10)=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:none;stroke:var(--${e});stroke-width:2;stroke-dasharray:3 2.500"/><svg x="${x-r*.62}" y="${y-r*.62}" width="${r*1.24}" height="${r*1.24}" viewBox="0 0 64 64" opacity=".6">${AI[e]}</svg>${TX(x,y-r-3,'+1',11,'win')}`;
@@ -1115,12 +1145,17 @@ air:{tag:'Modifiers. Shifts, swaps and tokens that slip where they hurt most.',
  syn:[sAF,sFA,PRI('air','Transmute and Spark cards')]}};
 const BL2=e=>['Blend (2 elements)','2 different tokens',[e,[e,E[(E.indexOf(e)+1)%4]],['pl','+1','gold']],'Put tokens of 2 different elements on the same card and that card gets +1. Neutral tokens do not count. Every deck can do this.'];
 const BL3=e=>['Blend (3 elements)','3 different tokens',[e,[e,E[(E.indexOf(e)+1)%4],E[(E.indexOf(e)+2)%4]],['pl','+2','gold']],'3 different elements on the same card give that card +2. With all 4 different elements it becomes a Prism instead, which has its own bonus and no Blend on top.'];
-const elPanel=e=>{const d=ELD[e];return `<div class="epanel" style="--c:var(--${e})"><div class="eh">${art(e,'lg')}<div><div class="en">${cap(e)}</div><p class="m">${d.tag}</p></div></div>
-<h3>Your deck</h3><ul>${d.deck.map(x=>`<li>${x}</li>`).join('')}</ul>
-<h3>Token abilities</h3>${d.tok.map(t=>row(...t)).join('')}
-<h3>Synergies</h3><p class="m sn2">Bonus tokens take space on the card (4 max).</p>${[...d.syn.slice(0,-1),BL2(e),BL3(e),d.syn[d.syn.length-1]].map(t=>row(...t)).join('')}
+const UNQ={fire:['Attack ×7','wins ties',TI.atk,'Offering','discard 0 to 4 cards; its power is the number discarded'],water:['Defense ×7','a loss by 1 becomes a draw',TI.def,'Reflect','power 0, but copies the number on the opposing card'],earth:['Power ×7','the biggest plain numbers (2 to 4)',TI.pow,'Sprout','gives an extra earth token'],air:['Modifiers ×7','shift, swap, kindle and more',TI.mod,'Steal','takes a foe token from an earlier card (round II on)']};
+const PRS={fire:[['water','Steam','move a token'],['earth','Magma','their card turns neutral']],water:[['fire','Steam','move a token'],['air','Freeze','block their tokens']],earth:[['air','Sow','grow an earth token'],['fire','Magma','their card turns neutral']],air:[['earth','Sow','grow an earth token'],['water','Freeze','block their tokens']]};
+const DGT={fire:['air','Every 2nd fire token on an air card earns a free fire token.'],air:['fire','Every 2nd air token on a fire card earns a free air token.'],water:['earth','Every 2nd water token on an earth card earns a free water token.'],earth:['water','The first earth token on a water card earns a free earth token (one per card).']};
+const PRU={fire:'Spark cards',water:'Spark cards',earth:'Spark cards',air:'Transmute and Spark cards'};
+const elPanel=e=>{const d=ELD[e],u=UNQ[e],g=DGT[e];return `<div class="epanel" style="--c:var(--${e})"><div class="eh">${art(e,'lg')}<div><div class="en">${cap(e)}</div><p class="m">${d.tag}</p></div></div>
+<h3>Signature cards</h3><div class="ctp"><div>${u[2]} <b>${u[0]}</b><br>${u[1]}</div><div>${TI.mod} <b>${u[3]}</b><br>${u[4]}</div></div>
+<h3>Token ladder</h3>${[...d.tok].sort((x,y)=>parseInt(x[1])-parseInt(y[1])).map(t=>`<div class="rung">${pips(parseInt(t[1]))}<div><b>${t[0]}</b> · ${parseInt(t[1])}<br>${t[3]}</div></div>`).join('')}
+<h3>Partners</h3>${PRS[e].map(([o,n,t])=>`<div class="rung pr">${art(e,'xs')}+${art(o,'xs')}<div><b>${n}</b> · ${t}</div></div>`).join('')}<div class="rung pr gd">${art(e,'xs')}\u2194${art(g[0],'xs')}<div><b>Bonus token</b> · ${g[1]}</div></div>
+<p class="m">\u25C8 Prism: your deck only makes ${e} tokens, so collect the other three from ${PRU[e]} and from trades.</p>
 <button class="btn" data-a="start" data-v="${e}" style="background:var(--${e});color:#fff">Select ${cap(e)}</button></div>`};
-const pickEl=()=>`<h2 id="pickel">Choose your element</h2><div class="elg">${E.map(e=>`<button data-a="elsel" data-v="${e}" class="elt${S.sel==e?' on':''}" style="--c:var(--${e})">${art(e)}${cap(e)}<small>${SN[SIG[e]]}</small></button>`).join('')}</div>${S.sel?elPanel(S.sel):'<p class="hint" style="margin-top:10px">Tap an element to see its deck, tokens and synergies.</p>'}`;
+const pickEl=()=>`<h2 id="pickel">Choose your element</h2><div class="elg">${E.map(e=>`<button data-a="elsel" data-v="${e}" class="elt${S.sel==e?' on':''}" style="--c:var(--${e})">${art(e)}${cap(e)}<small>${SN[SIG[e]]}</small></button>`).join('')}</div>${S.sel?elPanel(S.sel):'<p class="hint" style="margin-top:10px">Tap an element to see only what is unique to it.</p>'}`;
 E.forEach(e=>{IC[e]=`<svg class="ic anime ${e}" viewBox="0 0 64 64" aria-hidden="true">${AI[e]}</svg>`});
 IC.neu=ART4.tokSvg('neu');
 const fname=f=>f=='mix'?'✠ Convergence':IC[f]+' '+cap(f);
